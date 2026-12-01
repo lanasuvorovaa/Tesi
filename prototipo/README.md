@@ -6,14 +6,16 @@ Nel video [`Prototipo.mp4`](Prototipo.mp4) (circa 3 minuti) mostro il prototipo 
 
 ## Quale versione della ricerca utilizza
 
-La configurazione scelta come riferimento negli esperimenti disponibili è **X0 + C2 + Z + S2-V**:
+Questa versione del prototipo usa la pipeline di partenza, **X0 + C0 + Z + S0**:
 
 - **X0** estrae le citazioni letterali rilevanti dalla nota.
-- **C2** classifica ogni citazione come attività, evento o informazione, con il relativo stato di intenzione.
+- **C0** classifica ogni citazione come attività, evento o informazione, con il relativo stato di intenzione.
 - **Z** applica i controlli previsti dalla pipeline.
-- **S2-V** decide se selezionare al massimo una proposta.
+- **S0** decide se selezionare al massimo una proposta.
 
-Le componenti sperimentali X2, P1, I1-R e C2-CTX non sono state integrate in questa versione perché i test diagnostici non ne hanno dimostrato un miglioramento sufficientemente affidabile. Non vengono presentati come risultati validati su note indipendenti.
+La configurazione candidata emersa dagli esperimenti è invece **X0 + C2 + Z + S2-V**, con il classificatore C2 e il selettore S2-V. Queste due componenti sono state provate negli script degli esperimenti (vedi [`../esperimenti/03-classificazione.md`](../esperimenti/03-classificazione.md) e [`../esperimenti/04-selettori.md`](../esperimenti/04-selettori.md)), ma **non sono ancora integrate nel prototipo**. Le integrerò quando porterò la pipeline nell'app Android. Anche il video mostra quindi la pipeline di partenza.
+
+Le altre componenti sperimentali (X2, P1, I1-R e C2-CTX) non sono state integrate perché i test diagnostici non ne hanno dimostrato un miglioramento sufficientemente affidabile.
 
 ## Avvio sul Mac
 
@@ -53,8 +55,8 @@ La finestra presenta la proposta, se presente, le citazioni estratte, il tipo di
 
 - La demo opera soltanto in modalità **simulazione**, senza accesso a promemoria o calendari.
 - L'estrazione può perdere azioni, dettagli temporali e relazioni tra attività. Una proposta può essere incompleta o errata.
-- La configurazione è una **candidata sperimentale**, non una pipeline definitivamente validata in produzione.
+- La pipeline è quella di partenza (X0 + C0 + Z + S0), non la configurazione candidata, e non è validata in produzione.
 - I test unitari controllano il comportamento del codice su risposte simulate, **non** misurano la qualità del modello su note nuove.
 - I file in `pipeline/frozen/` provengono dal riferimento sperimentale e non sono stati modificati.
 
-Il percorso che ha portato a questa configurazione è descritto nella cartella [`../esperimenti/`](../esperimenti/), in particolare in [`04-selettori.md`](../esperimenti/04-selettori.md).
+Il percorso che ha portato alla configurazione candidata è descritto nella cartella [`../esperimenti/`](../esperimenti/), in particolare in [`04-selettori.md`](../esperimenti/04-selettori.md).

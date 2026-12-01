@@ -10,7 +10,7 @@ I casi d'uso previsti sono tre:
 
 | Caso d'uso | Cosa fa | Stato attuale |
 |---|---|---|
-| **UC-01** — Note, attività ed eventi | Estrae TASK / EVENT / FACT da una nota, ne classifica l'intenzione (COMMITTED, TENTATIVE, HYPOTHETICAL, COMPLETED, NEGATED, INFORMATIONAL) e decide tra PROPOSE, CLARIFY, NO_ACTION | Pipeline X0 → C2 → Z → S2-V sperimentata su Mac (esperimenti 01–09) e prototipo funzionante |
+| **UC-01** — Note, attività ed eventi | Estrae TASK / EVENT / FACT da una nota, ne classifica l'intenzione (COMMITTED, TENTATIVE, HYPOTHETICAL, COMPLETED, NEGATED, INFORMATIONAL) e decide tra PROPOSE, CLARIFY, NO_ACTION | Pipeline X0 → C2 → Z → S2-V sperimentata su Mac (esperimenti 01–09). Prototipo funzionante con la pipeline di partenza X0 → C0 → Z → S0 |
 | **UC-02** — Relazioni tra informazioni | Riconosce collegamenti tra attività, persone e progetti (appartenenza, destinatario, «prima di») | Solo progettato |
 | **UC-03** — Domande sui dati personali | Risponde a domande sull'archivio («Quali attività ho ancora aperte per il progetto Loto?») usando solo i dati memorizzati | Solo progettato |
 
@@ -106,7 +106,7 @@ Finora ho lavorato su note sintetiche che conoscevo già. Prima di tutto mi serv
 2. **Scrivere il gold prima di eseguire la pipeline**: per ogni nota, il comportamento atteso (PROPOSE / CLARIFY / NO_ACTION) e, se c'è, l'attività attesa. Un secondo annotatore etichetta in modo indipendente almeno 20 note, per misurare quanto siamo d'accordo.
 3. **C2-CTX v02 [se c'è tempo]**, con tempo limitato (massimo una settimana), da fare solo mentre aspetto le note degli altri: schema di output più semplice e regole esplicite per eventi/task, soggetto, citazioni, desideri e negazioni. Lo provo prima sulle note già note e, solo se migliora davvero, sul set nuovo.
 4. **Valutazione finale di UC-01** sul set nuovo, con la configurazione candidata (X0 → C2 → Z → S2-V) ed eventualmente con C2-CTX v02.
-5. Ricontrollare il giudizio sulla nota 019 dell'esperimento 06.
+5. ~~Ricontrollare il giudizio sulla nota 019 dell'esperimento 06.~~ Fatto il 28 novembre: il giudizio di P1 era sbagliato e ora è corretto (26 A / 4 P / 10 E).
 
 Cosa misuro: esiti A/P/E per nota, falsi popup (proposte su note che non ne richiedevano), opportunità perse, CLARIFY appropriati, accordo tra annotatori, tempo per nota.
 
@@ -208,14 +208,15 @@ Riepilogo dei passaggi già affrontati e di quelli previsti fino alla consegna d
 | 25 nov 2026 | Interfaccia I1 e confronto C2/C2-CTX v01 | Concluso |
 | 25 nov 2026 | Audit I1, correzioni I1-R e confronto delle classificazioni | Concluso |
 | 25 nov 2026 | Test di ripetibilità: 60 inferenze su 20 azioni | Concluso |
-| 26 nov 2026 | Aggiornamento del prototipo Mac con X0 → C2 → Z → S2-V | Versione di prova |
+| 26 nov 2026 | Nuova versione del prototipo Mac con interfaccia grafica (pipeline di partenza X0 → C0 → Z → S0) | Versione di prova |
 | 26 nov 2026 | Organizzazione di README, documentazione e file per GitHub | Concluso |
 
 ### Programmato — novembre 2026 / febbraio 2027
 
 | Periodo | Attività / risultato | Stato |
 |---|---|---|
-| 30 nov – 13 dic 2026 | UC-01: raccolta di circa 60 note nuove, gold, secondo annotatore e valutazione finale (M1: classificatore scelto) | Da fare |
+| 28 nov – 1 dic 2026 | UC-01: raccolta di 80 note nuove da quattro gruppi di persone, gold congelato e valutazione (esperimento 10). M1: resta C2 | Concluso |
+| dicembre 2026 | Secondo annotatore su 20 note e calcolo dell'accordo | In corso |
 | 7 – 20 dic 2026 | Prova di inferenza su Android e misure di tempi, memoria e batteria (M2: modello scelto) | Da fare |
 | 17 dic 2026 – 17 gen 2027 | App Android minima: note, suggerimenti, conferma, archivio locale, eventi nel calendario del telefono (M3: app pronta) | Da fare |
 | 12 – 29 gen 2027 | Preparazione, utilizzo e analisi del test con 5–8 utenti | Da fare |
@@ -232,13 +233,13 @@ Le stime sono in giorni di lavoro effettivo. I task in corsivo sono facoltativi 
 
 | ID | Task | Stima | Dipende da | Risultato |
 |---|---|---:|---|---|
-| T1.1 | Scrivere le istruzioni e raccogliere 60 note da 3–4 persone | 2 (+ attesa) | — | `dati/set_valutazione.csv` |
-| T1.2 | Scrivere il gold per ogni nota e congelare il protocollo | 3 | T1.1 | Gold e protocollo |
+| T1.1 | Scrivere le istruzioni e raccogliere le note nuove (**fatto: 80 note da 4 gruppi**) | 2 (+ attesa) | — | Note nuove (nei dati grezzi) |
+| T1.2 | Scrivere il gold per ogni nota e congelare il protocollo (**fatto il 1/12**) | 3 | T1.1 | Gold e protocollo |
 | T1.3 | Secondo annotatore su 20 note, calcolo dell'accordo | 1 (+ attesa) | T1.2 | Tabella di accordo |
-| *T1.4* | *C2-CTX v02, solo se c'è tempo mentre aspetto le note (massimo 7 giorni)* | *5* | — | *Esperimento 10* |
-| T1.5 | Eseguire la pipeline sul set nuovo (C2 ed eventualmente v02) | 1 | T1.2 | Output grezzi |
-| T1.6 | Revisione degli esiti, metriche, decisione sul classificatore | 3 | T1.5 | Esperimento 11, M1 |
-| T1.7 | Ricontrollare la nota 019 dell'esperimento 06 | 0,5 | — | Correzione esperimento 06 |
+| *T1.4* | *C2-CTX v02, solo se c'è tempo (non fatto: le note sono arrivate prima)* | *5* | — | — |
+| T1.5 | Eseguire la pipeline sul set nuovo (**fatto il 1/12**) | 1 | T1.2 | Output grezzi |
+| T1.6 | Revisione degli esiti, metriche, decisione sul classificatore (**fatto il 1/12, resta C2**) | 3 | T1.5 | Esperimento 10, M1 |
+| T1.7 | Ricontrollare la nota 019 dell'esperimento 06 (**fatto il 28/11**) | 0,5 | — | Correzione esperimento 06 |
 | T2.1 | Installare Node, React Native e Android SDK. App vuota sul telefono | 2 | — | Progetto `app/` |
 | T2.2 | Integrare llama.rn, caricare Qwen3-1.7B e analizzare una nota | 3 | T2.1 | Prima nota analizzata sul telefono |
 | T2.3 | Misurare tempi, memoria e batteria su 50 note | 2 | T2.2 | Tabella Mac contro Android |

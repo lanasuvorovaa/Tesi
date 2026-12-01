@@ -23,15 +23,16 @@ Entrambe le varianti hanno 39 citazioni validate e producono 18 popup, ma non su
 
 | Esito per nota | P0 atomica | P1 clausola |
 |---|---:|---:|
-| A — corretto e autonomo, o corretta assenza di popup | 16 | 25 |
+| A — corretto e autonomo, o corretta assenza di popup | 16 | 26 |
 | P — pertinente ma incompleto | 12 | 4 |
-| E — falso popup o attività omessa | 12 | 11 |
+| E — falso popup o attività omessa | 12 | 10 |
 
-Il giudizio cambia in 13 note e resta uguale nelle altre 27. Il guadagno riguarda soprattutto la completezza delle proposte:
+Il giudizio cambia in 14 note e resta uguale nelle altre 26. Il guadagno riguarda soprattutto la completezza delle proposte:
 
 - in 001, 003, 005, 006, 007, 009, 034 e 035 P1 recupera scadenze, oggetti e destinatari. Per esempio «caricare» diventa «Devo caricare il documento firmato sul portale entro le 18» e «colloquio online» diventa «Lunedì alle nove c'è il colloquio online con la cooperativa»,
 - in 002 P0 non proponeva il task esplicito, P1 sì («Stasera ricordarmi di rinnovare la tessera della biblioteca»),
-- in 017 P0 proponeva «invii» come task mio, mentre con la frase intera («Il contratto prevede che il fornitore invii...») non c'è più popup.
+- in 017 P0 proponeva «invii» come task mio, mentre con la frase intera («Il contratto prevede che il fornitore invii...») non c'è più popup,
+- in 019, «Magari un giorno imparerò a suonare il violoncello», P0 proponeva il desiderio come attività. Con la frase intera il selettore S2-V riconosce l'aspirazione e non propone nulla.
 
 Ci sono però due regressioni importanti:
 
@@ -42,11 +43,11 @@ Altri problemi restano uguali con entrambe: azioni di terzi (013, «La segreteri
 
 ## Cosa ne concludo
 
-Dare più contesto al classificatore rende le proposte spesso più complete (25 A contro 16), ma da solo non basta: può far perdere un'attività reale (004) o far comparire un falso popup (021), e non risolve negazioni, soggetti terzi e desideri vaghi. Allungare la citazione non è un'interfaccia robusta tra X2 e C2.
+Dare più contesto al classificatore rende le proposte spesso più complete (26 A contro 16), ma da solo non basta: può far perdere un'attività reale (004) o far comparire un falso popup (021), e non risolve negazioni, soggetti terzi e desideri vaghi. Allungare la citazione non è un'interfaccia robusta tra X2 e C2.
 
 Non ho promosso P1 e la configurazione candidata resta X0+C2+Z+S2-V. L'idea che porto avanti è un'interfaccia che tenga **separati** l'azione atomica (come candidato) e il contesto (clausola, modificatori, riferimenti verificati nel testo), invece di allungare sempre le citazioni. Questo però cambia l'input di C2, quindi va trattato come un nuovo esperimento sull'interfaccia e sul classificatore, non come "C2 invariato".
 
-Limiti: le 40 note sono sintetiche e le conoscevo già prima di progettare P1, quindi è una prova diagnostica di sviluppo e non una validazione indipendente. I giudizi A/P/E vengono da una revisione preliminare assistita, ancora da confermare. La policy sul caso 029 è stata decisa dopo il test S2. La proiezione per clausole è un'euristica, non un'analisi grammaticale. Nella revisione la nota 019 risulta E anche per P1, ma nei dati P1 non mostra alcun popup (il candidato viene escluso da S2-V): è un giudizio che devo ricontrollare. Infine P0 dovrebbe riprodurre X2 v02 e lo fa su 39 note su 40: l'unica differenza è 034, dove P0 propone «è confermato» e X2 v02 non proponeva nulla.
+Limiti: le 40 note sono sintetiche e le conoscevo già prima di progettare P1, quindi è una prova diagnostica di sviluppo e non una validazione indipendente. I giudizi A/P/E vengono da una revisione preliminare assistita, ancora da confermare. La policy sul caso 029 è stata decisa dopo il test S2. La proiezione per clausole è un'euristica, non un'analisi grammaticale. Nella prima revisione la nota 019 era segnata E anche per P1, ma nei dati P1 non mostra alcun popup (il candidato viene escluso da S2-V). Ho ricontrollato i risultati grezzi e corretto il giudizio in A: i conteggi qui sopra sono quelli corretti, mentre il report originale riportava 25 A / 4 P / 11 E. Infine P0 dovrebbe riprodurre X2 v02 e lo fa su 39 note su 40: l'unica differenza è 034, dove P0 propone «è confermato» e X2 v02 non proponeva nulla.
 
 ## Dati
 

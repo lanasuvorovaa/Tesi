@@ -14,7 +14,7 @@ Con quello che avevo imparato da queste prime prove ho costruito un **primo prot
 
 Prima di intervenire ho approfondito come vengono usati in pratica gli small language model: ho cercato materiale online, per capire come altre persone li provano e li adattano a compiti simili, quali modelli usano e con quali accorgimenti. Da qui sono nati il confronto tra modelli alternativi e una serie di test mirati sui singoli componenti della pipeline.
 
-Sulla base di questi risultati ho sviluppato una **nuova versione del prototipo**, che usa la configurazione emersa dagli esperimenti ed è quella presente nella cartella [`prototipo/`](prototipo/).
+Nel frattempo ho sviluppato una **nuova versione del prototipo**, con un'interfaccia grafica, che si trova nella cartella [`prototipo/`](prototipo/). Per ora usa ancora la pipeline di partenza: le componenti migliori emerse dagli esperimenti (C2 e S2-V) le integrerò nell'app Android.
 
 ## I test svolti, in ordine
 
@@ -77,7 +77,7 @@ Sulla base di questi risultati ho sviluppato una **nuova versione del prototipo*
 ### 10. Proiezione delle citazioni: P0 contro P1
 
 - **Cosa ho confrontato:** **P0**, che passa la sola azione atomica, e **P1**, che passa una clausola più estesa della nota.
-- **Risultato su 40 note:** P0 **16 corretti / 12 parziali / 12 errati**. P1 **25 corretti / 4 parziali / 11 errati**. Entrambe generavano 18 popup, ma non sugli stessi casi.
+- **Risultato su 40 note:** P0 **16 corretti / 12 parziali / 12 errati**. P1 **26 corretti / 4 parziali / 10 errati** (dopo aver corretto il giudizio sulla nota 019, segnata per errore come errata). Entrambe generavano 18 popup, ma non sugli stessi casi.
 - **Cosa ho imparato:** più contesto rende spesso le proposte più complete, ma può introdurre falsi popup o far perdere attività reali.
 - **Decisione:** progettare un'interfaccia che mantenga **azione e contesto separati**, invece di allungare sempre le citazioni.
 
@@ -105,17 +105,25 @@ Sulla base di questi risultati ho sviluppato una **nuova versione del prototipo*
 - **Risultato:** **60/60 risposte valide**, **19/20 azioni stabili** in tutti i campi. Una sola azione oscillava nell'intenzione tra `COMPLETED` e `COMMITTED`.
 - **Cosa ho imparato:** il problema principale sembra essere la **correttezza semantica**, più che la variabilità delle risposte. Una risposta ripetuta può comunque essere sbagliata.
 
+### 15. Valutazione su 80 note nuove scritte da altre persone
+
+- **Cosa volevo capire:** quanto funziona la configurazione candidata su note che non ho usato per costruire prompt e regole.
+- **Cosa ho fatto:** ho raccolto **80 note** scritte da quattro gruppi di persone, ho compilato e congelato il gold **prima** di eseguire il modello e ho fatto girare X0 → C2 → Z con i quattro selettori.
+- **Risultato con S2-V:** **29 corretti / 17 parziali / 34 errati**, contro 24 / 7 / 9 sul test da 40 note sintetiche. Gli errori sono 11 falsi popup, 18 opportunità perse e 5 popup sbagliati. Solo 3 proposte sono davvero corrette, le altre A sono note in cui giustamente non compare nessun popup.
+- **Cosa ho imparato:** le note sintetiche sovrastimavano la qualità. Più della metà delle opportunità perse (10 su 18) dipende da una sola regola del selettore (`TEMPORAL_ONLY`), che scarta azioni complete solo perché contengono una data. Gli altri errori riguardano il classificatore (negazioni, azioni di altri) e popup che non si capiscono senza la nota.
+- **Decisione:** confermo C2 e S2-V come configurazione di riferimento. I prossimi interventi riguardano la regola `TEMPORAL_ONLY` e la costruzione del popup, da verificare su note nuove.
+
 ## Dove sono arrivata
 
 La configurazione **candidata**, che non ho sostituito con le varianti sperimentali meno affidabili, è:
 
 **`X0 → C2 → Z → S2-V`**
 
-È la configurazione usata nella nuova versione del prototipo, che si trova in [`prototipo/`](prototipo/) insieme a un breve video dimostrativo.
+Il prototipo in [`prototipo/`](prototipo/), con un breve video dimostrativo, usa per ora la pipeline di partenza X0 → C0 → Z → S0. C2 e S2-V sono stati provati negli script degli esperimenti e verranno integrati nell'app.
 
 I prossimi passi, in breve:
 
-1. valutare UC-01 su un **set di note nuove**, scritte da altre persone e non usate per costruire prompt o regole, provando anche **C2-CTX v02** in un tempo limitato,
+1. ~~valutare UC-01 su un **set di note nuove**~~ fatto il 1 dicembre (esperimento 10). Resta da misurare l'accordo con un secondo annotatore,
 2. verificare che il modello giri **su un telefono Android**, misurando tempi, memoria e batteria,
 3. costruire un'**app Android minima** (in React Native, così da poterla portare in seguito anche su iPhone) con proposta, conferma, archivio locale e la possibilità di commentare le proposte,
 4. provare **UC-02 e UC-03 in forma ridotta**,
@@ -123,7 +131,7 @@ I prossimi passi, in breve:
 
 Il dettaglio di ogni fase (cosa misuro, quando la considero chiusa, cosa mi serve) è in [`PIANO_DI_LAVORO.md`](PIANO_DI_LAVORO.md).
 
-> **Nota sul metodo:** molte prove riportate qui sono diagnostiche e utilizzano note sintetiche già conosciute. I conteggi qualitativi derivano da revisioni preliminari: non vanno presentati come risultati di una validazione indipendente. I test sul solo classificatore non misurano direttamente i popup finali.
+> **Nota sul metodo:** le prove da 1 a 14 sono diagnostiche e utilizzano note sintetiche già conosciute. La prova 15 è la prima su note nuove scritte da altre persone. I conteggi qualitativi derivano da revisioni preliminari: non vanno presentati come risultati di una validazione indipendente. I test sul solo classificatore non misurano direttamente i popup finali.
 
 ## Come è organizzato il repository
 
@@ -131,7 +139,7 @@ Il dettaglio di ogni fase (cosa misuro, quando la considero chiusa, cosa mi serv
 ├── README.md          # questo file: il percorso complessivo
 ├── PIANO_DI_LAVORO.md # obiettivo finale, fasi e calendario fino alla consegna
 ├── esperimenti/       # per ogni esperimento: una descrizione (.md) e i dati (-dati.csv)
-└── prototipo/         # nucleo del codice della demo (X0 + C2 + Z + S2-V)
+└── prototipo/         # demo locale con interfaccia grafica (pipeline di partenza X0 + C0 + Z + S0)
 ```
 
 Per ogni esperimento c'è un file `.md` che racconta da dove nasce l'idea, cosa ho fatto, cosa si vede e cosa ne concludo, e un file `-dati.csv` con i risultati grezzi su cui si basano le conclusioni (una riga per nota, frammento o azione).
@@ -147,5 +155,6 @@ Per ogni esperimento c'è un file `.md` che racconta da dove nasce l'idea, cosa 
 | 07 — Interfaccia I1 e C2-CTX | 11 | [07-interfaccia-i1-c2ctx.md](esperimenti/07-interfaccia-i1-c2ctx.md) | [CSV](esperimenti/07-interfaccia-i1-c2ctx-dati.csv) |
 | 08 — Audit I1 e revisione I1-R | 12, 13 | [08-audit-i1-e-revisione-i1r.md](esperimenti/08-audit-i1-e-revisione-i1r.md) | [CSV](esperimenti/08-audit-i1-e-revisione-i1r-dati.csv) |
 | 09 — Ripetibilità C2-CTX | 14 | [09-ripetibilita-c2ctx.md](esperimenti/09-ripetibilita-c2ctx.md) | [CSV](esperimenti/09-ripetibilita-c2ctx-dati.csv) |
+| 10 — Valutazione su 80 note nuove | 15 | [10-valutazione-note-nuove.md](esperimenti/10-valutazione-note-nuove.md) | [CSV](esperimenti/10-valutazione-note-nuove-dati.csv) |
 
 Script completi, prompt, output originali e manifest con gli hash li conservo in locale. Non li ho caricati qui per non appesantire il repository. I modelli GGUF non sono inclusi.
