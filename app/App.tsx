@@ -1,45 +1,47 @@
 /**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
+ * Assistente per le note, on-device.
+ * Per ora due schermate: la nota con la proposta e la verifica della pipeline.
  */
+import React, {useState} from 'react';
+import {StatusBar, StyleSheet, View} from 'react-native';
+import {SafeAreaProvider, useSafeAreaInsets} from 'react-native-safe-area-context';
+import SchermataNota from './src/schermate/SchermataNota';
+import SchermataVerifica from './src/schermate/SchermataVerifica';
+import {Segmenti} from './src/ui/componenti';
+import {colori, spazio} from './src/ui/tema';
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+type Pagina = 'nota' | 'verifica';
 
-function App() {
-  const isDarkMode = useColorScheme() === 'dark';
-
+function Contenuto() {
+  const insets = useSafeAreaInsets();
+  const [pagina, setPagina] = useState<Pagina>('nota');
   return (
-    <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
-    </SafeAreaProvider>
-  );
-}
-
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
-
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
+    <View style={[s.radice, {paddingTop: insets.top, paddingBottom: insets.bottom}]}>
+      <View style={s.barra}>
+        <Segmenti
+          opzioni={[
+            {valore: 'nota', titolo: 'Nota'},
+            {valore: 'verifica', titolo: 'Verifica'},
+          ]}
+          valore={pagina}
+          onChange={setPagina}
+        />
+      </View>
+      {pagina === 'nota' ? <SchermataNota /> : <SchermataVerifica />}
     </View>
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});
+export default function App() {
+  return (
+    <SafeAreaProvider>
+      <StatusBar barStyle="light-content" />
+      <Contenuto />
+    </SafeAreaProvider>
+  );
+}
 
-export default App;
+const s = StyleSheet.create({
+  radice: {flex: 1, backgroundColor: colori.sfondo},
+  barra: {paddingHorizontal: spazio.l, paddingTop: spazio.s},
+});

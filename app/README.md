@@ -5,6 +5,7 @@ Qui sto costruendo l'app che porta sul telefono la pipeline UC-01. L'app usa Rea
 ## A che punto sono
 
 - **Progetto creato (2 dicembre 2026).** L'app si compila e si avvia sull'emulatore Android. `llama.rn` è già incluso, ma il modello non è ancora collegato. La prova su un telefono vero è prevista dal 6 dicembre.
+- **Prime schermate (3 dicembre 2026).** La schermata «Nota» mostra il popup e la spiegazione della decisione, per ora solo con note di esempio di cui sono registrate le risposte del modello. La schermata «Verifica» esegue le note sintetiche dentro l'app: sull'emulatore, con il motore Hermes del telefono, i risultati sono identici al Python (46 su 46). Lo stile è provvisorio, il brief per il design definitivo è in [`BRIEF_DESIGN.md`](BRIEF_DESIGN.md).
 - **Z e selettori in TypeScript (3 dicembre 2026).** Ho riscritto in TypeScript la parte deterministica della pipeline: il controllo dei frammenti estratti da X0, il gate Z con il veto semantico e i selettori S0, S1, S2-V, S2-R e S2-VR. I prompt di X0 e C2 sono copiati identici da quelli congelati degli esperimenti.
 
 ## Come ho verificato che il TypeScript fa le stesse scelte del Python
@@ -30,6 +31,10 @@ Il punto più delicato del porting sono le espressioni regolari. In Python `\w` 
 | `src/pipeline/selettore.ts` | Selettori S0, S1 e S2 |
 | `src/pipeline/prompts.generated.ts` | Prompt congelati di X0 e C2 |
 | `src/pipeline/py.ts` | Compatibilità con Python (espressioni regolari, spazi, indici) |
+| `src/pipeline/verifica.ts` | Confronto con i risultati del Python, usato dal test e dall'app |
+| `src/ui/tema.ts` | Token del design system (colori, spaziature, caratteri) |
+| `src/ui/componenti.tsx` | Componenti di base: pulsante, scheda, etichetta, campo nota |
+| `src/schermate/` | Schermate «Nota» e «Verifica» |
 
 ## Comandi
 
