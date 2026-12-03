@@ -1,0 +1,42 @@
+# App Android (React Native)
+
+Qui sto costruendo l'app che porta sul telefono la pipeline UC-01. L'app usa React Native e la libreria [`llama.rn`](https://github.com/mybigday/llama.rn), che fa girare lo stesso motore `llama.cpp` usato negli esperimenti sul Mac.
+
+## A che punto sono
+
+- **Progetto creato (2 dicembre 2026).** L'app si compila e si avvia sull'emulatore Android. `llama.rn` è già incluso, ma il modello non è ancora collegato. La prova su un telefono vero è prevista dal 6 dicembre.
+- **Z e selettori in TypeScript (3 dicembre 2026).** Ho riscritto in TypeScript la parte deterministica della pipeline: il controllo dei frammenti estratti da X0, il gate Z con il veto semantico e i selettori S0, S1, S2-V, S2-R e S2-VR. I prompt di X0 e C2 sono copiati identici da quelli congelati degli esperimenti.
+
+## Come ho verificato che il TypeScript fa le stesse scelte del Python
+
+Il test [`src/pipeline/__tests__/equivalenza.test.ts`](src/pipeline/__tests__/equivalenza.test.ts) riprende le risposte del modello già registrate e le fa passare sia nel codice Python degli esperimenti sia nel nuovo codice TypeScript. Il modello non viene rieseguito. Il test confronta, nota per nota:
+
+- il testo esatto inviato al modello,
+- i frammenti accettati e gli errori,
+- la decisione di Z per ogni frammento e i suoi motivi,
+- punteggi, motivi di esclusione e popup scelto da ciascun selettore.
+
+Su 120 note reali (il test da 40 e le 80 note nuove dell'esperimento 10) e su 46 note sintetiche i risultati sono identici. Le note reali restano fuori da GitHub, quindi qui il test gira solo sulle note sintetiche, che ho inventato per coprire i casi limite.
+
+Il punto più delicato del porting sono le espressioni regolari. In Python `\w` e `\b` riconoscono le lettere accentate, in JavaScript no, e parole come «venerdì» o «già» verrebbero trattate in modo diverso. Per questo [`src/pipeline/py.ts`](src/pipeline/py.ts) converte le espressioni regolari copiate dal Python usando le classi di caratteri ricavate da Python stesso ([`scripts/genera_classi_unicode.py`](scripts/genera_classi_unicode.py)). Ho controllato che il test se ne accorga: con il `\b` di JavaScript 14 casi danno un risultato diverso.
+
+## Struttura
+
+| File | Contenuto |
+|---|---|
+| `src/pipeline/uc01.ts` | Pipeline completa X0 → C2 → Z → S2-V. Il modello è passato come funzione |
+| `src/pipeline/estrazione.ts` | Lettura delle risposte del modello e controllo dei frammenti |
+| `src/pipeline/gateZ.ts` | Gate Z e veto semantico |
+| `src/pipeline/selettore.ts` | Selettori S0, S1 e S2 |
+| `src/pipeline/prompts.generated.ts` | Prompt congelati di X0 e C2 |
+| `src/pipeline/py.ts` | Compatibilità con Python (espressioni regolari, spazi, indici) |
+
+## Comandi
+
+```bash
+npm install
+npm test                              # test di equivalenza
+npx react-native run-android          # app sull'emulatore o sul telefono collegato
+```
+
+Per i test sulle note reali il file dei fixture va indicato con la variabile `UC01_FIXTURE_REALI`. Se il file non c'è, quella parte del test viene saltata.

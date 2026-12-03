@@ -217,6 +217,7 @@ Riepilogo dei passaggi già affrontati e di quelli previsti fino alla consegna d
 |---|---|---|
 | 28 nov – 1 dic 2026 | UC-01: raccolta di 80 note nuove da quattro gruppi di persone, gold congelato e valutazione (esperimento 10). M1: resta C2 | Concluso |
 | dicembre 2026 | Secondo annotatore su 20 note e calcolo dell'accordo | In corso |
+| 2 – 3 dic 2026 | Progetto React Native con llama.rn sull'emulatore Android. Z e selettori riscritti in TypeScript con test di equivalenza | Concluso |
 | 7 – 20 dic 2026 | Prova di inferenza su Android e misure di tempi, memoria e batteria (M2: modello scelto) | Da fare |
 | 17 dic 2026 – 17 gen 2027 | App Android minima: note, suggerimenti, conferma, archivio locale, eventi nel calendario del telefono (M3: app pronta) | Da fare |
 | 12 – 29 gen 2027 | Preparazione, utilizzo e analisi del test con 5–8 utenti | Da fare |
@@ -240,11 +241,11 @@ Le stime sono in giorni di lavoro effettivo. I task in corsivo sono facoltativi 
 | T1.5 | Eseguire la pipeline sul set nuovo (**fatto il 1/12**) | 1 | T1.2 | Output grezzi |
 | T1.6 | Revisione degli esiti, metriche, decisione sul classificatore (**fatto il 1/12, resta C2**) | 3 | T1.5 | Esperimento 10, M1 |
 | T1.7 | Ricontrollare la nota 019 dell'esperimento 06 (**fatto il 28/11**) | 0,5 | — | Correzione esperimento 06 |
-| T2.1 | Installare Node, React Native e Android SDK. App vuota sul telefono | 2 | — | Progetto `app/` |
+| T2.1 | Installare Node, React Native e Android SDK. App vuota sul telefono (**fatto sull'emulatore il 2/12, manca la prova sul telefono**) | 2 | — | Progetto `app/` |
 | T2.2 | Integrare llama.rn, caricare Qwen3-1.7B e analizzare una nota | 3 | T2.1 | Prima nota analizzata sul telefono |
 | T2.3 | Misurare tempi, memoria e batteria su 50 note | 2 | T2.2 | Tabella Mac contro Android |
 | *T2.4* | *Solo se i tempi non vanno bene: modello più piccolo o altra quantizzazione* | *2* | T2.3 | Scelta del modello, M2 |
-| T2.5 | Riscrivere Z e S2-V in TypeScript e confrontarli con la versione Python | 4 | T2.1 | Test di equivalenza |
+| T2.5 | Riscrivere Z e S2-V in TypeScript e confrontarli con la versione Python (**fatto il 3/12: risultati identici su 120 note reali e 46 sintetiche**) | 4 | T2.1 | Test di equivalenza |
 | T3.1 | Struttura dell'app e schermata di inserimento delle note | 3 | T2.1 | |
 | T3.2 | Pipeline UC-01 completa nell'app | 5 | T2.2, T2.5, M1 | |
 | T3.3 | Popup di proposta e chiarimento. Conferma, modifica, rifiuto | 4 | T3.2 | |

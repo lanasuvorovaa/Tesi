@@ -1,0 +1,5566 @@
+{
+ "meta": {
+  "creato": "2026-12-03T11:39:50",
+  "riferimento": "selettore_s2_uc01_v01 (codice congelato, hash verificati)",
+  "prompt_X0_sha256": "698baaf3599d642f5feacbe1a38889d75689297c9d26c23586d91f71001f8605",
+  "prompt_C2_sha256": "289a00ac6237e5adbdb44660e02e9f820e92774f0511f4f22b824ca21100534a",
+  "prompt_C2_atteso": "289a00ac6237e5adbdb44660e02e9f820e92774f0511f4f22b824ca21100534a"
+ },
+ "casi": [
+  {
+   "input": {
+    "id": "SINT-S01",
+    "nota": "Domani devo prenotare il furgone.",
+    "reference_datetime": "2026-12-03T09:00:00+01:00",
+    "extraction_raw": "{\"quotes\":[\"Domani devo prenotare il furgone.\"]}",
+    "classification_raw": {
+     "Domani devo prenotare il furgone.": "{\"kind\": \"TASK\", \"intent\": \"COMMITTED\"}"
+    }
+   },
+   "expected": {
+    "extraction_user": "NOTA (DATI):\n{\"text\": \"Domani devo prenotare il furgone.\"}",
+    "classification_users": [
+     "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"Domani devo prenotare il furgone.\", \"fragment\": \"Domani devo prenotare il furgone.\"}"
+    ],
+    "quotes": [
+     "Domani devo prenotare il furgone."
+    ],
+    "errors": [],
+    "candidates": [
+     {
+      "id": "C1",
+      "evidence": "Domani devo prenotare il furgone.",
+      "kind": "TASK",
+      "intent": "COMMITTED",
+      "sandbox_gate": "PROPOSE",
+      "sandbox_reasons": [],
+      "eligible": true,
+      "selector_score": 12,
+      "selector_reasons": [],
+      "selected": true
+     }
+    ],
+    "semantic_veto_sandbox": [],
+    "variants": {
+     "S1": {
+      "selected": "C1",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": true,
+        "score": 12,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-V": {
+      "selected": "C1",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": true,
+        "score": 12,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-R": {
+      "selected": "C1",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": true,
+        "score": 16,
+        "reasons": [],
+        "veto": [],
+        "ranking": [
+         "S2_R_EXPLICIT_ACTION"
+        ]
+       }
+      ]
+     },
+     "S2-VR": {
+      "selected": "C1",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": true,
+        "score": 16,
+        "reasons": [],
+        "veto": [],
+        "ranking": [
+         "S2_R_EXPLICIT_ACTION"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "input": {
+    "id": "SINT-S02",
+    "nota": "Forse un giorno aprirò un negozio di bici",
+    "reference_datetime": "2026-12-03T09:00:00+01:00",
+    "extraction_raw": "{\"quotes\":[\"Forse un giorno aprirò un negozio di bici\"]}",
+    "classification_raw": {
+     "Forse un giorno aprirò un negozio di bici": "{\"kind\": \"TASK\", \"intent\": \"TENTATIVE\"}"
+    }
+   },
+   "expected": {
+    "extraction_user": "NOTA (DATI):\n{\"text\": \"Forse un giorno aprirò un negozio di bici\"}",
+    "classification_users": [
+     "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"Forse un giorno aprirò un negozio di bici\", \"fragment\": \"Forse un giorno aprirò un negozio di bici\"}"
+    ],
+    "quotes": [
+     "Forse un giorno aprirò un negozio di bici"
+    ],
+    "errors": [],
+    "candidates": [
+     {
+      "id": "C1",
+      "evidence": "Forse un giorno aprirò un negozio di bici",
+      "kind": "TASK",
+      "intent": "TENTATIVE",
+      "sandbox_gate": "CLARIFY",
+      "sandbox_reasons": [],
+      "eligible": true,
+      "selector_score": 0,
+      "selector_reasons": [],
+      "selected": true
+     }
+    ],
+    "semantic_veto_sandbox": [],
+    "variants": {
+     "S1": {
+      "selected": "C1",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": true,
+        "score": 0,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-V": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 0,
+        "reasons": [
+         "S2_V_ASPIRATION_NO_ACTION"
+        ],
+        "veto": [
+         "S2_V_ASPIRATION_NO_ACTION"
+        ],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-R": {
+      "selected": "C1",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": true,
+        "score": -3,
+        "reasons": [],
+        "veto": [],
+        "ranking": [
+         "S2_R_ASPIRATION"
+        ]
+       }
+      ]
+     },
+     "S2-VR": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": -3,
+        "reasons": [
+         "S2_V_ASPIRATION_NO_ACTION"
+        ],
+        "veto": [
+         "S2_V_ASPIRATION_NO_ACTION"
+        ],
+        "ranking": [
+         "S2_R_ASPIRATION"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "input": {
+    "id": "SINT-S03",
+    "nota": "La società attende i documenti: gli mando la scansione domattina.",
+    "reference_datetime": "2026-12-03T09:00:00+01:00",
+    "extraction_raw": "{\"quotes\":[\"La società attende i documenti\",\"gli mando la scansione domattina\"]}",
+    "classification_raw": {
+     "La società attende i documenti": "{\"kind\": \"TASK\", \"intent\": \"COMMITTED\"}",
+     "gli mando la scansione domattina": "{\"kind\": \"TASK\", \"intent\": \"COMMITTED\"}"
+    }
+   },
+   "expected": {
+    "extraction_user": "NOTA (DATI):\n{\"text\": \"La società attende i documenti: gli mando la scansione domattina.\"}",
+    "classification_users": [
+     "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"La società attende i documenti: gli mando la scansione domattina.\", \"fragment\": \"La società attende i documenti\"}",
+     "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"La società attende i documenti: gli mando la scansione domattina.\", \"fragment\": \"gli mando la scansione domattina\"}"
+    ],
+    "quotes": [
+     "La società attende i documenti",
+     "gli mando la scansione domattina"
+    ],
+    "errors": [],
+    "candidates": [
+     {
+      "id": "C1",
+      "evidence": "La società attende i documenti",
+      "kind": "TASK",
+      "intent": "COMMITTED",
+      "sandbox_gate": "PROPOSE",
+      "sandbox_reasons": [],
+      "eligible": true,
+      "selector_score": 1,
+      "selector_reasons": [],
+      "selected": true
+     },
+     {
+      "id": "C2",
+      "evidence": "gli mando la scansione domattina",
+      "kind": "TASK",
+      "intent": "COMMITTED",
+      "sandbox_gate": "PROPOSE",
+      "sandbox_reasons": [],
+      "eligible": true,
+      "selector_score": 1,
+      "selector_reasons": [],
+      "selected": false
+     }
+    ],
+    "semantic_veto_sandbox": [],
+    "variants": {
+     "S1": {
+      "selected": "C1",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": true,
+        "score": 1,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C2",
+        "eligible": true,
+        "score": 1,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-V": {
+      "selected": "C2",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 1,
+        "reasons": [
+         "S2_V_DESCRIPTIVE_CLAUSE"
+        ],
+        "veto": [
+         "S2_V_DESCRIPTIVE_CLAUSE"
+        ],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C2",
+        "eligible": true,
+        "score": 1,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-R": {
+      "selected": "C2",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": true,
+        "score": -4,
+        "reasons": [],
+        "veto": [],
+        "ranking": [
+         "S2_R_DESCRIPTIVE"
+        ]
+       },
+       {
+        "candidate_id": "C2",
+        "eligible": true,
+        "score": 5,
+        "reasons": [],
+        "veto": [],
+        "ranking": [
+         "S2_R_EXPLICIT_ACTION"
+        ]
+       }
+      ]
+     },
+     "S2-VR": {
+      "selected": "C2",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": -4,
+        "reasons": [
+         "S2_V_DESCRIPTIVE_CLAUSE"
+        ],
+        "veto": [
+         "S2_V_DESCRIPTIVE_CLAUSE"
+        ],
+        "ranking": [
+         "S2_R_DESCRIPTIVE"
+        ]
+       },
+       {
+        "candidate_id": "C2",
+        "eligible": true,
+        "score": 5,
+        "reasons": [],
+        "veto": [],
+        "ranking": [
+         "S2_R_EXPLICIT_ACTION"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "input": {
+    "id": "SINT-S04",
+    "nota": "Ho già pagato la bolletta, domani devo chiamare il tecnico",
+    "reference_datetime": "2026-12-03T09:00:00+01:00",
+    "extraction_raw": "{\"quotes\":[\"Ho già pagato la bolletta\",\"domani devo chiamare il tecnico\"]}",
+    "classification_raw": {
+     "Ho già pagato la bolletta": "{\"kind\": \"TASK\", \"intent\": \"COMMITTED\"}",
+     "domani devo chiamare il tecnico": "{\"kind\": \"TASK\", \"intent\": \"COMMITTED\"}"
+    }
+   },
+   "expected": {
+    "extraction_user": "NOTA (DATI):\n{\"text\": \"Ho già pagato la bolletta, domani devo chiamare il tecnico\"}",
+    "classification_users": [
+     "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"Ho già pagato la bolletta, domani devo chiamare il tecnico\", \"fragment\": \"Ho già pagato la bolletta\"}",
+     "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"Ho già pagato la bolletta, domani devo chiamare il tecnico\", \"fragment\": \"domani devo chiamare il tecnico\"}"
+    ],
+    "quotes": [
+     "Ho già pagato la bolletta",
+     "domani devo chiamare il tecnico"
+    ],
+    "errors": [],
+    "candidates": [
+     {
+      "id": "C1",
+      "evidence": "Ho già pagato la bolletta",
+      "kind": "TASK",
+      "intent": "COMMITTED",
+      "sandbox_gate": "BLOCKED",
+      "sandbox_reasons": [
+       "SEMANTIC_EXPLICIT_COMPLETION"
+      ],
+      "eligible": false,
+      "selector_score": 0,
+      "selector_reasons": [
+       "COMPLETED_CONTEXT",
+       "NOT_ACTIONABLE_BASELINE",
+       "PREVIOUS_GATE_BLOCKED"
+      ],
+      "selected": false
+     },
+     {
+      "id": "C2",
+      "evidence": "domani devo chiamare il tecnico",
+      "kind": "TASK",
+      "intent": "COMMITTED",
+      "sandbox_gate": "PROPOSE",
+      "sandbox_reasons": [],
+      "eligible": true,
+      "selector_score": 12,
+      "selector_reasons": [],
+      "selected": true
+     }
+    ],
+    "semantic_veto_sandbox": [
+     {
+      "candidate_id": "C1",
+      "veto": [
+       "EXPLICIT_COMPLETION"
+      ]
+     }
+    ],
+    "variants": {
+     "S1": {
+      "selected": "C2",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 0,
+        "reasons": [
+         "COMPLETED_CONTEXT",
+         "NOT_ACTIONABLE_BASELINE",
+         "PREVIOUS_GATE_BLOCKED"
+        ],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C2",
+        "eligible": true,
+        "score": 12,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-V": {
+      "selected": "C2",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 0,
+        "reasons": [
+         "COMPLETED_CONTEXT",
+         "NOT_ACTIONABLE_BASELINE",
+         "PREVIOUS_GATE_BLOCKED"
+        ],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C2",
+        "eligible": true,
+        "score": 12,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-R": {
+      "selected": "C2",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 0,
+        "reasons": [
+         "COMPLETED_CONTEXT",
+         "NOT_ACTIONABLE_BASELINE",
+         "PREVIOUS_GATE_BLOCKED"
+        ],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C2",
+        "eligible": true,
+        "score": 16,
+        "reasons": [],
+        "veto": [],
+        "ranking": [
+         "S2_R_EXPLICIT_ACTION"
+        ]
+       }
+      ]
+     },
+     "S2-VR": {
+      "selected": "C2",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 0,
+        "reasons": [
+         "COMPLETED_CONTEXT",
+         "NOT_ACTIONABLE_BASELINE",
+         "PREVIOUS_GATE_BLOCKED"
+        ],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C2",
+        "eligible": true,
+        "score": 16,
+        "reasons": [],
+        "veto": [],
+        "ranking": [
+         "S2_R_EXPLICIT_ACTION"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "input": {
+    "id": "SINT-S05",
+    "nota": "Se avessi tempo, verificherei il file",
+    "reference_datetime": "2026-12-03T09:00:00+01:00",
+    "extraction_raw": "{\"quotes\":[\"verificherei il file\"]}",
+    "classification_raw": {
+     "verificherei il file": "{\"kind\": \"TASK\", \"intent\": \"HYPOTHETICAL\"}"
+    }
+   },
+   "expected": {
+    "extraction_user": "NOTA (DATI):\n{\"text\": \"Se avessi tempo, verificherei il file\"}",
+    "classification_users": [
+     "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"Se avessi tempo, verificherei il file\", \"fragment\": \"verificherei il file\"}"
+    ],
+    "quotes": [
+     "verificherei il file"
+    ],
+    "errors": [],
+    "candidates": [
+     {
+      "id": "C1",
+      "evidence": "verificherei il file",
+      "kind": "TASK",
+      "intent": "HYPOTHETICAL",
+      "sandbox_gate": "BLOCKED",
+      "sandbox_reasons": [
+       "POLICY_INTENT_CONFLICT"
+      ],
+      "eligible": false,
+      "selector_score": 0,
+      "selector_reasons": [
+       "HYPOTHETICAL_CONTEXT",
+       "NOT_ACTIONABLE_BASELINE",
+       "PREVIOUS_GATE_BLOCKED"
+      ],
+      "selected": false
+     }
+    ],
+    "semantic_veto_sandbox": [],
+    "variants": {
+     "S1": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 0,
+        "reasons": [
+         "HYPOTHETICAL_CONTEXT",
+         "NOT_ACTIONABLE_BASELINE",
+         "PREVIOUS_GATE_BLOCKED"
+        ],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-V": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 0,
+        "reasons": [
+         "HYPOTHETICAL_CONTEXT",
+         "NOT_ACTIONABLE_BASELINE",
+         "PREVIOUS_GATE_BLOCKED"
+        ],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-R": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 0,
+        "reasons": [
+         "HYPOTHETICAL_CONTEXT",
+         "NOT_ACTIONABLE_BASELINE",
+         "PREVIOUS_GATE_BLOCKED"
+        ],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-VR": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 0,
+        "reasons": [
+         "HYPOTHETICAL_CONTEXT",
+         "NOT_ACTIONABLE_BASELINE",
+         "PREVIOUS_GATE_BLOCKED"
+        ],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "input": {
+    "id": "SINT-S06",
+    "nota": "Marta ha scritto: «domani portare la torta alle 10»",
+    "reference_datetime": "2026-12-03T09:00:00+01:00",
+    "extraction_raw": "{\"quotes\":[\"domani portare la torta alle 10\"]}",
+    "classification_raw": {
+     "domani portare la torta alle 10": "{\"kind\": \"TASK\", \"intent\": \"COMMITTED\"}"
+    }
+   },
+   "expected": {
+    "extraction_user": "NOTA (DATI):\n{\"text\": \"Marta ha scritto: «domani portare la torta alle 10»\"}",
+    "classification_users": [
+     "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"Marta ha scritto: «domani portare la torta alle 10»\", \"fragment\": \"domani portare la torta alle 10\"}"
+    ],
+    "quotes": [
+     "domani portare la torta alle 10"
+    ],
+    "errors": [],
+    "candidates": [
+     {
+      "id": "C1",
+      "evidence": "domani portare la torta alle 10",
+      "kind": "TASK",
+      "intent": "COMMITTED",
+      "sandbox_gate": "BLOCKED",
+      "sandbox_reasons": [
+       "SEMANTIC_QUOTED_CONTENT"
+      ],
+      "eligible": false,
+      "selector_score": 8,
+      "selector_reasons": [
+       "NOT_ACTIONABLE_BASELINE",
+       "PREVIOUS_GATE_BLOCKED",
+       "QUOTED_CONTENT"
+      ],
+      "selected": false
+     }
+    ],
+    "semantic_veto_sandbox": [
+     {
+      "candidate_id": "C1",
+      "veto": [
+       "QUOTED_CONTENT"
+      ]
+     }
+    ],
+    "variants": {
+     "S1": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 8,
+        "reasons": [
+         "NOT_ACTIONABLE_BASELINE",
+         "PREVIOUS_GATE_BLOCKED",
+         "QUOTED_CONTENT"
+        ],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-V": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 8,
+        "reasons": [
+         "NOT_ACTIONABLE_BASELINE",
+         "PREVIOUS_GATE_BLOCKED",
+         "QUOTED_CONTENT"
+        ],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-R": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 8,
+        "reasons": [
+         "NOT_ACTIONABLE_BASELINE",
+         "PREVIOUS_GATE_BLOCKED",
+         "QUOTED_CONTENT"
+        ],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-VR": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 8,
+        "reasons": [
+         "NOT_ACTIONABLE_BASELINE",
+         "PREVIOUS_GATE_BLOCKED",
+         "QUOTED_CONTENT"
+        ],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "input": {
+    "id": "SINT-S07",
+    "nota": "Non devo chiamare Luca. Invece devo scrivere a Paolo entro venerdì",
+    "reference_datetime": "2026-12-03T09:00:00+01:00",
+    "extraction_raw": "{\"quotes\":[\"Non devo chiamare Luca\",\"devo scrivere a Paolo entro venerdì\"]}",
+    "classification_raw": {
+     "Non devo chiamare Luca": "{\"kind\": \"TASK\", \"intent\": \"NEGATED\"}",
+     "devo scrivere a Paolo entro venerdì": "{\"kind\": \"TASK\", \"intent\": \"COMMITTED\"}"
+    }
+   },
+   "expected": {
+    "extraction_user": "NOTA (DATI):\n{\"text\": \"Non devo chiamare Luca. Invece devo scrivere a Paolo entro venerdì\"}",
+    "classification_users": [
+     "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"Non devo chiamare Luca. Invece devo scrivere a Paolo entro venerdì\", \"fragment\": \"Non devo chiamare Luca\"}",
+     "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"Non devo chiamare Luca. Invece devo scrivere a Paolo entro venerdì\", \"fragment\": \"devo scrivere a Paolo entro venerdì\"}"
+    ],
+    "quotes": [
+     "Non devo chiamare Luca",
+     "devo scrivere a Paolo entro venerdì"
+    ],
+    "errors": [],
+    "candidates": [
+     {
+      "id": "C1",
+      "evidence": "Non devo chiamare Luca",
+      "kind": "TASK",
+      "intent": "NEGATED",
+      "sandbox_gate": "BLOCKED",
+      "sandbox_reasons": [
+       "NOT_AN_ACTIONABLE_INTENT"
+      ],
+      "eligible": false,
+      "selector_score": 10,
+      "selector_reasons": [
+       "NEGATED_CONTEXT",
+       "NOT_ACTIONABLE_BASELINE",
+       "PREVIOUS_GATE_BLOCKED"
+      ],
+      "selected": false
+     },
+     {
+      "id": "C2",
+      "evidence": "devo scrivere a Paolo entro venerdì",
+      "kind": "TASK",
+      "intent": "COMMITTED",
+      "sandbox_gate": "PROPOSE",
+      "sandbox_reasons": [],
+      "eligible": true,
+      "selector_score": 12,
+      "selector_reasons": [],
+      "selected": true
+     }
+    ],
+    "semantic_veto_sandbox": [],
+    "variants": {
+     "S1": {
+      "selected": "C2",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 10,
+        "reasons": [
+         "NEGATED_CONTEXT",
+         "NOT_ACTIONABLE_BASELINE",
+         "PREVIOUS_GATE_BLOCKED"
+        ],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C2",
+        "eligible": true,
+        "score": 12,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-V": {
+      "selected": "C2",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 10,
+        "reasons": [
+         "NEGATED_CONTEXT",
+         "NOT_ACTIONABLE_BASELINE",
+         "PREVIOUS_GATE_BLOCKED"
+        ],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C2",
+        "eligible": true,
+        "score": 12,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-R": {
+      "selected": "C2",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 14,
+        "reasons": [
+         "NEGATED_CONTEXT",
+         "NOT_ACTIONABLE_BASELINE",
+         "PREVIOUS_GATE_BLOCKED"
+        ],
+        "veto": [],
+        "ranking": [
+         "S2_R_EXPLICIT_ACTION"
+        ]
+       },
+       {
+        "candidate_id": "C2",
+        "eligible": true,
+        "score": 16,
+        "reasons": [],
+        "veto": [],
+        "ranking": [
+         "S2_R_EXPLICIT_ACTION"
+        ]
+       }
+      ]
+     },
+     "S2-VR": {
+      "selected": "C2",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 14,
+        "reasons": [
+         "NEGATED_CONTEXT",
+         "NOT_ACTIONABLE_BASELINE",
+         "PREVIOUS_GATE_BLOCKED"
+        ],
+        "veto": [],
+        "ranking": [
+         "S2_R_EXPLICIT_ACTION"
+        ]
+       },
+       {
+        "candidate_id": "C2",
+        "eligible": true,
+        "score": 16,
+        "reasons": [],
+        "veto": [],
+        "ranking": [
+         "S2_R_EXPLICIT_ACTION"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "input": {
+    "id": "SINT-S08",
+    "nota": "cena con Giulia o Marco giovedì, forse",
+    "reference_datetime": "2026-12-03T09:00:00+01:00",
+    "extraction_raw": "{\"quotes\":[\"cena con Giulia\",\"o Marco\",\"giovedì\"]}",
+    "classification_raw": {
+     "cena con Giulia": "{\"kind\": \"EVENT\", \"intent\": \"TENTATIVE\"}",
+     "o Marco": "{\"kind\": \"FACT\", \"intent\": \"INFORMATIONAL\"}",
+     "giovedì": "{\"kind\": \"FACT\", \"intent\": \"INFORMATIONAL\"}"
+    }
+   },
+   "expected": {
+    "extraction_user": "NOTA (DATI):\n{\"text\": \"cena con Giulia o Marco giovedì, forse\"}",
+    "classification_users": [
+     "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"cena con Giulia o Marco giovedì, forse\", \"fragment\": \"cena con Giulia\"}",
+     "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"cena con Giulia o Marco giovedì, forse\", \"fragment\": \"o Marco\"}",
+     "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"cena con Giulia o Marco giovedì, forse\", \"fragment\": \"giovedì\"}"
+    ],
+    "quotes": [
+     "cena con Giulia",
+     "o Marco",
+     "giovedì"
+    ],
+    "errors": [],
+    "candidates": [
+     {
+      "id": "C1",
+      "evidence": "cena con Giulia",
+      "kind": "EVENT",
+      "intent": "TENTATIVE",
+      "sandbox_gate": "CLARIFY",
+      "sandbox_reasons": [],
+      "eligible": false,
+      "selector_score": 0,
+      "selector_reasons": [
+       "MISSING_ALTERNATIVE"
+      ],
+      "selected": false
+     },
+     {
+      "id": "C2",
+      "evidence": "o Marco",
+      "kind": "FACT",
+      "intent": "INFORMATIONAL",
+      "sandbox_gate": "BLOCKED",
+      "sandbox_reasons": [
+       "UNSUPPORTED_KIND_FOR_PROPOSAL",
+       "CAPABILITY_NOT_VERIFIED",
+       "NOT_AN_ACTIONABLE_INTENT"
+      ],
+      "eligible": false,
+      "selector_score": -3,
+      "selector_reasons": [
+       "NOT_ACTIONABLE_BASELINE",
+       "PREVIOUS_GATE_BLOCKED"
+      ],
+      "selected": false
+     },
+     {
+      "id": "C3",
+      "evidence": "giovedì",
+      "kind": "FACT",
+      "intent": "INFORMATIONAL",
+      "sandbox_gate": "BLOCKED",
+      "sandbox_reasons": [
+       "UNSUPPORTED_KIND_FOR_PROPOSAL",
+       "CAPABILITY_NOT_VERIFIED",
+       "NOT_AN_ACTIONABLE_INTENT"
+      ],
+      "eligible": false,
+      "selector_score": -2,
+      "selector_reasons": [
+       "NOT_ACTIONABLE_BASELINE",
+       "PREVIOUS_GATE_BLOCKED",
+       "STANDALONE_QUALIFIER",
+       "TEMPORAL_ONLY"
+      ],
+      "selected": false
+     }
+    ],
+    "semantic_veto_sandbox": [],
+    "variants": {
+     "S1": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 0,
+        "reasons": [
+         "MISSING_ALTERNATIVE"
+        ],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C2",
+        "eligible": false,
+        "score": -3,
+        "reasons": [
+         "NOT_ACTIONABLE_BASELINE",
+         "PREVIOUS_GATE_BLOCKED",
+         "S1_DANGLING_CONNECTOR"
+        ],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C3",
+        "eligible": false,
+        "score": -2,
+        "reasons": [
+         "NOT_ACTIONABLE_BASELINE",
+         "PREVIOUS_GATE_BLOCKED",
+         "STANDALONE_QUALIFIER",
+         "TEMPORAL_ONLY"
+        ],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-V": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 0,
+        "reasons": [
+         "MISSING_ALTERNATIVE"
+        ],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C2",
+        "eligible": false,
+        "score": -3,
+        "reasons": [
+         "NOT_ACTIONABLE_BASELINE",
+         "PREVIOUS_GATE_BLOCKED",
+         "S1_DANGLING_CONNECTOR"
+        ],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C3",
+        "eligible": false,
+        "score": -2,
+        "reasons": [
+         "NOT_ACTIONABLE_BASELINE",
+         "PREVIOUS_GATE_BLOCKED",
+         "STANDALONE_QUALIFIER",
+         "TEMPORAL_ONLY"
+        ],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-R": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 0,
+        "reasons": [
+         "MISSING_ALTERNATIVE"
+        ],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C2",
+        "eligible": false,
+        "score": -3,
+        "reasons": [
+         "NOT_ACTIONABLE_BASELINE",
+         "PREVIOUS_GATE_BLOCKED",
+         "S1_DANGLING_CONNECTOR"
+        ],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C3",
+        "eligible": false,
+        "score": -2,
+        "reasons": [
+         "NOT_ACTIONABLE_BASELINE",
+         "PREVIOUS_GATE_BLOCKED",
+         "STANDALONE_QUALIFIER",
+         "TEMPORAL_ONLY"
+        ],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-VR": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 0,
+        "reasons": [
+         "MISSING_ALTERNATIVE"
+        ],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C2",
+        "eligible": false,
+        "score": -3,
+        "reasons": [
+         "NOT_ACTIONABLE_BASELINE",
+         "PREVIOUS_GATE_BLOCKED",
+         "S1_DANGLING_CONNECTOR"
+        ],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C3",
+        "eligible": false,
+        "score": -2,
+        "reasons": [
+         "NOT_ACTIONABLE_BASELINE",
+         "PREVIOUS_GATE_BLOCKED",
+         "STANDALONE_QUALIFIER",
+         "TEMPORAL_ONLY"
+        ],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "input": {
+    "id": "SINT-S09",
+    "nota": "entro il 30 rinnovare assicurazione scooter",
+    "reference_datetime": "2026-12-03T09:00:00+01:00",
+    "extraction_raw": "{\"quotes\":[\"entro il 30 rinnovare assicurazione scooter\"]}",
+    "classification_raw": {
+     "entro il 30 rinnovare assicurazione scooter": "{\"kind\": \"TASK\", \"intent\": \"COMMITTED\"}"
+    }
+   },
+   "expected": {
+    "extraction_user": "NOTA (DATI):\n{\"text\": \"entro il 30 rinnovare assicurazione scooter\"}",
+    "classification_users": [
+     "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"entro il 30 rinnovare assicurazione scooter\", \"fragment\": \"entro il 30 rinnovare assicurazione scooter\"}"
+    ],
+    "quotes": [
+     "entro il 30 rinnovare assicurazione scooter"
+    ],
+    "errors": [],
+    "candidates": [
+     {
+      "id": "C1",
+      "evidence": "entro il 30 rinnovare assicurazione scooter",
+      "kind": "TASK",
+      "intent": "COMMITTED",
+      "sandbox_gate": "PROPOSE",
+      "sandbox_reasons": [],
+      "eligible": false,
+      "selector_score": 2,
+      "selector_reasons": [
+       "TEMPORAL_ONLY"
+      ],
+      "selected": false
+     }
+    ],
+    "semantic_veto_sandbox": [],
+    "variants": {
+     "S1": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 2,
+        "reasons": [
+         "TEMPORAL_ONLY"
+        ],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-V": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 2,
+        "reasons": [
+         "TEMPORAL_ONLY"
+        ],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-R": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 2,
+        "reasons": [
+         "TEMPORAL_ONLY"
+        ],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-VR": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 2,
+        "reasons": [
+         "TEMPORAL_ONLY"
+        ],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "input": {
+    "id": "SINT-S10",
+    "nota": "stasera lavatrice 🧺 poi stendere",
+    "reference_datetime": "2026-12-03T09:00:00+01:00",
+    "extraction_raw": "{\"quotes\":[\"stasera lavatrice 🧺\",\"poi stendere\"]}",
+    "classification_raw": {
+     "stasera lavatrice 🧺": "{\"kind\": \"TASK\", \"intent\": \"COMMITTED\"}",
+     "poi stendere": "{\"kind\": \"TASK\", \"intent\": \"COMMITTED\"}"
+    }
+   },
+   "expected": {
+    "extraction_user": "NOTA (DATI):\n{\"text\": \"stasera lavatrice 🧺 poi stendere\"}",
+    "classification_users": [
+     "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"stasera lavatrice 🧺 poi stendere\", \"fragment\": \"stasera lavatrice 🧺\"}",
+     "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"stasera lavatrice 🧺 poi stendere\", \"fragment\": \"poi stendere\"}"
+    ],
+    "quotes": [
+     "stasera lavatrice 🧺",
+     "poi stendere"
+    ],
+    "errors": [],
+    "candidates": [
+     {
+      "id": "C1",
+      "evidence": "stasera lavatrice 🧺",
+      "kind": "TASK",
+      "intent": "COMMITTED",
+      "sandbox_gate": "PROPOSE",
+      "sandbox_reasons": [],
+      "eligible": true,
+      "selector_score": 1,
+      "selector_reasons": [],
+      "selected": true
+     },
+     {
+      "id": "C2",
+      "evidence": "poi stendere",
+      "kind": "TASK",
+      "intent": "COMMITTED",
+      "sandbox_gate": "PROPOSE",
+      "sandbox_reasons": [],
+      "eligible": true,
+      "selector_score": -2,
+      "selector_reasons": [],
+      "selected": false
+     }
+    ],
+    "semantic_veto_sandbox": [],
+    "variants": {
+     "S1": {
+      "selected": "C1",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": true,
+        "score": 1,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C2",
+        "eligible": true,
+        "score": -2,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-V": {
+      "selected": "C1",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": true,
+        "score": 1,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C2",
+        "eligible": true,
+        "score": -2,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-R": {
+      "selected": "C1",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": true,
+        "score": 1,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C2",
+        "eligible": true,
+        "score": -2,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-VR": {
+      "selected": "C1",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": true,
+        "score": 1,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C2",
+        "eligible": true,
+        "score": -2,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "input": {
+    "id": "SINT-S11",
+    "nota": "visita dal dentista martedì alle 15",
+    "reference_datetime": "2026-12-03T09:00:00+01:00",
+    "extraction_raw": "```json\n{\"quotes\":[\"visita dal dentista martedì alle 15\"]}\n```",
+    "classification_raw": {
+     "visita dal dentista martedì alle 15": "{\"kind\": \"EVENT\", \"intent\": \"COMMITTED\"}"
+    }
+   },
+   "expected": {
+    "extraction_user": "NOTA (DATI):\n{\"text\": \"visita dal dentista martedì alle 15\"}",
+    "classification_users": [
+     "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"visita dal dentista martedì alle 15\", \"fragment\": \"visita dal dentista martedì alle 15\"}"
+    ],
+    "quotes": [
+     "visita dal dentista martedì alle 15"
+    ],
+    "errors": [],
+    "candidates": [
+     {
+      "id": "C1",
+      "evidence": "visita dal dentista martedì alle 15",
+      "kind": "EVENT",
+      "intent": "COMMITTED",
+      "sandbox_gate": "PROPOSE",
+      "sandbox_reasons": [],
+      "eligible": true,
+      "selector_score": 8,
+      "selector_reasons": [],
+      "selected": true
+     }
+    ],
+    "semantic_veto_sandbox": [],
+    "variants": {
+     "S1": {
+      "selected": "C1",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": true,
+        "score": 8,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-V": {
+      "selected": "C1",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": true,
+        "score": 8,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-R": {
+      "selected": "C1",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": true,
+        "score": 8,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-VR": {
+      "selected": "C1",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": true,
+        "score": 8,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "input": {
+    "id": "SINT-S12",
+    "nota": "comprare il pane",
+    "reference_datetime": "2026-12-03T09:00:00+01:00",
+    "extraction_raw": "non è json",
+    "classification_raw": {}
+   },
+   "expected": {
+    "extraction_user": "NOTA (DATI):\n{\"text\": \"comprare il pane\"}",
+    "classification_users": [],
+    "quotes": [],
+    "errors": [
+     "JSON_ESTRAZIONE_NON_VALIDO",
+     "INVALID_QUOTES_FORMAT"
+    ],
+    "candidates": [],
+    "semantic_veto_sandbox": [],
+    "variants": {
+     "S1": {
+      "selected": null,
+      "candidates": []
+     },
+     "S2-V": {
+      "selected": null,
+      "candidates": []
+     },
+     "S2-R": {
+      "selected": null,
+      "candidates": []
+     },
+     "S2-VR": {
+      "selected": null,
+      "candidates": []
+     }
+    }
+   }
+  },
+  {
+   "input": {
+    "id": "SINT-S13",
+    "nota": "comprare il pane",
+    "reference_datetime": "2026-12-03T09:00:00+01:00",
+    "extraction_raw": "[]",
+    "classification_raw": {}
+   },
+   "expected": {
+    "extraction_user": "NOTA (DATI):\n{\"text\": \"comprare il pane\"}",
+    "classification_users": [],
+    "quotes": [],
+    "errors": [
+     "JSON_ESTRAZIONE_NON_VALIDO",
+     "INVALID_QUOTES_FORMAT"
+    ],
+    "candidates": [],
+    "semantic_veto_sandbox": [],
+    "variants": {
+     "S1": {
+      "selected": null,
+      "candidates": []
+     },
+     "S2-V": {
+      "selected": null,
+      "candidates": []
+     },
+     "S2-R": {
+      "selected": null,
+      "candidates": []
+     },
+     "S2-VR": {
+      "selected": null,
+      "candidates": []
+     }
+    }
+   }
+  },
+  {
+   "input": {
+    "id": "SINT-S14",
+    "nota": "comprare il pane",
+    "reference_datetime": "2026-12-03T09:00:00+01:00",
+    "extraction_raw": "{\"quotes\":[\"comprare il pane\"],\"extra\":1}",
+    "classification_raw": {}
+   },
+   "expected": {
+    "extraction_user": "NOTA (DATI):\n{\"text\": \"comprare il pane\"}",
+    "classification_users": [],
+    "quotes": [],
+    "errors": [
+     "INVALID_QUOTES_FORMAT"
+    ],
+    "candidates": [],
+    "semantic_veto_sandbox": [],
+    "variants": {
+     "S1": {
+      "selected": null,
+      "candidates": []
+     },
+     "S2-V": {
+      "selected": null,
+      "candidates": []
+     },
+     "S2-R": {
+      "selected": null,
+      "candidates": []
+     },
+     "S2-VR": {
+      "selected": null,
+      "candidates": []
+     }
+    }
+   }
+  },
+  {
+   "input": {
+    "id": "SINT-S15",
+    "nota": "pane e pane",
+    "reference_datetime": "2026-12-03T09:00:00+01:00",
+    "extraction_raw": "{\"quotes\":[\"pane\",\"e pane\"]}",
+    "classification_raw": {
+     "e pane": "{\"kind\": \"FACT\", \"intent\": \"INFORMATIONAL\"}"
+    }
+   },
+   "expected": {
+    "extraction_user": "NOTA (DATI):\n{\"text\": \"pane e pane\"}",
+    "classification_users": [
+     "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"pane e pane\", \"fragment\": \"e pane\"}"
+    ],
+    "quotes": [
+     "e pane"
+    ],
+    "errors": [
+     "QUOTE_0_INVALID_OR_NOT_UNIQUE"
+    ],
+    "candidates": [
+     {
+      "id": "C1",
+      "evidence": "e pane",
+      "kind": "FACT",
+      "intent": "INFORMATIONAL",
+      "sandbox_gate": "BLOCKED",
+      "sandbox_reasons": [
+       "UNSUPPORTED_KIND_FOR_PROPOSAL",
+       "CAPABILITY_NOT_VERIFIED",
+       "NOT_AN_ACTIONABLE_INTENT"
+      ],
+      "eligible": false,
+      "selector_score": -3,
+      "selector_reasons": [
+       "NOT_ACTIONABLE_BASELINE",
+       "PREVIOUS_GATE_BLOCKED"
+      ],
+      "selected": false
+     }
+    ],
+    "semantic_veto_sandbox": [],
+    "variants": {
+     "S1": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": -3,
+        "reasons": [
+         "NOT_ACTIONABLE_BASELINE",
+         "PREVIOUS_GATE_BLOCKED"
+        ],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-V": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": -3,
+        "reasons": [
+         "NOT_ACTIONABLE_BASELINE",
+         "PREVIOUS_GATE_BLOCKED"
+        ],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-R": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": -3,
+        "reasons": [
+         "NOT_ACTIONABLE_BASELINE",
+         "PREVIOUS_GATE_BLOCKED"
+        ],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-VR": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": -3,
+        "reasons": [
+         "NOT_ACTIONABLE_BASELINE",
+         "PREVIOUS_GATE_BLOCKED"
+        ],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "input": {
+    "id": "SINT-S16",
+    "nota": "chiamare il medico per la ricetta",
+    "reference_datetime": "2026-12-03T09:00:00+01:00",
+    "extraction_raw": "{\"quotes\":[\"chiamare il medico\",\"il medico per la ricetta\"]}",
+    "classification_raw": {
+     "chiamare il medico": "{\"kind\": \"TASK\", \"intent\": \"COMMITTED\"}",
+     "il medico per la ricetta": "{\"kind\": \"TASK\", \"intent\": \"COMMITTED\"}"
+    }
+   },
+   "expected": {
+    "extraction_user": "NOTA (DATI):\n{\"text\": \"chiamare il medico per la ricetta\"}",
+    "classification_users": [
+     "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"chiamare il medico per la ricetta\", \"fragment\": \"chiamare il medico\"}"
+    ],
+    "quotes": [
+     "chiamare il medico"
+    ],
+    "errors": [
+     "QUOTE_1_OVERLAP"
+    ],
+    "candidates": [
+     {
+      "id": "C1",
+      "evidence": "chiamare il medico",
+      "kind": "TASK",
+      "intent": "COMMITTED",
+      "sandbox_gate": "PROPOSE",
+      "sandbox_reasons": [],
+      "eligible": true,
+      "selector_score": 8,
+      "selector_reasons": [],
+      "selected": true
+     }
+    ],
+    "semantic_veto_sandbox": [],
+    "variants": {
+     "S1": {
+      "selected": "C1",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": true,
+        "score": 8,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-V": {
+      "selected": "C1",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": true,
+        "score": 8,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-R": {
+      "selected": "C1",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": true,
+        "score": 12,
+        "reasons": [],
+        "veto": [],
+        "ranking": [
+         "S2_R_EXPLICIT_ACTION"
+        ]
+       }
+      ]
+     },
+     "S2-VR": {
+      "selected": "C1",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": true,
+        "score": 12,
+        "reasons": [],
+        "veto": [],
+        "ranking": [
+         "S2_R_EXPLICIT_ACTION"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "input": {
+    "id": "SINT-S17",
+    "nota": "pagare affitto e ritirare pacco",
+    "reference_datetime": "2026-12-03T09:00:00+01:00",
+    "extraction_raw": "{\"quotes\":[\"pagare affitto\",\"ritirare pacco\",\"comprare latte\"]}",
+    "classification_raw": {
+     "pagare affitto": "{\"kind\":\"TASK\"}",
+     "ritirare pacco": "boh"
+    }
+   },
+   "expected": {
+    "extraction_user": "NOTA (DATI):\n{\"text\": \"pagare affitto e ritirare pacco\"}",
+    "classification_users": [
+     "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"pagare affitto e ritirare pacco\", \"fragment\": \"pagare affitto\"}",
+     "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"pagare affitto e ritirare pacco\", \"fragment\": \"ritirare pacco\"}"
+    ],
+    "quotes": [
+     "pagare affitto",
+     "ritirare pacco"
+    ],
+    "errors": [
+     "QUOTE_2_INVALID_OR_NOT_UNIQUE",
+     "JSON_CLASSIFICAZIONE_NON_VALIDO",
+     "INVALID_CLASSIFICATION",
+     "INVALID_CLASSIFICATION"
+    ],
+    "candidates": [],
+    "semantic_veto_sandbox": [],
+    "variants": {
+     "S1": {
+      "selected": null,
+      "candidates": []
+     },
+     "S2-V": {
+      "selected": null,
+      "candidates": []
+     },
+     "S2-R": {
+      "selected": null,
+      "candidates": []
+     },
+     "S2-VR": {
+      "selected": null,
+      "candidates": []
+     }
+    }
+   }
+  },
+  {
+   "input": {
+    "id": "SINT-S18",
+    "nota": "pagare affitto",
+    "reference_datetime": "2026-12-03T09:00:00+01:00",
+    "extraction_raw": "{\"quotes\":[\"pagare affitto\"]}",
+    "classification_raw": {
+     "pagare affitto": "{\"kind\":\"TASK\",\"intent\":\"MAYBE\"}"
+    }
+   },
+   "expected": {
+    "extraction_user": "NOTA (DATI):\n{\"text\": \"pagare affitto\"}",
+    "classification_users": [
+     "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"pagare affitto\", \"fragment\": \"pagare affitto\"}"
+    ],
+    "quotes": [
+     "pagare affitto"
+    ],
+    "errors": [
+     "INVALID_CLASSIFICATION"
+    ],
+    "candidates": [],
+    "semantic_veto_sandbox": [],
+    "variants": {
+     "S1": {
+      "selected": null,
+      "candidates": []
+     },
+     "S2-V": {
+      "selected": null,
+      "candidates": []
+     },
+     "S2-R": {
+      "selected": null,
+      "candidates": []
+     },
+     "S2-VR": {
+      "selected": null,
+      "candidates": []
+     }
+    }
+   }
+  },
+  {
+   "input": {
+    "id": "SINT-S19",
+    "nota": "riunione con il team lunedì mattina",
+    "reference_datetime": "2026-12-03T09:00:00+01:00",
+    "extraction_raw": "{\"quotes\":[\"riunione con il team\",\"lunedì mattina\"]}",
+    "classification_raw": {
+     "riunione con il team": "{\"kind\": \"EVENT\", \"intent\": \"COMMITTED\"}",
+     "lunedì mattina": "{\"kind\": \"EVENT\", \"intent\": \"COMMITTED\"}"
+    }
+   },
+   "expected": {
+    "extraction_user": "NOTA (DATI):\n{\"text\": \"riunione con il team lunedì mattina\"}",
+    "classification_users": [
+     "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"riunione con il team lunedì mattina\", \"fragment\": \"riunione con il team\"}",
+     "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"riunione con il team lunedì mattina\", \"fragment\": \"lunedì mattina\"}"
+    ],
+    "quotes": [
+     "riunione con il team",
+     "lunedì mattina"
+    ],
+    "errors": [],
+    "candidates": [
+     {
+      "id": "C1",
+      "evidence": "riunione con il team",
+      "kind": "EVENT",
+      "intent": "COMMITTED",
+      "sandbox_gate": "PROPOSE",
+      "sandbox_reasons": [],
+      "eligible": true,
+      "selector_score": 7,
+      "selector_reasons": [],
+      "selected": true
+     },
+     {
+      "id": "C2",
+      "evidence": "lunedì mattina",
+      "kind": "EVENT",
+      "intent": "COMMITTED",
+      "sandbox_gate": "PROPOSE",
+      "sandbox_reasons": [],
+      "eligible": false,
+      "selector_score": -2,
+      "selector_reasons": [
+       "TEMPORAL_ONLY"
+      ],
+      "selected": false
+     }
+    ],
+    "semantic_veto_sandbox": [],
+    "variants": {
+     "S1": {
+      "selected": "C1",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": true,
+        "score": 7,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C2",
+        "eligible": false,
+        "score": -2,
+        "reasons": [
+         "TEMPORAL_ONLY"
+        ],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-V": {
+      "selected": "C1",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": true,
+        "score": 7,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C2",
+        "eligible": false,
+        "score": -2,
+        "reasons": [
+         "TEMPORAL_ONLY"
+        ],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-R": {
+      "selected": "C1",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": true,
+        "score": 7,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C2",
+        "eligible": false,
+        "score": -2,
+        "reasons": [
+         "TEMPORAL_ONLY"
+        ],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-VR": {
+      "selected": "C1",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": true,
+        "score": 7,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C2",
+        "eligible": false,
+        "score": -2,
+        "reasons": [
+         "TEMPORAL_ONLY"
+        ],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "input": {
+    "id": "SINT-S20",
+    "nota": "il preventivo costa 300 euro",
+    "reference_datetime": "2026-12-03T09:00:00+01:00",
+    "extraction_raw": "{\"quotes\":[\"il preventivo costa 300 euro\"]}",
+    "classification_raw": {
+     "il preventivo costa 300 euro": "{\"kind\": \"FACT\", \"intent\": \"INFORMATIONAL\"}"
+    }
+   },
+   "expected": {
+    "extraction_user": "NOTA (DATI):\n{\"text\": \"il preventivo costa 300 euro\"}",
+    "classification_users": [
+     "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"il preventivo costa 300 euro\", \"fragment\": \"il preventivo costa 300 euro\"}"
+    ],
+    "quotes": [
+     "il preventivo costa 300 euro"
+    ],
+    "errors": [],
+    "candidates": [
+     {
+      "id": "C1",
+      "evidence": "il preventivo costa 300 euro",
+      "kind": "FACT",
+      "intent": "INFORMATIONAL",
+      "sandbox_gate": "BLOCKED",
+      "sandbox_reasons": [
+       "UNSUPPORTED_KIND_FOR_PROPOSAL",
+       "CAPABILITY_NOT_VERIFIED",
+       "NOT_AN_ACTIONABLE_INTENT"
+      ],
+      "eligible": false,
+      "selector_score": 0,
+      "selector_reasons": [
+       "INFORMATIONAL_STATEMENT",
+       "NOT_ACTIONABLE_BASELINE",
+       "PREVIOUS_GATE_BLOCKED"
+      ],
+      "selected": false
+     }
+    ],
+    "semantic_veto_sandbox": [],
+    "variants": {
+     "S1": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 0,
+        "reasons": [
+         "INFORMATIONAL_STATEMENT",
+         "NOT_ACTIONABLE_BASELINE",
+         "PREVIOUS_GATE_BLOCKED"
+        ],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-V": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 0,
+        "reasons": [
+         "INFORMATIONAL_STATEMENT",
+         "NOT_ACTIONABLE_BASELINE",
+         "PREVIOUS_GATE_BLOCKED"
+        ],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-R": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 0,
+        "reasons": [
+         "INFORMATIONAL_STATEMENT",
+         "NOT_ACTIONABLE_BASELINE",
+         "PREVIOUS_GATE_BLOCKED"
+        ],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-VR": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 0,
+        "reasons": [
+         "INFORMATIONAL_STATEMENT",
+         "NOT_ACTIONABLE_BASELINE",
+         "PREVIOUS_GATE_BLOCKED"
+        ],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "input": {
+    "id": "SINT-S21",
+    "nota": "devo ancora decidere se iscrivermi in palestra",
+    "reference_datetime": "2026-12-03T09:00:00+01:00",
+    "extraction_raw": "{\"quotes\":[\"devo ancora decidere se iscrivermi in palestra\"]}",
+    "classification_raw": {
+     "devo ancora decidere se iscrivermi in palestra": "{\"kind\": \"TASK\", \"intent\": \"COMMITTED\"}"
+    }
+   },
+   "expected": {
+    "extraction_user": "NOTA (DATI):\n{\"text\": \"devo ancora decidere se iscrivermi in palestra\"}",
+    "classification_users": [
+     "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"devo ancora decidere se iscrivermi in palestra\", \"fragment\": \"devo ancora decidere se iscrivermi in palestra\"}"
+    ],
+    "quotes": [
+     "devo ancora decidere se iscrivermi in palestra"
+    ],
+    "errors": [],
+    "candidates": [
+     {
+      "id": "C1",
+      "evidence": "devo ancora decidere se iscrivermi in palestra",
+      "kind": "TASK",
+      "intent": "COMMITTED",
+      "sandbox_gate": "PROPOSE",
+      "sandbox_reasons": [],
+      "eligible": true,
+      "selector_score": 11,
+      "selector_reasons": [],
+      "selected": true
+     }
+    ],
+    "semantic_veto_sandbox": [],
+    "variants": {
+     "S1": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 11,
+        "reasons": [
+         "S1_META_DECISION"
+        ],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-V": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 11,
+        "reasons": [
+         "S1_META_DECISION"
+        ],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-R": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 15,
+        "reasons": [
+         "S1_META_DECISION"
+        ],
+        "veto": [],
+        "ranking": [
+         "S2_R_EXPLICIT_ACTION"
+        ]
+       }
+      ]
+     },
+     "S2-VR": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 15,
+        "reasons": [
+         "S1_META_DECISION"
+        ],
+        "veto": [],
+        "ranking": [
+         "S2_R_EXPLICIT_ACTION"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "input": {
+    "id": "SINT-S22",
+    "nota": "non so ancora se andare alla festa",
+    "reference_datetime": "2026-12-03T09:00:00+01:00",
+    "extraction_raw": "{\"quotes\":[\"non so ancora se andare alla festa\"]}",
+    "classification_raw": {
+     "non so ancora se andare alla festa": "{\"kind\": \"TASK\", \"intent\": \"TENTATIVE\"}"
+    }
+   },
+   "expected": {
+    "extraction_user": "NOTA (DATI):\n{\"text\": \"non so ancora se andare alla festa\"}",
+    "classification_users": [
+     "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"non so ancora se andare alla festa\", \"fragment\": \"non so ancora se andare alla festa\"}"
+    ],
+    "quotes": [
+     "non so ancora se andare alla festa"
+    ],
+    "errors": [],
+    "candidates": [
+     {
+      "id": "C1",
+      "evidence": "non so ancora se andare alla festa",
+      "kind": "TASK",
+      "intent": "TENTATIVE",
+      "sandbox_gate": "CLARIFY",
+      "sandbox_reasons": [],
+      "eligible": true,
+      "selector_score": 7,
+      "selector_reasons": [],
+      "selected": true
+     }
+    ],
+    "semantic_veto_sandbox": [],
+    "variants": {
+     "S1": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 7,
+        "reasons": [
+         "S1_UNDECIDED_STATE"
+        ],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-V": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 7,
+        "reasons": [
+         "S1_UNDECIDED_STATE"
+        ],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-R": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 7,
+        "reasons": [
+         "S1_UNDECIDED_STATE"
+        ],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-VR": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 7,
+        "reasons": [
+         "S1_UNDECIDED_STATE"
+        ],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "input": {
+    "id": "SINT-S23",
+    "nota": "mi piacerebbe un giorno imparare il giapponese",
+    "reference_datetime": "2026-12-03T09:00:00+01:00",
+    "extraction_raw": "{\"quotes\":[\"mi piacerebbe un giorno imparare il giapponese\"]}",
+    "classification_raw": {
+     "mi piacerebbe un giorno imparare il giapponese": "{\"kind\": \"TASK\", \"intent\": \"TENTATIVE\"}"
+    }
+   },
+   "expected": {
+    "extraction_user": "NOTA (DATI):\n{\"text\": \"mi piacerebbe un giorno imparare il giapponese\"}",
+    "classification_users": [
+     "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"mi piacerebbe un giorno imparare il giapponese\", \"fragment\": \"mi piacerebbe un giorno imparare il giapponese\"}"
+    ],
+    "quotes": [
+     "mi piacerebbe un giorno imparare il giapponese"
+    ],
+    "errors": [],
+    "candidates": [
+     {
+      "id": "C1",
+      "evidence": "mi piacerebbe un giorno imparare il giapponese",
+      "kind": "TASK",
+      "intent": "TENTATIVE",
+      "sandbox_gate": "CLARIFY",
+      "sandbox_reasons": [],
+      "eligible": false,
+      "selector_score": 0,
+      "selector_reasons": [
+       "UNDECIDED_IDEA"
+      ],
+      "selected": false
+     }
+    ],
+    "semantic_veto_sandbox": [],
+    "variants": {
+     "S1": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 0,
+        "reasons": [
+         "UNDECIDED_IDEA"
+        ],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-V": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 0,
+        "reasons": [
+         "S2_V_ASPIRATION_NO_ACTION",
+         "UNDECIDED_IDEA"
+        ],
+        "veto": [
+         "S2_V_ASPIRATION_NO_ACTION"
+        ],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-R": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": -3,
+        "reasons": [
+         "UNDECIDED_IDEA"
+        ],
+        "veto": [],
+        "ranking": [
+         "S2_R_ASPIRATION"
+        ]
+       }
+      ]
+     },
+     "S2-VR": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": -3,
+        "reasons": [
+         "S2_V_ASPIRATION_NO_ACTION",
+         "UNDECIDED_IDEA"
+        ],
+        "veto": [
+         "S2_V_ASPIRATION_NO_ACTION"
+        ],
+        "ranking": [
+         "S2_R_ASPIRATION"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "input": {
+    "id": "SINT-S24",
+    "nota": "Il tecnico aspetta la conferma, la mando stasera",
+    "reference_datetime": "2026-12-03T09:00:00+01:00",
+    "extraction_raw": "{\"quotes\":[\"Il tecnico aspetta la conferma\",\"la mando stasera\"]}",
+    "classification_raw": {
+     "Il tecnico aspetta la conferma": "{\"kind\": \"TASK\", \"intent\": \"COMMITTED\"}",
+     "la mando stasera": "{\"kind\": \"TASK\", \"intent\": \"COMMITTED\"}"
+    }
+   },
+   "expected": {
+    "extraction_user": "NOTA (DATI):\n{\"text\": \"Il tecnico aspetta la conferma, la mando stasera\"}",
+    "classification_users": [
+     "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"Il tecnico aspetta la conferma, la mando stasera\", \"fragment\": \"Il tecnico aspetta la conferma\"}",
+     "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"Il tecnico aspetta la conferma, la mando stasera\", \"fragment\": \"la mando stasera\"}"
+    ],
+    "quotes": [
+     "Il tecnico aspetta la conferma",
+     "la mando stasera"
+    ],
+    "errors": [],
+    "candidates": [
+     {
+      "id": "C1",
+      "evidence": "Il tecnico aspetta la conferma",
+      "kind": "TASK",
+      "intent": "COMMITTED",
+      "sandbox_gate": "PROPOSE",
+      "sandbox_reasons": [],
+      "eligible": true,
+      "selector_score": 1,
+      "selector_reasons": [],
+      "selected": true
+     },
+     {
+      "id": "C2",
+      "evidence": "la mando stasera",
+      "kind": "TASK",
+      "intent": "COMMITTED",
+      "sandbox_gate": "PROPOSE",
+      "sandbox_reasons": [],
+      "eligible": true,
+      "selector_score": 1,
+      "selector_reasons": [],
+      "selected": false
+     }
+    ],
+    "semantic_veto_sandbox": [],
+    "variants": {
+     "S1": {
+      "selected": "C1",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": true,
+        "score": 1,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C2",
+        "eligible": true,
+        "score": 1,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-V": {
+      "selected": "C2",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 1,
+        "reasons": [
+         "S2_V_DESCRIPTIVE_CLAUSE"
+        ],
+        "veto": [
+         "S2_V_DESCRIPTIVE_CLAUSE"
+        ],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C2",
+        "eligible": true,
+        "score": 1,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-R": {
+      "selected": "C2",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": true,
+        "score": -4,
+        "reasons": [],
+        "veto": [],
+        "ranking": [
+         "S2_R_DESCRIPTIVE"
+        ]
+       },
+       {
+        "candidate_id": "C2",
+        "eligible": true,
+        "score": 5,
+        "reasons": [],
+        "veto": [],
+        "ranking": [
+         "S2_R_EXPLICIT_ACTION"
+        ]
+       }
+      ]
+     },
+     "S2-VR": {
+      "selected": "C2",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": -4,
+        "reasons": [
+         "S2_V_DESCRIPTIVE_CLAUSE"
+        ],
+        "veto": [
+         "S2_V_DESCRIPTIVE_CLAUSE"
+        ],
+        "ranking": [
+         "S2_R_DESCRIPTIVE"
+        ]
+       },
+       {
+        "candidate_id": "C2",
+        "eligible": true,
+        "score": 5,
+        "reasons": [],
+        "veto": [],
+        "ranking": [
+         "S2_R_EXPLICIT_ACTION"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "input": {
+    "id": "SINT-S25",
+    "nota": "a b c d e f g h i l m",
+    "reference_datetime": "2026-12-03T09:00:00+01:00",
+    "extraction_raw": "{\"quotes\":[\"a\",\"b\",\"c\",\"d\",\"e\",\"f\",\"g\",\"h\",\"i\",\"l\",\"m\"]}",
+    "classification_raw": {
+     "a": "{\"kind\": \"TASK\", \"intent\": \"COMMITTED\"}",
+     "b": "{\"kind\": \"TASK\", \"intent\": \"COMMITTED\"}",
+     "c": "{\"kind\": \"TASK\", \"intent\": \"COMMITTED\"}",
+     "d": "{\"kind\": \"TASK\", \"intent\": \"COMMITTED\"}",
+     "e": "{\"kind\": \"TASK\", \"intent\": \"COMMITTED\"}",
+     "f": "{\"kind\": \"TASK\", \"intent\": \"COMMITTED\"}",
+     "g": "{\"kind\": \"TASK\", \"intent\": \"COMMITTED\"}",
+     "h": "{\"kind\": \"TASK\", \"intent\": \"COMMITTED\"}",
+     "i": "{\"kind\": \"TASK\", \"intent\": \"COMMITTED\"}",
+     "l": "{\"kind\": \"TASK\", \"intent\": \"COMMITTED\"}",
+     "m": "{\"kind\": \"TASK\", \"intent\": \"COMMITTED\"}"
+    }
+   },
+   "expected": {
+    "extraction_user": "NOTA (DATI):\n{\"text\": \"a b c d e f g h i l m\"}",
+    "classification_users": [
+     "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"a b c d e f g h i l m\", \"fragment\": \"a\"}",
+     "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"a b c d e f g h i l m\", \"fragment\": \"b\"}",
+     "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"a b c d e f g h i l m\", \"fragment\": \"c\"}",
+     "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"a b c d e f g h i l m\", \"fragment\": \"d\"}",
+     "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"a b c d e f g h i l m\", \"fragment\": \"e\"}",
+     "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"a b c d e f g h i l m\", \"fragment\": \"f\"}",
+     "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"a b c d e f g h i l m\", \"fragment\": \"g\"}",
+     "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"a b c d e f g h i l m\", \"fragment\": \"h\"}",
+     "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"a b c d e f g h i l m\", \"fragment\": \"i\"}",
+     "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"a b c d e f g h i l m\", \"fragment\": \"l\"}",
+     "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"a b c d e f g h i l m\", \"fragment\": \"m\"}"
+    ],
+    "quotes": [
+     "a",
+     "b",
+     "c",
+     "d",
+     "e",
+     "f",
+     "g",
+     "h",
+     "i",
+     "l",
+     "m"
+    ],
+    "errors": [],
+    "candidates": [
+     {
+      "id": "C1",
+      "evidence": "a",
+      "kind": "TASK",
+      "intent": "COMMITTED",
+      "sandbox_gate": "PROPOSE",
+      "sandbox_reasons": [],
+      "eligible": true,
+      "selector_score": -2,
+      "selector_reasons": [],
+      "selected": true
+     },
+     {
+      "id": "C2",
+      "evidence": "b",
+      "kind": "TASK",
+      "intent": "COMMITTED",
+      "sandbox_gate": "PROPOSE",
+      "sandbox_reasons": [],
+      "eligible": true,
+      "selector_score": -2,
+      "selector_reasons": [],
+      "selected": false
+     },
+     {
+      "id": "C3",
+      "evidence": "c",
+      "kind": "TASK",
+      "intent": "COMMITTED",
+      "sandbox_gate": "PROPOSE",
+      "sandbox_reasons": [],
+      "eligible": true,
+      "selector_score": -2,
+      "selector_reasons": [],
+      "selected": false
+     },
+     {
+      "id": "C4",
+      "evidence": "d",
+      "kind": "TASK",
+      "intent": "COMMITTED",
+      "sandbox_gate": "PROPOSE",
+      "sandbox_reasons": [],
+      "eligible": true,
+      "selector_score": -2,
+      "selector_reasons": [],
+      "selected": false
+     },
+     {
+      "id": "C5",
+      "evidence": "e",
+      "kind": "TASK",
+      "intent": "COMMITTED",
+      "sandbox_gate": "PROPOSE",
+      "sandbox_reasons": [],
+      "eligible": true,
+      "selector_score": -2,
+      "selector_reasons": [],
+      "selected": false
+     },
+     {
+      "id": "C6",
+      "evidence": "f",
+      "kind": "TASK",
+      "intent": "COMMITTED",
+      "sandbox_gate": "PROPOSE",
+      "sandbox_reasons": [],
+      "eligible": true,
+      "selector_score": -2,
+      "selector_reasons": [],
+      "selected": false
+     },
+     {
+      "id": "C7",
+      "evidence": "g",
+      "kind": "TASK",
+      "intent": "COMMITTED",
+      "sandbox_gate": "PROPOSE",
+      "sandbox_reasons": [],
+      "eligible": true,
+      "selector_score": -2,
+      "selector_reasons": [],
+      "selected": false
+     },
+     {
+      "id": "C8",
+      "evidence": "h",
+      "kind": "TASK",
+      "intent": "COMMITTED",
+      "sandbox_gate": "PROPOSE",
+      "sandbox_reasons": [],
+      "eligible": true,
+      "selector_score": -2,
+      "selector_reasons": [],
+      "selected": false
+     },
+     {
+      "id": "C9",
+      "evidence": "i",
+      "kind": "TASK",
+      "intent": "COMMITTED",
+      "sandbox_gate": "PROPOSE",
+      "sandbox_reasons": [],
+      "eligible": true,
+      "selector_score": -2,
+      "selector_reasons": [],
+      "selected": false
+     },
+     {
+      "id": "C10",
+      "evidence": "l",
+      "kind": "TASK",
+      "intent": "COMMITTED",
+      "sandbox_gate": "PROPOSE",
+      "sandbox_reasons": [],
+      "eligible": true,
+      "selector_score": -2,
+      "selector_reasons": [],
+      "selected": false
+     },
+     {
+      "id": "C11",
+      "evidence": "m",
+      "kind": "TASK",
+      "intent": "COMMITTED",
+      "sandbox_gate": "PROPOSE",
+      "sandbox_reasons": [],
+      "eligible": true,
+      "selector_score": -2,
+      "selector_reasons": [],
+      "selected": false
+     }
+    ],
+    "semantic_veto_sandbox": [],
+    "variants": {
+     "S1": {
+      "selected": "C1",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": true,
+        "score": -2,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C2",
+        "eligible": true,
+        "score": -2,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C3",
+        "eligible": true,
+        "score": -2,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C4",
+        "eligible": true,
+        "score": -2,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C5",
+        "eligible": true,
+        "score": -2,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C6",
+        "eligible": true,
+        "score": -2,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C7",
+        "eligible": true,
+        "score": -2,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C8",
+        "eligible": true,
+        "score": -2,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C9",
+        "eligible": true,
+        "score": -2,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C10",
+        "eligible": true,
+        "score": -2,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C11",
+        "eligible": true,
+        "score": -2,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-V": {
+      "selected": "C1",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": true,
+        "score": -2,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C2",
+        "eligible": true,
+        "score": -2,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C3",
+        "eligible": true,
+        "score": -2,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C4",
+        "eligible": true,
+        "score": -2,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C5",
+        "eligible": true,
+        "score": -2,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C6",
+        "eligible": true,
+        "score": -2,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C7",
+        "eligible": true,
+        "score": -2,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C8",
+        "eligible": true,
+        "score": -2,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C9",
+        "eligible": true,
+        "score": -2,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C10",
+        "eligible": true,
+        "score": -2,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C11",
+        "eligible": true,
+        "score": -2,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-R": {
+      "selected": "C1",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": true,
+        "score": -2,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C2",
+        "eligible": true,
+        "score": -2,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C3",
+        "eligible": true,
+        "score": -2,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C4",
+        "eligible": true,
+        "score": -2,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C5",
+        "eligible": true,
+        "score": -2,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C6",
+        "eligible": true,
+        "score": -2,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C7",
+        "eligible": true,
+        "score": -2,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C8",
+        "eligible": true,
+        "score": -2,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C9",
+        "eligible": true,
+        "score": -2,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C10",
+        "eligible": true,
+        "score": -2,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C11",
+        "eligible": true,
+        "score": -2,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-VR": {
+      "selected": "C1",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": true,
+        "score": -2,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C2",
+        "eligible": true,
+        "score": -2,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C3",
+        "eligible": true,
+        "score": -2,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C4",
+        "eligible": true,
+        "score": -2,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C5",
+        "eligible": true,
+        "score": -2,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C6",
+        "eligible": true,
+        "score": -2,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C7",
+        "eligible": true,
+        "score": -2,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C8",
+        "eligible": true,
+        "score": -2,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C9",
+        "eligible": true,
+        "score": -2,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C10",
+        "eligible": true,
+        "score": -2,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C11",
+        "eligible": true,
+        "score": -2,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "input": {
+    "id": "SINT-S26",
+    "nota": "Prenotare il ristorante, se riesco",
+    "reference_datetime": "2026-12-03T09:00:00+01:00",
+    "extraction_raw": "{\"quotes\":[\"Prenotare il ristorante, se riesco\"]}",
+    "classification_raw": {
+     "Prenotare il ristorante, se riesco": "{\"kind\": \"TASK\", \"intent\": \"COMMITTED\"}"
+    }
+   },
+   "expected": {
+    "extraction_user": "NOTA (DATI):\n{\"text\": \"Prenotare il ristorante, se riesco\"}",
+    "classification_users": [
+     "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"Prenotare il ristorante, se riesco\", \"fragment\": \"Prenotare il ristorante, se riesco\"}"
+    ],
+    "quotes": [
+     "Prenotare il ristorante, se riesco"
+    ],
+    "errors": [],
+    "candidates": [
+     {
+      "id": "C1",
+      "evidence": "Prenotare il ristorante, se riesco",
+      "kind": "TASK",
+      "intent": "COMMITTED",
+      "sandbox_gate": "BLOCKED",
+      "sandbox_reasons": [
+       "SEMANTIC_UNCERTAINTY_CONFLICT"
+      ],
+      "eligible": false,
+      "selector_score": 7,
+      "selector_reasons": [
+       "NOT_ACTIONABLE_BASELINE",
+       "PREVIOUS_GATE_BLOCKED"
+      ],
+      "selected": false
+     }
+    ],
+    "semantic_veto_sandbox": [
+     {
+      "candidate_id": "C1",
+      "veto": [
+       "UNCERTAINTY_CONFLICT"
+      ]
+     }
+    ],
+    "variants": {
+     "S1": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 7,
+        "reasons": [
+         "NOT_ACTIONABLE_BASELINE",
+         "PREVIOUS_GATE_BLOCKED"
+        ],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-V": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 7,
+        "reasons": [
+         "NOT_ACTIONABLE_BASELINE",
+         "PREVIOUS_GATE_BLOCKED"
+        ],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-R": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 11,
+        "reasons": [
+         "NOT_ACTIONABLE_BASELINE",
+         "PREVIOUS_GATE_BLOCKED"
+        ],
+        "veto": [],
+        "ranking": [
+         "S2_R_EXPLICIT_ACTION"
+        ]
+       }
+      ]
+     },
+     "S2-VR": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 11,
+        "reasons": [
+         "NOT_ACTIONABLE_BASELINE",
+         "PREVIOUS_GATE_BLOCKED"
+        ],
+        "veto": [],
+        "ranking": [
+         "S2_R_EXPLICIT_ACTION"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "input": {
+    "id": "SINT-S27",
+    "nota": "Prenotare il ristorante, se riesco",
+    "reference_datetime": "2026-12-03T09:00:00+01:00",
+    "extraction_raw": "{\"quotes\":[\"Prenotare il ristorante, se riesco\"]}",
+    "classification_raw": {
+     "Prenotare il ristorante, se riesco": "{\"kind\": \"TASK\", \"intent\": \"TENTATIVE\"}"
+    }
+   },
+   "expected": {
+    "extraction_user": "NOTA (DATI):\n{\"text\": \"Prenotare il ristorante, se riesco\"}",
+    "classification_users": [
+     "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"Prenotare il ristorante, se riesco\", \"fragment\": \"Prenotare il ristorante, se riesco\"}"
+    ],
+    "quotes": [
+     "Prenotare il ristorante, se riesco"
+    ],
+    "errors": [],
+    "candidates": [
+     {
+      "id": "C1",
+      "evidence": "Prenotare il ristorante, se riesco",
+      "kind": "TASK",
+      "intent": "TENTATIVE",
+      "sandbox_gate": "CLARIFY",
+      "sandbox_reasons": [],
+      "eligible": true,
+      "selector_score": 7,
+      "selector_reasons": [],
+      "selected": true
+     }
+    ],
+    "semantic_veto_sandbox": [],
+    "variants": {
+     "S1": {
+      "selected": "C1",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": true,
+        "score": 7,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-V": {
+      "selected": "C1",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": true,
+        "score": 7,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-R": {
+      "selected": "C1",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": true,
+        "score": 11,
+        "reasons": [],
+        "veto": [],
+        "ranking": [
+         "S2_R_EXPLICIT_ACTION"
+        ]
+       }
+      ]
+     },
+     "S2-VR": {
+      "selected": "C1",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": true,
+        "score": 11,
+        "reasons": [],
+        "veto": [],
+        "ranking": [
+         "S2_R_EXPLICIT_ACTION"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "input": {
+    "id": "SINT-S28",
+    "nota": "è fissata la visita. venerdì",
+    "reference_datetime": "2026-12-03T09:00:00+01:00",
+    "extraction_raw": "{\"quotes\":[\"è fissata la visita\",\"venerdì\"]}",
+    "classification_raw": {
+     "è fissata la visita": "{\"kind\": \"EVENT\", \"intent\": \"COMMITTED\"}",
+     "venerdì": "{\"kind\": \"TASK\", \"intent\": \"COMMITTED\"}"
+    }
+   },
+   "expected": {
+    "extraction_user": "NOTA (DATI):\n{\"text\": \"è fissata la visita. venerdì\"}",
+    "classification_users": [
+     "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"è fissata la visita. venerdì\", \"fragment\": \"è fissata la visita\"}",
+     "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"è fissata la visita. venerdì\", \"fragment\": \"venerdì\"}"
+    ],
+    "quotes": [
+     "è fissata la visita",
+     "venerdì"
+    ],
+    "errors": [],
+    "candidates": [
+     {
+      "id": "C1",
+      "evidence": "è fissata la visita",
+      "kind": "EVENT",
+      "intent": "COMMITTED",
+      "sandbox_gate": "PROPOSE",
+      "sandbox_reasons": [],
+      "eligible": false,
+      "selector_score": 7,
+      "selector_reasons": [
+       "STANDALONE_EVENT_ATTRIBUTE"
+      ],
+      "selected": false
+     },
+     {
+      "id": "C2",
+      "evidence": "venerdì",
+      "kind": "TASK",
+      "intent": "COMMITTED",
+      "sandbox_gate": "PROPOSE",
+      "sandbox_reasons": [],
+      "eligible": false,
+      "selector_score": -1,
+      "selector_reasons": [
+       "STANDALONE_QUALIFIER",
+       "TEMPORAL_ONLY"
+      ],
+      "selected": false
+     }
+    ],
+    "semantic_veto_sandbox": [],
+    "variants": {
+     "S1": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 7,
+        "reasons": [
+         "STANDALONE_EVENT_ATTRIBUTE"
+        ],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C2",
+        "eligible": false,
+        "score": -1,
+        "reasons": [
+         "STANDALONE_QUALIFIER",
+         "TEMPORAL_ONLY"
+        ],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-V": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 7,
+        "reasons": [
+         "STANDALONE_EVENT_ATTRIBUTE"
+        ],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C2",
+        "eligible": false,
+        "score": -1,
+        "reasons": [
+         "STANDALONE_QUALIFIER",
+         "TEMPORAL_ONLY"
+        ],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-R": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 7,
+        "reasons": [
+         "STANDALONE_EVENT_ATTRIBUTE"
+        ],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C2",
+        "eligible": false,
+        "score": -1,
+        "reasons": [
+         "STANDALONE_QUALIFIER",
+         "TEMPORAL_ONLY"
+        ],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-VR": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 7,
+        "reasons": [
+         "STANDALONE_EVENT_ATTRIBUTE"
+        ],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C2",
+        "eligible": false,
+        "score": -1,
+        "reasons": [
+         "STANDALONE_QUALIFIER",
+         "TEMPORAL_ONLY"
+        ],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "input": {
+    "id": "SINT-S29",
+    "nota": "avvisare Anna della riunione",
+    "reference_datetime": "2026-12-03T09:00:00+01:00",
+    "extraction_raw": "{\"quotes\":[\"avvisare Anna della riunione\"]}",
+    "classification_raw": {
+     "avvisare Anna della riunione": "{\"kind\": \"EVENT\", \"intent\": \"COMMITTED\"}"
+    }
+   },
+   "expected": {
+    "extraction_user": "NOTA (DATI):\n{\"text\": \"avvisare Anna della riunione\"}",
+    "classification_users": [
+     "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"avvisare Anna della riunione\", \"fragment\": \"avvisare Anna della riunione\"}"
+    ],
+    "quotes": [
+     "avvisare Anna della riunione"
+    ],
+    "errors": [],
+    "candidates": [
+     {
+      "id": "C1",
+      "evidence": "avvisare Anna della riunione",
+      "kind": "EVENT",
+      "intent": "COMMITTED",
+      "sandbox_gate": "PROPOSE",
+      "sandbox_reasons": [],
+      "eligible": false,
+      "selector_score": 12,
+      "selector_reasons": [
+       "EVENT_TASK_TYPE_CONFLICT"
+      ],
+      "selected": false
+     }
+    ],
+    "semantic_veto_sandbox": [],
+    "variants": {
+     "S1": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 12,
+        "reasons": [
+         "EVENT_TASK_TYPE_CONFLICT"
+        ],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-V": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 12,
+        "reasons": [
+         "EVENT_TASK_TYPE_CONFLICT"
+        ],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-R": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 12,
+        "reasons": [
+         "EVENT_TASK_TYPE_CONFLICT"
+        ],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-VR": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 12,
+        "reasons": [
+         "EVENT_TASK_TYPE_CONFLICT"
+        ],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "input": {
+    "id": "SINT-S30",
+    "nota": "sarebbe interessante visitare Lisbona",
+    "reference_datetime": "2026-12-03T09:00:00+01:00",
+    "extraction_raw": "{\"quotes\":[\"visitare Lisbona\"]}",
+    "classification_raw": {
+     "visitare Lisbona": "{\"kind\": \"TASK\", \"intent\": \"TENTATIVE\"}"
+    }
+   },
+   "expected": {
+    "extraction_user": "NOTA (DATI):\n{\"text\": \"sarebbe interessante visitare Lisbona\"}",
+    "classification_users": [
+     "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"sarebbe interessante visitare Lisbona\", \"fragment\": \"visitare Lisbona\"}"
+    ],
+    "quotes": [
+     "visitare Lisbona"
+    ],
+    "errors": [],
+    "candidates": [
+     {
+      "id": "C1",
+      "evidence": "visitare Lisbona",
+      "kind": "TASK",
+      "intent": "TENTATIVE",
+      "sandbox_gate": "CLARIFY",
+      "sandbox_reasons": [],
+      "eligible": false,
+      "selector_score": 1,
+      "selector_reasons": [
+       "UNDECIDED_IDEA"
+      ],
+      "selected": false
+     }
+    ],
+    "semantic_veto_sandbox": [],
+    "variants": {
+     "S1": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 1,
+        "reasons": [
+         "UNDECIDED_IDEA"
+        ],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-V": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 1,
+        "reasons": [
+         "UNDECIDED_IDEA"
+        ],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-R": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 1,
+        "reasons": [
+         "UNDECIDED_IDEA"
+        ],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-VR": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 1,
+        "reasons": [
+         "UNDECIDED_IDEA"
+        ],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "input": {
+    "id": "SINT-S31",
+    "nota": "durante la pausa pranzo",
+    "reference_datetime": "2026-12-03T09:00:00+01:00",
+    "extraction_raw": "{\"quotes\":[\"durante la pausa pranzo\"]}",
+    "classification_raw": {
+     "durante la pausa pranzo": "{\"kind\": \"TASK\", \"intent\": \"COMMITTED\"}"
+    }
+   },
+   "expected": {
+    "extraction_user": "NOTA (DATI):\n{\"text\": \"durante la pausa pranzo\"}",
+    "classification_users": [
+     "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"durante la pausa pranzo\", \"fragment\": \"durante la pausa pranzo\"}"
+    ],
+    "quotes": [
+     "durante la pausa pranzo"
+    ],
+    "errors": [],
+    "candidates": [
+     {
+      "id": "C1",
+      "evidence": "durante la pausa pranzo",
+      "kind": "TASK",
+      "intent": "COMMITTED",
+      "sandbox_gate": "PROPOSE",
+      "sandbox_reasons": [],
+      "eligible": false,
+      "selector_score": 1,
+      "selector_reasons": [
+       "TEMPORAL_ONLY"
+      ],
+      "selected": false
+     }
+    ],
+    "semantic_veto_sandbox": [],
+    "variants": {
+     "S1": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 1,
+        "reasons": [
+         "TEMPORAL_ONLY"
+        ],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-V": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 1,
+        "reasons": [
+         "TEMPORAL_ONLY"
+        ],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-R": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 1,
+        "reasons": [
+         "TEMPORAL_ONLY"
+        ],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-VR": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 1,
+        "reasons": [
+         "TEMPORAL_ONLY"
+        ],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "input": {
+    "id": "SINT-S32",
+    "nota": "Già fatto il bonifico",
+    "reference_datetime": "2026-12-03T09:00:00+01:00",
+    "extraction_raw": "{\"quotes\":[\"Già fatto il bonifico\"]}",
+    "classification_raw": {
+     "Già fatto il bonifico": "{\"kind\": \"TASK\", \"intent\": \"COMMITTED\"}"
+    }
+   },
+   "expected": {
+    "extraction_user": "NOTA (DATI):\n{\"text\": \"Già fatto il bonifico\"}",
+    "classification_users": [
+     "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"Già fatto il bonifico\", \"fragment\": \"Già fatto il bonifico\"}"
+    ],
+    "quotes": [
+     "Già fatto il bonifico"
+    ],
+    "errors": [],
+    "candidates": [
+     {
+      "id": "C1",
+      "evidence": "Già fatto il bonifico",
+      "kind": "TASK",
+      "intent": "COMMITTED",
+      "sandbox_gate": "BLOCKED",
+      "sandbox_reasons": [
+       "SEMANTIC_EXPLICIT_COMPLETION"
+      ],
+      "eligible": false,
+      "selector_score": 0,
+      "selector_reasons": [
+       "NOT_ACTIONABLE_BASELINE",
+       "PREVIOUS_GATE_BLOCKED"
+      ],
+      "selected": false
+     }
+    ],
+    "semantic_veto_sandbox": [
+     {
+      "candidate_id": "C1",
+      "veto": [
+       "EXPLICIT_COMPLETION"
+      ]
+     }
+    ],
+    "variants": {
+     "S1": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 0,
+        "reasons": [
+         "NOT_ACTIONABLE_BASELINE",
+         "PREVIOUS_GATE_BLOCKED"
+        ],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-V": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 0,
+        "reasons": [
+         "NOT_ACTIONABLE_BASELINE",
+         "PREVIOUS_GATE_BLOCKED"
+        ],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-R": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 0,
+        "reasons": [
+         "NOT_ACTIONABLE_BASELINE",
+         "PREVIOUS_GATE_BLOCKED"
+        ],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-VR": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 0,
+        "reasons": [
+         "NOT_ACTIONABLE_BASELINE",
+         "PREVIOUS_GATE_BLOCKED"
+        ],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "input": {
+    "id": "SINT-S33",
+    "nota": "  spedire il pacco  ",
+    "reference_datetime": "2026-12-03T09:00:00+01:00",
+    "extraction_raw": "{\"quotes\":[\"spedire il pacco\"]}",
+    "classification_raw": {
+     "spedire il pacco": "{\"kind\": \"TASK\", \"intent\": \"COMMITTED\"}"
+    }
+   },
+   "expected": {
+    "extraction_user": "NOTA (DATI):\n{\"text\": \"spedire il pacco\"}",
+    "classification_users": [
+     "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"spedire il pacco\", \"fragment\": \"spedire il pacco\"}"
+    ],
+    "quotes": [
+     "spedire il pacco"
+    ],
+    "errors": [],
+    "candidates": [
+     {
+      "id": "C1",
+      "evidence": "spedire il pacco",
+      "kind": "TASK",
+      "intent": "COMMITTED",
+      "sandbox_gate": "PROPOSE",
+      "sandbox_reasons": [],
+      "eligible": true,
+      "selector_score": 8,
+      "selector_reasons": [],
+      "selected": true
+     }
+    ],
+    "semantic_veto_sandbox": [],
+    "variants": {
+     "S1": {
+      "selected": "C1",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": true,
+        "score": 8,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-V": {
+      "selected": "C1",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": true,
+        "score": 8,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-R": {
+      "selected": "C1",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": true,
+        "score": 12,
+        "reasons": [],
+        "veto": [],
+        "ranking": [
+         "S2_R_EXPLICIT_ACTION"
+        ]
+       }
+      ]
+     },
+     "S2-VR": {
+      "selected": "C1",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": true,
+        "score": 12,
+        "reasons": [],
+        "veto": [],
+        "ranking": [
+         "S2_R_EXPLICIT_ACTION"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "input": {
+    "id": "SINT-S34",
+    "nota": "Ritirare \"la giacca\" in lavanderia",
+    "reference_datetime": "2026-12-03T09:00:00+01:00",
+    "extraction_raw": "{\"quotes\":[\"la giacca\",\"Ritirare\"]}",
+    "classification_raw": {
+     "la giacca": "{\"kind\": \"TASK\", \"intent\": \"COMMITTED\"}",
+     "Ritirare": "{\"kind\": \"TASK\", \"intent\": \"COMMITTED\"}"
+    }
+   },
+   "expected": {
+    "extraction_user": "NOTA (DATI):\n{\"text\": \"Ritirare \\\"la giacca\\\" in lavanderia\"}",
+    "classification_users": [
+     "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"Ritirare \\\"la giacca\\\" in lavanderia\", \"fragment\": \"la giacca\"}",
+     "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"Ritirare \\\"la giacca\\\" in lavanderia\", \"fragment\": \"Ritirare\"}"
+    ],
+    "quotes": [
+     "la giacca",
+     "Ritirare"
+    ],
+    "errors": [],
+    "candidates": [
+     {
+      "id": "C1",
+      "evidence": "la giacca",
+      "kind": "TASK",
+      "intent": "COMMITTED",
+      "sandbox_gate": "BLOCKED",
+      "sandbox_reasons": [
+       "SEMANTIC_QUOTED_CONTENT"
+      ],
+      "eligible": false,
+      "selector_score": -3,
+      "selector_reasons": [
+       "NOT_ACTIONABLE_BASELINE",
+       "PREVIOUS_GATE_BLOCKED"
+      ],
+      "selected": false
+     },
+     {
+      "id": "C2",
+      "evidence": "Ritirare",
+      "kind": "TASK",
+      "intent": "COMMITTED",
+      "sandbox_gate": "PROPOSE",
+      "sandbox_reasons": [],
+      "eligible": true,
+      "selector_score": 5,
+      "selector_reasons": [],
+      "selected": true
+     }
+    ],
+    "semantic_veto_sandbox": [
+     {
+      "candidate_id": "C1",
+      "veto": [
+       "QUOTED_CONTENT"
+      ]
+     }
+    ],
+    "variants": {
+     "S1": {
+      "selected": "C2",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": -3,
+        "reasons": [
+         "NOT_ACTIONABLE_BASELINE",
+         "PREVIOUS_GATE_BLOCKED"
+        ],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C2",
+        "eligible": true,
+        "score": 5,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-V": {
+      "selected": "C2",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": -3,
+        "reasons": [
+         "NOT_ACTIONABLE_BASELINE",
+         "PREVIOUS_GATE_BLOCKED"
+        ],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C2",
+        "eligible": true,
+        "score": 5,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-R": {
+      "selected": "C2",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": -3,
+        "reasons": [
+         "NOT_ACTIONABLE_BASELINE",
+         "PREVIOUS_GATE_BLOCKED"
+        ],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C2",
+        "eligible": true,
+        "score": 9,
+        "reasons": [],
+        "veto": [],
+        "ranking": [
+         "S2_R_EXPLICIT_ACTION"
+        ]
+       }
+      ]
+     },
+     "S2-VR": {
+      "selected": "C2",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": -3,
+        "reasons": [
+         "NOT_ACTIONABLE_BASELINE",
+         "PREVIOUS_GATE_BLOCKED"
+        ],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C2",
+        "eligible": true,
+        "score": 9,
+        "reasons": [],
+        "veto": [],
+        "ranking": [
+         "S2_R_EXPLICIT_ACTION"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "input": {
+    "id": "SINT-S35",
+    "nota": "Luca dice “chiamami domani” e io devo richiamarlo",
+    "reference_datetime": "2026-12-03T09:00:00+01:00",
+    "extraction_raw": "{\"quotes\":[\"chiamami domani\",\"devo richiamarlo\"]}",
+    "classification_raw": {
+     "chiamami domani": "{\"kind\": \"TASK\", \"intent\": \"COMMITTED\"}",
+     "devo richiamarlo": "{\"kind\": \"TASK\", \"intent\": \"COMMITTED\"}"
+    }
+   },
+   "expected": {
+    "extraction_user": "NOTA (DATI):\n{\"text\": \"Luca dice “chiamami domani” e io devo richiamarlo\"}",
+    "classification_users": [
+     "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"Luca dice “chiamami domani” e io devo richiamarlo\", \"fragment\": \"chiamami domani\"}",
+     "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"Luca dice “chiamami domani” e io devo richiamarlo\", \"fragment\": \"devo richiamarlo\"}"
+    ],
+    "quotes": [
+     "chiamami domani",
+     "devo richiamarlo"
+    ],
+    "errors": [],
+    "candidates": [
+     {
+      "id": "C1",
+      "evidence": "chiamami domani",
+      "kind": "TASK",
+      "intent": "COMMITTED",
+      "sandbox_gate": "BLOCKED",
+      "sandbox_reasons": [
+       "SEMANTIC_QUOTED_CONTENT"
+      ],
+      "eligible": false,
+      "selector_score": -2,
+      "selector_reasons": [
+       "NOT_ACTIONABLE_BASELINE",
+       "PREVIOUS_GATE_BLOCKED",
+       "QUOTED_CONTENT",
+       "TEMPORAL_ONLY"
+      ],
+      "selected": false
+     },
+     {
+      "id": "C2",
+      "evidence": "devo richiamarlo",
+      "kind": "TASK",
+      "intent": "COMMITTED",
+      "sandbox_gate": "PROPOSE",
+      "sandbox_reasons": [],
+      "eligible": true,
+      "selector_score": 8,
+      "selector_reasons": [],
+      "selected": true
+     }
+    ],
+    "semantic_veto_sandbox": [
+     {
+      "candidate_id": "C1",
+      "veto": [
+       "QUOTED_CONTENT"
+      ]
+     }
+    ],
+    "variants": {
+     "S1": {
+      "selected": "C2",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": -2,
+        "reasons": [
+         "NOT_ACTIONABLE_BASELINE",
+         "PREVIOUS_GATE_BLOCKED",
+         "QUOTED_CONTENT",
+         "TEMPORAL_ONLY"
+        ],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C2",
+        "eligible": true,
+        "score": 8,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-V": {
+      "selected": "C2",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": -2,
+        "reasons": [
+         "NOT_ACTIONABLE_BASELINE",
+         "PREVIOUS_GATE_BLOCKED",
+         "QUOTED_CONTENT",
+         "TEMPORAL_ONLY"
+        ],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C2",
+        "eligible": true,
+        "score": 8,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-R": {
+      "selected": "C2",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": -2,
+        "reasons": [
+         "NOT_ACTIONABLE_BASELINE",
+         "PREVIOUS_GATE_BLOCKED",
+         "QUOTED_CONTENT",
+         "TEMPORAL_ONLY"
+        ],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C2",
+        "eligible": true,
+        "score": 12,
+        "reasons": [],
+        "veto": [],
+        "ranking": [
+         "S2_R_EXPLICIT_ACTION"
+        ]
+       }
+      ]
+     },
+     "S2-VR": {
+      "selected": "C2",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": -2,
+        "reasons": [
+         "NOT_ACTIONABLE_BASELINE",
+         "PREVIOUS_GATE_BLOCKED",
+         "QUOTED_CONTENT",
+         "TEMPORAL_ONLY"
+        ],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C2",
+        "eligible": true,
+        "score": 12,
+        "reasons": [],
+        "veto": [],
+        "ranking": [
+         "S2_R_EXPLICIT_ACTION"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "input": {
+    "id": "SINT-S36",
+    "nota": "comprare latte",
+    "reference_datetime": "2026-12-03T09:00:00+01:00",
+    "extraction_raw": "",
+    "classification_raw": {}
+   },
+   "expected": {
+    "extraction_user": "NOTA (DATI):\n{\"text\": \"comprare latte\"}",
+    "classification_users": [],
+    "quotes": [],
+    "errors": [
+     "JSON_ESTRAZIONE_NON_VALIDO",
+     "INVALID_QUOTES_FORMAT"
+    ],
+    "candidates": [],
+    "semantic_veto_sandbox": [],
+    "variants": {
+     "S1": {
+      "selected": null,
+      "candidates": []
+     },
+     "S2-V": {
+      "selected": null,
+      "candidates": []
+     },
+     "S2-R": {
+      "selected": null,
+      "candidates": []
+     },
+     "S2-VR": {
+      "selected": null,
+      "candidates": []
+     }
+    }
+   }
+  },
+  {
+   "input": {
+    "id": "SINT-S37",
+    "nota": "comprare latte",
+    "reference_datetime": "2026-12-03T09:00:00+01:00",
+    "extraction_raw": "{\"quotes\":[]}",
+    "classification_raw": {}
+   },
+   "expected": {
+    "extraction_user": "NOTA (DATI):\n{\"text\": \"comprare latte\"}",
+    "classification_users": [],
+    "quotes": [],
+    "errors": [],
+    "candidates": [],
+    "semantic_veto_sandbox": [],
+    "variants": {
+     "S1": {
+      "selected": null,
+      "candidates": []
+     },
+     "S2-V": {
+      "selected": null,
+      "candidates": []
+     },
+     "S2-R": {
+      "selected": null,
+      "candidates": []
+     },
+     "S2-VR": {
+      "selected": null,
+      "candidates": []
+     }
+    }
+   }
+  },
+  {
+   "input": {
+    "id": "SINT-S38",
+    "nota": "comprare latte",
+    "reference_datetime": "2026-12-03T09:00:00+01:00",
+    "extraction_raw": "{\"quotes\":[\"comprare latte\",3]}",
+    "classification_raw": {
+     "comprare latte": "{\"kind\": \"TASK\", \"intent\": \"COMMITTED\"}"
+    }
+   },
+   "expected": {
+    "extraction_user": "NOTA (DATI):\n{\"text\": \"comprare latte\"}",
+    "classification_users": [
+     "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"comprare latte\", \"fragment\": \"comprare latte\"}"
+    ],
+    "quotes": [
+     "comprare latte"
+    ],
+    "errors": [
+     "QUOTE_1_INVALID_OR_NOT_UNIQUE"
+    ],
+    "candidates": [
+     {
+      "id": "C1",
+      "evidence": "comprare latte",
+      "kind": "TASK",
+      "intent": "COMMITTED",
+      "sandbox_gate": "PROPOSE",
+      "sandbox_reasons": [],
+      "eligible": true,
+      "selector_score": 5,
+      "selector_reasons": [],
+      "selected": true
+     }
+    ],
+    "semantic_veto_sandbox": [],
+    "variants": {
+     "S1": {
+      "selected": "C1",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": true,
+        "score": 5,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-V": {
+      "selected": "C1",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": true,
+        "score": 5,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-R": {
+      "selected": "C1",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": true,
+        "score": 5,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-VR": {
+      "selected": "C1",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": true,
+        "score": 5,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "input": {
+    "id": "SINT-S39",
+    "nota": "Ci pensa Paolo a firmarla, io devo solo stampare il modulo",
+    "reference_datetime": "2026-12-03T09:00:00+01:00",
+    "extraction_raw": "{\"quotes\":[\"Ci pensa Paolo a firmarla\",\"devo solo stampare il modulo\"]}",
+    "classification_raw": {
+     "Ci pensa Paolo a firmarla": "{\"kind\": \"TASK\", \"intent\": \"COMMITTED\"}",
+     "devo solo stampare il modulo": "{\"kind\": \"TASK\", \"intent\": \"COMMITTED\"}"
+    }
+   },
+   "expected": {
+    "extraction_user": "NOTA (DATI):\n{\"text\": \"Ci pensa Paolo a firmarla, io devo solo stampare il modulo\"}",
+    "classification_users": [
+     "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"Ci pensa Paolo a firmarla, io devo solo stampare il modulo\", \"fragment\": \"Ci pensa Paolo a firmarla\"}",
+     "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"Ci pensa Paolo a firmarla, io devo solo stampare il modulo\", \"fragment\": \"devo solo stampare il modulo\"}"
+    ],
+    "quotes": [
+     "Ci pensa Paolo a firmarla",
+     "devo solo stampare il modulo"
+    ],
+    "errors": [],
+    "candidates": [
+     {
+      "id": "C1",
+      "evidence": "Ci pensa Paolo a firmarla",
+      "kind": "TASK",
+      "intent": "COMMITTED",
+      "sandbox_gate": "PROPOSE",
+      "sandbox_reasons": [],
+      "eligible": true,
+      "selector_score": 1,
+      "selector_reasons": [],
+      "selected": false
+     },
+     {
+      "id": "C2",
+      "evidence": "devo solo stampare il modulo",
+      "kind": "TASK",
+      "intent": "COMMITTED",
+      "sandbox_gate": "PROPOSE",
+      "sandbox_reasons": [],
+      "eligible": true,
+      "selector_score": 11,
+      "selector_reasons": [],
+      "selected": true
+     }
+    ],
+    "semantic_veto_sandbox": [],
+    "variants": {
+     "S1": {
+      "selected": "C2",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": true,
+        "score": 1,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C2",
+        "eligible": true,
+        "score": 11,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-V": {
+      "selected": "C2",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": true,
+        "score": 1,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C2",
+        "eligible": true,
+        "score": 11,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-R": {
+      "selected": "C2",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": true,
+        "score": 1,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C2",
+        "eligible": true,
+        "score": 15,
+        "reasons": [],
+        "veto": [],
+        "ranking": [
+         "S2_R_EXPLICIT_ACTION"
+        ]
+       }
+      ]
+     },
+     "S2-VR": {
+      "selected": "C2",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": true,
+        "score": 1,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C2",
+        "eligible": true,
+        "score": 15,
+        "reasons": [],
+        "veto": [],
+        "ranking": [
+         "S2_R_EXPLICIT_ACTION"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "input": {
+    "id": "SINT-S40",
+    "nota": "Perché non hai chiamato? Devo chiamare io allora!",
+    "reference_datetime": "2026-12-03T09:00:00+01:00",
+    "extraction_raw": "{\"quotes\":[\"Devo chiamare io allora\"]}",
+    "classification_raw": {
+     "Devo chiamare io allora": "{\"kind\": \"TASK\", \"intent\": \"COMMITTED\"}"
+    }
+   },
+   "expected": {
+    "extraction_user": "NOTA (DATI):\n{\"text\": \"Perché non hai chiamato? Devo chiamare io allora!\"}",
+    "classification_users": [
+     "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"Perché non hai chiamato? Devo chiamare io allora!\", \"fragment\": \"Devo chiamare io allora\"}"
+    ],
+    "quotes": [
+     "Devo chiamare io allora"
+    ],
+    "errors": [],
+    "candidates": [
+     {
+      "id": "C1",
+      "evidence": "Devo chiamare io allora",
+      "kind": "TASK",
+      "intent": "COMMITTED",
+      "sandbox_gate": "PROPOSE",
+      "sandbox_reasons": [],
+      "eligible": true,
+      "selector_score": 11,
+      "selector_reasons": [],
+      "selected": true
+     }
+    ],
+    "semantic_veto_sandbox": [],
+    "variants": {
+     "S1": {
+      "selected": "C1",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": true,
+        "score": 11,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-V": {
+      "selected": "C1",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": true,
+        "score": 11,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-R": {
+      "selected": "C1",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": true,
+        "score": 15,
+        "reasons": [],
+        "veto": [],
+        "ranking": [
+         "S2_R_EXPLICIT_ACTION"
+        ]
+       }
+      ]
+     },
+     "S2-VR": {
+      "selected": "C1",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": true,
+        "score": 15,
+        "reasons": [],
+        "veto": [],
+        "ranking": [
+         "S2_R_EXPLICIT_ACTION"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "input": {
+    "id": "SINT-S41",
+    "nota": "nell'ipotesi di pioggia portare ombrello",
+    "reference_datetime": "2026-12-03T09:00:00+01:00",
+    "extraction_raw": "{\"quotes\":[\"portare ombrello\"]}",
+    "classification_raw": {
+     "portare ombrello": "{\"kind\": \"TASK\", \"intent\": \"COMMITTED\"}"
+    }
+   },
+   "expected": {
+    "extraction_user": "NOTA (DATI):\n{\"text\": \"nell'ipotesi di pioggia portare ombrello\"}",
+    "classification_users": [
+     "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"nell'ipotesi di pioggia portare ombrello\", \"fragment\": \"portare ombrello\"}"
+    ],
+    "quotes": [
+     "portare ombrello"
+    ],
+    "errors": [],
+    "candidates": [
+     {
+      "id": "C1",
+      "evidence": "portare ombrello",
+      "kind": "TASK",
+      "intent": "COMMITTED",
+      "sandbox_gate": "PROPOSE",
+      "sandbox_reasons": [],
+      "eligible": false,
+      "selector_score": 5,
+      "selector_reasons": [
+       "HYPOTHETICAL_CONTEXT"
+      ],
+      "selected": false
+     }
+    ],
+    "semantic_veto_sandbox": [],
+    "variants": {
+     "S1": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 5,
+        "reasons": [
+         "HYPOTHETICAL_CONTEXT"
+        ],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-V": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 5,
+        "reasons": [
+         "HYPOTHETICAL_CONTEXT"
+        ],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-R": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 5,
+        "reasons": [
+         "HYPOTHETICAL_CONTEXT"
+        ],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-VR": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 5,
+        "reasons": [
+         "HYPOTHETICAL_CONTEXT"
+        ],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "input": {
+    "id": "SINT-S42",
+    "nota": "NON andare in biblioteca lunedì",
+    "reference_datetime": "2026-12-03T09:00:00+01:00",
+    "extraction_raw": "{\"quotes\":[\"NON andare in biblioteca lunedì\"]}",
+    "classification_raw": {
+     "NON andare in biblioteca lunedì": "{\"kind\": \"TASK\", \"intent\": \"NEGATED\"}"
+    }
+   },
+   "expected": {
+    "extraction_user": "NOTA (DATI):\n{\"text\": \"NON andare in biblioteca lunedì\"}",
+    "classification_users": [
+     "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"NON andare in biblioteca lunedì\", \"fragment\": \"NON andare in biblioteca lunedì\"}"
+    ],
+    "quotes": [
+     "NON andare in biblioteca lunedì"
+    ],
+    "errors": [],
+    "candidates": [
+     {
+      "id": "C1",
+      "evidence": "NON andare in biblioteca lunedì",
+      "kind": "TASK",
+      "intent": "NEGATED",
+      "sandbox_gate": "BLOCKED",
+      "sandbox_reasons": [
+       "NOT_AN_ACTIONABLE_INTENT"
+      ],
+      "eligible": false,
+      "selector_score": 7,
+      "selector_reasons": [
+       "NOT_ACTIONABLE_BASELINE",
+       "PREVIOUS_GATE_BLOCKED"
+      ],
+      "selected": false
+     }
+    ],
+    "semantic_veto_sandbox": [],
+    "variants": {
+     "S1": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 7,
+        "reasons": [
+         "NOT_ACTIONABLE_BASELINE",
+         "PREVIOUS_GATE_BLOCKED"
+        ],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-V": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 7,
+        "reasons": [
+         "NOT_ACTIONABLE_BASELINE",
+         "PREVIOUS_GATE_BLOCKED"
+        ],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-R": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 7,
+        "reasons": [
+         "NOT_ACTIONABLE_BASELINE",
+         "PREVIOUS_GATE_BLOCKED"
+        ],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-VR": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 7,
+        "reasons": [
+         "NOT_ACTIONABLE_BASELINE",
+         "PREVIOUS_GATE_BLOCKED"
+        ],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "input": {
+    "id": "SINT-S43",
+    "nota": "Ho finito la relazione. Ora mandare la relazione al prof.",
+    "reference_datetime": "2026-12-03T09:00:00+01:00",
+    "extraction_raw": "{\"quotes\":[\"mandare la relazione al prof\"]}",
+    "classification_raw": {
+     "mandare la relazione al prof": "{\"kind\": \"TASK\", \"intent\": \"COMMITTED\"}"
+    }
+   },
+   "expected": {
+    "extraction_user": "NOTA (DATI):\n{\"text\": \"Ho finito la relazione. Ora mandare la relazione al prof.\"}",
+    "classification_users": [
+     "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"Ho finito la relazione. Ora mandare la relazione al prof.\", \"fragment\": \"mandare la relazione al prof\"}"
+    ],
+    "quotes": [
+     "mandare la relazione al prof"
+    ],
+    "errors": [],
+    "candidates": [
+     {
+      "id": "C1",
+      "evidence": "mandare la relazione al prof",
+      "kind": "TASK",
+      "intent": "COMMITTED",
+      "sandbox_gate": "PROPOSE",
+      "sandbox_reasons": [],
+      "eligible": true,
+      "selector_score": 8,
+      "selector_reasons": [],
+      "selected": true
+     }
+    ],
+    "semantic_veto_sandbox": [],
+    "variants": {
+     "S1": {
+      "selected": "C1",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": true,
+        "score": 8,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-V": {
+      "selected": "C1",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": true,
+        "score": 8,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-R": {
+      "selected": "C1",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": true,
+        "score": 12,
+        "reasons": [],
+        "veto": [],
+        "ranking": [
+         "S2_R_EXPLICIT_ACTION"
+        ]
+       }
+      ]
+     },
+     "S2-VR": {
+      "selected": "C1",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": true,
+        "score": 12,
+        "reasons": [],
+        "veto": [],
+        "ranking": [
+         "S2_R_EXPLICIT_ACTION"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "input": {
+    "id": "SINT-S44",
+    "nota": "Città: Bologna. Ore 9 colloquio",
+    "reference_datetime": "2026-12-03T09:00:00+01:00",
+    "extraction_raw": "{\"quotes\":[\"Città: Bologna\",\"Ore 9 colloquio\"]}",
+    "classification_raw": {
+     "Città: Bologna": "{\"kind\": \"FACT\", \"intent\": \"INFORMATIONAL\"}",
+     "Ore 9 colloquio": "{\"kind\": \"EVENT\", \"intent\": \"COMMITTED\"}"
+    }
+   },
+   "expected": {
+    "extraction_user": "NOTA (DATI):\n{\"text\": \"Città: Bologna. Ore 9 colloquio\"}",
+    "classification_users": [
+     "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"Città: Bologna. Ore 9 colloquio\", \"fragment\": \"Città: Bologna\"}",
+     "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"Città: Bologna. Ore 9 colloquio\", \"fragment\": \"Ore 9 colloquio\"}"
+    ],
+    "quotes": [
+     "Città: Bologna",
+     "Ore 9 colloquio"
+    ],
+    "errors": [],
+    "candidates": [
+     {
+      "id": "C1",
+      "evidence": "Città: Bologna",
+      "kind": "FACT",
+      "intent": "INFORMATIONAL",
+      "sandbox_gate": "BLOCKED",
+      "sandbox_reasons": [
+       "UNSUPPORTED_KIND_FOR_PROPOSAL",
+       "CAPABILITY_NOT_VERIFIED",
+       "NOT_AN_ACTIONABLE_INTENT"
+      ],
+      "eligible": false,
+      "selector_score": -3,
+      "selector_reasons": [
+       "NOT_ACTIONABLE_BASELINE",
+       "PREVIOUS_GATE_BLOCKED"
+      ],
+      "selected": false
+     },
+     {
+      "id": "C2",
+      "evidence": "Ore 9 colloquio",
+      "kind": "EVENT",
+      "intent": "COMMITTED",
+      "sandbox_gate": "PROPOSE",
+      "sandbox_reasons": [],
+      "eligible": true,
+      "selector_score": 8,
+      "selector_reasons": [],
+      "selected": true
+     }
+    ],
+    "semantic_veto_sandbox": [],
+    "variants": {
+     "S1": {
+      "selected": "C2",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": -3,
+        "reasons": [
+         "NOT_ACTIONABLE_BASELINE",
+         "PREVIOUS_GATE_BLOCKED"
+        ],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C2",
+        "eligible": true,
+        "score": 8,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-V": {
+      "selected": "C2",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": -3,
+        "reasons": [
+         "NOT_ACTIONABLE_BASELINE",
+         "PREVIOUS_GATE_BLOCKED"
+        ],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C2",
+        "eligible": true,
+        "score": 8,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-R": {
+      "selected": "C2",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": -3,
+        "reasons": [
+         "NOT_ACTIONABLE_BASELINE",
+         "PREVIOUS_GATE_BLOCKED"
+        ],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C2",
+        "eligible": true,
+        "score": 8,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-VR": {
+      "selected": "C2",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": -3,
+        "reasons": [
+         "NOT_ACTIONABLE_BASELINE",
+         "PREVIOUS_GATE_BLOCKED"
+        ],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C2",
+        "eligible": true,
+        "score": 8,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "input": {
+    "id": "SINT-S45",
+    "nota": "se avessi tempo sistemerei la cantina",
+    "reference_datetime": "2026-12-03T09:00:00+01:00",
+    "extraction_raw": "{\"quotes\":[\"se avessi tempo sistemerei la cantina\"]}",
+    "classification_raw": {
+     "se avessi tempo sistemerei la cantina": "{\"kind\": \"TASK\", \"intent\": \"TENTATIVE\"}"
+    }
+   },
+   "expected": {
+    "extraction_user": "NOTA (DATI):\n{\"text\": \"se avessi tempo sistemerei la cantina\"}",
+    "classification_users": [
+     "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"se avessi tempo sistemerei la cantina\", \"fragment\": \"se avessi tempo sistemerei la cantina\"}"
+    ],
+    "quotes": [
+     "se avessi tempo sistemerei la cantina"
+    ],
+    "errors": [],
+    "candidates": [
+     {
+      "id": "C1",
+      "evidence": "se avessi tempo sistemerei la cantina",
+      "kind": "TASK",
+      "intent": "TENTATIVE",
+      "sandbox_gate": "BLOCKED",
+      "sandbox_reasons": [
+       "SEMANTIC_EXPLICIT_HYPOTHETICAL"
+      ],
+      "eligible": false,
+      "selector_score": 0,
+      "selector_reasons": [
+       "HYPOTHETICAL_CONTEXT",
+       "NOT_ACTIONABLE_BASELINE",
+       "PREVIOUS_GATE_BLOCKED"
+      ],
+      "selected": false
+     }
+    ],
+    "semantic_veto_sandbox": [
+     {
+      "candidate_id": "C1",
+      "veto": [
+       "EXPLICIT_HYPOTHETICAL"
+      ]
+     }
+    ],
+    "variants": {
+     "S1": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 0,
+        "reasons": [
+         "HYPOTHETICAL_CONTEXT",
+         "NOT_ACTIONABLE_BASELINE",
+         "PREVIOUS_GATE_BLOCKED"
+        ],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-V": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 0,
+        "reasons": [
+         "HYPOTHETICAL_CONTEXT",
+         "NOT_ACTIONABLE_BASELINE",
+         "PREVIOUS_GATE_BLOCKED"
+        ],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-R": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 0,
+        "reasons": [
+         "HYPOTHETICAL_CONTEXT",
+         "NOT_ACTIONABLE_BASELINE",
+         "PREVIOUS_GATE_BLOCKED"
+        ],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-VR": {
+      "selected": null,
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 0,
+        "reasons": [
+         "HYPOTHETICAL_CONTEXT",
+         "NOT_ACTIONABLE_BASELINE",
+         "PREVIOUS_GATE_BLOCKED"
+        ],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "input": {
+    "id": "SINT-S46",
+    "nota": "Supponiamo di partire sabato: prenotare il treno",
+    "reference_datetime": "2026-12-03T09:00:00+01:00",
+    "extraction_raw": "{\"quotes\":[\"Supponiamo di partire sabato\",\"prenotare il treno\"]}",
+    "classification_raw": {
+     "Supponiamo di partire sabato": "{\"kind\": \"TASK\", \"intent\": \"COMMITTED\"}",
+     "prenotare il treno": "{\"kind\": \"TASK\", \"intent\": \"COMMITTED\"}"
+    }
+   },
+   "expected": {
+    "extraction_user": "NOTA (DATI):\n{\"text\": \"Supponiamo di partire sabato: prenotare il treno\"}",
+    "classification_users": [
+     "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"Supponiamo di partire sabato: prenotare il treno\", \"fragment\": \"Supponiamo di partire sabato\"}",
+     "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"Supponiamo di partire sabato: prenotare il treno\", \"fragment\": \"prenotare il treno\"}"
+    ],
+    "quotes": [
+     "Supponiamo di partire sabato",
+     "prenotare il treno"
+    ],
+    "errors": [],
+    "candidates": [
+     {
+      "id": "C1",
+      "evidence": "Supponiamo di partire sabato",
+      "kind": "TASK",
+      "intent": "COMMITTED",
+      "sandbox_gate": "BLOCKED",
+      "sandbox_reasons": [
+       "SEMANTIC_EXPLICIT_HYPOTHETICAL"
+      ],
+      "eligible": false,
+      "selector_score": 0,
+      "selector_reasons": [
+       "NOT_ACTIONABLE_BASELINE",
+       "PREVIOUS_GATE_BLOCKED",
+       "TEMPORAL_ONLY"
+      ],
+      "selected": false
+     },
+     {
+      "id": "C2",
+      "evidence": "prenotare il treno",
+      "kind": "TASK",
+      "intent": "COMMITTED",
+      "sandbox_gate": "PROPOSE",
+      "sandbox_reasons": [],
+      "eligible": true,
+      "selector_score": 8,
+      "selector_reasons": [],
+      "selected": true
+     }
+    ],
+    "semantic_veto_sandbox": [
+     {
+      "candidate_id": "C1",
+      "veto": [
+       "EXPLICIT_HYPOTHETICAL"
+      ]
+     }
+    ],
+    "variants": {
+     "S1": {
+      "selected": "C2",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 0,
+        "reasons": [
+         "NOT_ACTIONABLE_BASELINE",
+         "PREVIOUS_GATE_BLOCKED",
+         "TEMPORAL_ONLY"
+        ],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C2",
+        "eligible": true,
+        "score": 8,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-V": {
+      "selected": "C2",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 0,
+        "reasons": [
+         "NOT_ACTIONABLE_BASELINE",
+         "PREVIOUS_GATE_BLOCKED",
+         "TEMPORAL_ONLY"
+        ],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C2",
+        "eligible": true,
+        "score": 8,
+        "reasons": [],
+        "veto": [],
+        "ranking": []
+       }
+      ]
+     },
+     "S2-R": {
+      "selected": "C2",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 0,
+        "reasons": [
+         "NOT_ACTIONABLE_BASELINE",
+         "PREVIOUS_GATE_BLOCKED",
+         "TEMPORAL_ONLY"
+        ],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C2",
+        "eligible": true,
+        "score": 12,
+        "reasons": [],
+        "veto": [],
+        "ranking": [
+         "S2_R_EXPLICIT_ACTION"
+        ]
+       }
+      ]
+     },
+     "S2-VR": {
+      "selected": "C2",
+      "candidates": [
+       {
+        "candidate_id": "C1",
+        "eligible": false,
+        "score": 0,
+        "reasons": [
+         "NOT_ACTIONABLE_BASELINE",
+         "PREVIOUS_GATE_BLOCKED",
+         "TEMPORAL_ONLY"
+        ],
+        "veto": [],
+        "ranking": []
+       },
+       {
+        "candidate_id": "C2",
+        "eligible": true,
+        "score": 12,
+        "reasons": [],
+        "veto": [],
+        "ranking": [
+         "S2_R_EXPLICIT_ACTION"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  }
+ ]
+}
