@@ -1,0 +1,1736 @@
+{
+ "meta": {
+  "creato": "2026-12-03T16:21:31",
+  "macchina": "x86_64 macOS 15.4.1",
+  "runtime": [
+   "version: 1.0.0-dev (build 1, commit 0a76757)",
+   "built with AppleClang 17.0.0.17000013 for Darwin x86_64"
+  ],
+  "runtime_sha256": "1fb08810486a5cb2b50b6f2524ea102ab66de360acd115890c4aa15debf4aca7",
+  "modello": "qwen3-1.7b-q4.gguf",
+  "modello_sha256": "d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5",
+  "server": "-c 4096 -ngl 0 --threads 6",
+  "parametri": {
+   "temperature": 0,
+   "seed": 42,
+   "max_tokens": 350,
+   "enable_thinking": false
+  }
+ },
+ "casi": [
+  {
+   "id": "SINT-S01",
+   "nota": "Domani devo prenotare il furgone.",
+   "ms_totali": 3223.0,
+   "chiamate": [
+    {
+     "schema": "atomic_quotes",
+     "user": "NOTA (DATI):\n{\"text\": \"Domani devo prenotare il furgone.\"}",
+     "raw": "{\"quotes\":[\"domani devo prenotare il furgone\"]}",
+     "finish_reason": "stop",
+     "prompt_tokens": 236,
+     "completion_tokens": 16,
+     "ms": 3085.86,
+     "error": null
+    }
+   ],
+   "quotes": [],
+   "errori": [
+    "QUOTE_0_INVALID_OR_NOT_UNIQUE"
+   ]
+  },
+  {
+   "id": "SINT-S02",
+   "nota": "Forse un giorno aprirò un negozio di bici",
+   "ms_totali": 11832.6,
+   "chiamate": [
+    {
+     "schema": "atomic_quotes",
+     "user": "NOTA (DATI):\n{\"text\": \"Forse un giorno aprirò un negozio di bici\"}",
+     "raw": "{\"quotes\":[\"Forse un giorno aprirò un negozio di bici\"]}",
+     "finish_reason": "stop",
+     "prompt_tokens": 238,
+     "completion_tokens": 19,
+     "ms": 1084.09,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"Forse un giorno aprirò un negozio di bici\", \"fragment\": \"Forse un giorno aprirò un negozio di bici\"}",
+     "raw": "{\"kind\":\"TASK\",\"intent\":\"TENTATIVE\"}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1191,
+     "completion_tokens": 12,
+     "ms": 10743.65,
+     "error": null
+    }
+   ],
+   "quotes": [
+    "Forse un giorno aprirò un negozio di bici"
+   ],
+   "errori": []
+  },
+  {
+   "id": "SINT-S03",
+   "nota": "La società attende i documenti: gli mando la scansione domattina.",
+   "ms_totali": 3787.4,
+   "chiamate": [
+    {
+     "schema": "atomic_quotes",
+     "user": "NOTA (DATI):\n{\"text\": \"La società attende i documenti: gli mando la scansione domattina.\"}",
+     "raw": "{\"quotes\":[\"La società attende i documenti: gli mando la scansione domattina\"]}",
+     "finish_reason": "stop",
+     "prompt_tokens": 242,
+     "completion_tokens": 22,
+     "ms": 1717.01,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"La società attende i documenti: gli mando la scansione domattina.\", \"fragment\": \"La società attende i documenti: gli mando la scansione domattina\"}",
+     "raw": "{\n  \"kind\": \"TASK\",\n  \"intent\": \"COMMITTED\"\n}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1197,
+     "completion_tokens": 18,
+     "ms": 2069.3,
+     "error": null
+    }
+   ],
+   "quotes": [
+    "La società attende i documenti: gli mando la scansione domattina"
+   ],
+   "errori": []
+  },
+  {
+   "id": "SINT-S04",
+   "nota": "Ho già pagato la bolletta, domani devo chiamare il tecnico",
+   "ms_totali": 7178.2,
+   "chiamate": [
+    {
+     "schema": "atomic_quotes",
+     "user": "NOTA (DATI):\n{\"text\": \"Ho già pagato la bolletta, domani devo chiamare il tecnico\"}",
+     "raw": "{\"quotes\":[\"Ho già pagato la bolletta\",\"domani devo chiamare il tecnico\"]}",
+     "finish_reason": "stop",
+     "prompt_tokens": 243,
+     "completion_tokens": 24,
+     "ms": 3875.55,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"Ho già pagato la bolletta, domani devo chiamare il tecnico\", \"fragment\": \"Ho già pagato la bolletta\"}",
+     "raw": "{\"kind\":\"FACT\",\"intent\":\"COMPLETED\"}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1190,
+     "completion_tokens": 11,
+     "ms": 2329.47,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"Ho già pagato la bolletta, domani devo chiamare il tecnico\", \"fragment\": \"domani devo chiamare il tecnico\"}",
+     "raw": "{\"kind\":\"TASK\",\"intent\":\"COMMITTED\"}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1192,
+     "completion_tokens": 11,
+     "ms": 970.5,
+     "error": null
+    }
+   ],
+   "quotes": [
+    "Ho già pagato la bolletta",
+    "domani devo chiamare il tecnico"
+   ],
+   "errori": []
+  },
+  {
+   "id": "SINT-S05",
+   "nota": "Se avessi tempo, verificherei il file",
+   "ms_totali": 4072.1,
+   "chiamate": [
+    {
+     "schema": "atomic_quotes",
+     "user": "NOTA (DATI):\n{\"text\": \"Se avessi tempo, verificherei il file\"}",
+     "raw": "{\"quotes\":[\"Se avessi tempo\",\"verificherei il file\"]}",
+     "finish_reason": "stop",
+     "prompt_tokens": 237,
+     "completion_tokens": 18,
+     "ms": 1273.86,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"Se avessi tempo, verificherei il file\", \"fragment\": \"Se avessi tempo\"}",
+     "raw": "{\"kind\":\"TASK\",\"intent\":\"HYPOTHETICAL\"}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1181,
+     "completion_tokens": 14,
+     "ms": 1730.83,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"Se avessi tempo, verificherei il file\", \"fragment\": \"verificherei il file\"}",
+     "raw": "{\"kind\":\"TASK\",\"intent\":\"HYPOTHETICAL\"}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1183,
+     "completion_tokens": 14,
+     "ms": 1066.14,
+     "error": null
+    }
+   ],
+   "quotes": [
+    "Se avessi tempo",
+    "verificherei il file"
+   ],
+   "errori": []
+  },
+  {
+   "id": "SINT-S06",
+   "nota": "Marta ha scritto: «domani portare la torta alle 10»",
+   "ms_totali": 10390.5,
+   "chiamate": [
+    {
+     "schema": "atomic_quotes",
+     "user": "NOTA (DATI):\n{\"text\": \"Marta ha scritto: «domani portare la torta alle 10»\"}",
+     "raw": "{\"quotes\":[\"domani portare la torta alle 10\"]}",
+     "finish_reason": "stop",
+     "prompt_tokens": 244,
+     "completion_tokens": 16,
+     "ms": 7463.18,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"Marta ha scritto: «domani portare la torta alle 10»\", \"fragment\": \"domani portare la torta alle 10\"}",
+     "raw": "{\"kind\":\"TASK\",\"intent\":\"COMMITTED\"}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1194,
+     "completion_tokens": 11,
+     "ms": 2921.42,
+     "error": null
+    }
+   ],
+   "quotes": [
+    "domani portare la torta alle 10"
+   ],
+   "errori": []
+  },
+  {
+   "id": "SINT-S07",
+   "nota": "Non devo chiamare Luca. Invece devo scrivere a Paolo entro venerdì",
+   "ms_totali": 5208.5,
+   "chiamate": [
+    {
+     "schema": "atomic_quotes",
+     "user": "NOTA (DATI):\n{\"text\": \"Non devo chiamare Luca. Invece devo scrivere a Paolo entro venerdì\"}",
+     "raw": "{\"quotes\":[\"Non devo chiamare Luca\",\"Invece devo scrivere a Paolo entro venerdì\"]}",
+     "finish_reason": "stop",
+     "prompt_tokens": 246,
+     "completion_tokens": 27,
+     "ms": 2289.8,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"Non devo chiamare Luca. Invece devo scrivere a Paolo entro venerdì\", \"fragment\": \"Non devo chiamare Luca\"}",
+     "raw": "{\"kind\":\"TASK\",\"intent\":\"NEGATED\"}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1192,
+     "completion_tokens": 11,
+     "ms": 1757.68,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"Non devo chiamare Luca. Invece devo scrivere a Paolo entro venerdì\", \"fragment\": \"Invece devo scrivere a Paolo entro venerdì\"}",
+     "raw": "{\"kind\":\"TASK\",\"intent\":\"COMMITTED\"}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1199,
+     "completion_tokens": 11,
+     "ms": 1158.08,
+     "error": null
+    }
+   ],
+   "quotes": [
+    "Non devo chiamare Luca",
+    "Invece devo scrivere a Paolo entro venerdì"
+   ],
+   "errori": []
+  },
+  {
+   "id": "SINT-S08",
+   "nota": "cena con Giulia o Marco giovedì, forse",
+   "ms_totali": 4100.0,
+   "chiamate": [
+    {
+     "schema": "atomic_quotes",
+     "user": "NOTA (DATI):\n{\"text\": \"cena con Giulia o Marco giovedì, forse\"}",
+     "raw": "{\"quotes\":[\"cena con Giulia o Marco giovedì, forse\"]}",
+     "finish_reason": "stop",
+     "prompt_tokens": 237,
+     "completion_tokens": 18,
+     "ms": 1602.19,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"cena con Giulia o Marco giovedì, forse\", \"fragment\": \"cena con Giulia o Marco giovedì, forse\"}",
+     "raw": "{\"kind\":\"EVENT\",\"intent\":\"TENTATIVE\"}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1189,
+     "completion_tokens": 12,
+     "ms": 2496.05,
+     "error": null
+    }
+   ],
+   "quotes": [
+    "cena con Giulia o Marco giovedì, forse"
+   ],
+   "errori": []
+  },
+  {
+   "id": "SINT-S09",
+   "nota": "entro il 30 rinnovare assicurazione scooter",
+   "ms_totali": 3782.4,
+   "chiamate": [
+    {
+     "schema": "atomic_quotes",
+     "user": "NOTA (DATI):\n{\"text\": \"entro il 30 rinnovare assicurazione scooter\"}",
+     "raw": "{\"quotes\":[\"entro il 30 rinnovare assicurazione scooter\"]}",
+     "finish_reason": "stop",
+     "prompt_tokens": 239,
+     "completion_tokens": 20,
+     "ms": 1822.22,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"entro il 30 rinnovare assicurazione scooter\", \"fragment\": \"entro il 30 rinnovare assicurazione scooter\"}",
+     "raw": "{\"kind\":\"TASK\",\"intent\":\"COMMITTED\"}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1193,
+     "completion_tokens": 11,
+     "ms": 1958.62,
+     "error": null
+    }
+   ],
+   "quotes": [
+    "entro il 30 rinnovare assicurazione scooter"
+   ],
+   "errori": []
+  },
+  {
+   "id": "SINT-S10",
+   "nota": "stasera lavatrice 🧺 poi stendere",
+   "ms_totali": 3904.4,
+   "chiamate": [
+    {
+     "schema": "atomic_quotes",
+     "user": "NOTA (DATI):\n{\"text\": \"stasera lavatrice 🧺 poi stendere\"}",
+     "raw": "{\"quotes\":[\"stasera lavatrice\",\"poi stendere\"]}",
+     "finish_reason": "stop",
+     "prompt_tokens": 236,
+     "completion_tokens": 15,
+     "ms": 1228.12,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"stasera lavatrice 🧺 poi stendere\", \"fragment\": \"stasera lavatrice\"}",
+     "raw": "{\"kind\":\"TASK\",\"intent\":\"COMMITTED\"}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1180,
+     "completion_tokens": 11,
+     "ms": 1629.73,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"stasera lavatrice 🧺 poi stendere\", \"fragment\": \"poi stendere\"}",
+     "raw": "{\"kind\":\"TASK\",\"intent\":\"COMMITTED\"}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1179,
+     "completion_tokens": 11,
+     "ms": 1044.09,
+     "error": null
+    }
+   ],
+   "quotes": [
+    "stasera lavatrice",
+    "poi stendere"
+   ],
+   "errori": []
+  },
+  {
+   "id": "SINT-S11",
+   "nota": "visita dal dentista martedì alle 15",
+   "ms_totali": 3926.1,
+   "chiamate": [
+    {
+     "schema": "atomic_quotes",
+     "user": "NOTA (DATI):\n{\"text\": \"visita dal dentista martedì alle 15\"}",
+     "raw": "{\"quotes\":[\"visita dal dentista\",\"martedì alle 15\"]}",
+     "finish_reason": "stop",
+     "prompt_tokens": 236,
+     "completion_tokens": 18,
+     "ms": 1324.56,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"visita dal dentista martedì alle 15\", \"fragment\": \"visita dal dentista\"}",
+     "raw": "{\"kind\":\"EVENT\",\"intent\":\"COMMITTED\"}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1180,
+     "completion_tokens": 11,
+     "ms": 1389.94,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"visita dal dentista martedì alle 15\", \"fragment\": \"martedì alle 15\"}",
+     "raw": "{\"kind\":\"FACT\",\"intent\":\"INFORMATIONAL\"}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1182,
+     "completion_tokens": 12,
+     "ms": 1209.47,
+     "error": null
+    }
+   ],
+   "quotes": [
+    "visita dal dentista",
+    "martedì alle 15"
+   ],
+   "errori": []
+  },
+  {
+   "id": "SINT-S12",
+   "nota": "comprare il pane",
+   "ms_totali": 2889.2,
+   "chiamate": [
+    {
+     "schema": "atomic_quotes",
+     "user": "NOTA (DATI):\n{\"text\": \"comprare il pane\"}",
+     "raw": "{\"quotes\":[\"comprare il pane\"]}",
+     "finish_reason": "stop",
+     "prompt_tokens": 229,
+     "completion_tokens": 10,
+     "ms": 1283.3,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"comprare il pane\", \"fragment\": \"comprare il pane\"}",
+     "raw": "{\"kind\":\"TASK\",\"intent\":\"COMMITTED\"}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1173,
+     "completion_tokens": 11,
+     "ms": 1604.67,
+     "error": null
+    }
+   ],
+   "quotes": [
+    "comprare il pane"
+   ],
+   "errori": []
+  },
+  {
+   "id": "SINT-S13",
+   "nota": "comprare il pane",
+   "ms_totali": 3027.5,
+   "chiamate": [
+    {
+     "schema": "atomic_quotes",
+     "user": "NOTA (DATI):\n{\"text\": \"comprare il pane\"}",
+     "raw": "{\"quotes\":[\"comprare il pane\"]}",
+     "finish_reason": "stop",
+     "prompt_tokens": 229,
+     "completion_tokens": 10,
+     "ms": 1754.79,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"comprare il pane\", \"fragment\": \"comprare il pane\"}",
+     "raw": "{\"kind\":\"TASK\",\"intent\":\"COMMITTED\"}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1173,
+     "completion_tokens": 11,
+     "ms": 1271.66,
+     "error": null
+    }
+   ],
+   "quotes": [
+    "comprare il pane"
+   ],
+   "errori": []
+  },
+  {
+   "id": "SINT-S14",
+   "nota": "comprare il pane",
+   "ms_totali": 2174.8,
+   "chiamate": [
+    {
+     "schema": "atomic_quotes",
+     "user": "NOTA (DATI):\n{\"text\": \"comprare il pane\"}",
+     "raw": "{\"quotes\":[\"comprare il pane\"]}",
+     "finish_reason": "stop",
+     "prompt_tokens": 229,
+     "completion_tokens": 10,
+     "ms": 1087.66,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"comprare il pane\", \"fragment\": \"comprare il pane\"}",
+     "raw": "{\"kind\":\"TASK\",\"intent\":\"COMMITTED\"}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1173,
+     "completion_tokens": 11,
+     "ms": 1083.98,
+     "error": null
+    }
+   ],
+   "quotes": [
+    "comprare il pane"
+   ],
+   "errori": []
+  },
+  {
+   "id": "SINT-S15",
+   "nota": "pane e pane",
+   "ms_totali": 2930.1,
+   "chiamate": [
+    {
+     "schema": "atomic_quotes",
+     "user": "NOTA (DATI):\n{\"text\": \"pane e pane\"}",
+     "raw": "{\"quotes\":[\"pane e pane\"]}",
+     "finish_reason": "stop",
+     "prompt_tokens": 227,
+     "completion_tokens": 8,
+     "ms": 880.07,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"pane e pane\", \"fragment\": \"pane e pane\"}",
+     "raw": "{\"kind\":\"FACT\",\"intent\":\"INFORMATIONAL\"}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1169,
+     "completion_tokens": 12,
+     "ms": 2048.59,
+     "error": null
+    }
+   ],
+   "quotes": [
+    "pane e pane"
+   ],
+   "errori": []
+  },
+  {
+   "id": "SINT-S16",
+   "nota": "chiamare il medico per la ricetta",
+   "ms_totali": 3587.9,
+   "chiamate": [
+    {
+     "schema": "atomic_quotes",
+     "user": "NOTA (DATI):\n{\"text\": \"chiamare il medico per la ricetta\"}",
+     "raw": "{\"quotes\":[\"chiamare il medico per la ricetta\"]}",
+     "finish_reason": "stop",
+     "prompt_tokens": 234,
+     "completion_tokens": 15,
+     "ms": 1447.62,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"chiamare il medico per la ricetta\", \"fragment\": \"chiamare il medico per la ricetta\"}",
+     "raw": "{\"kind\":\"TASK\",\"intent\":\"COMMITTED\"}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1183,
+     "completion_tokens": 11,
+     "ms": 2139.02,
+     "error": null
+    }
+   ],
+   "quotes": [
+    "chiamare il medico per la ricetta"
+   ],
+   "errori": []
+  },
+  {
+   "id": "SINT-S17",
+   "nota": "pagare affitto e ritirare pacco",
+   "ms_totali": 4990.4,
+   "chiamate": [
+    {
+     "schema": "atomic_quotes",
+     "user": "NOTA (DATI):\n{\"text\": \"pagare affitto e ritirare pacco\"}",
+     "raw": "{\"quotes\":[\"pagare affitto\",\"ritirare pacco\"]}",
+     "finish_reason": "stop",
+     "prompt_tokens": 234,
+     "completion_tokens": 15,
+     "ms": 1947.62,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"pagare affitto e ritirare pacco\", \"fragment\": \"pagare affitto\"}",
+     "raw": "{\"kind\":\"TASK\",\"intent\":\"COMMITTED\"}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1177,
+     "completion_tokens": 11,
+     "ms": 1765.92,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"pagare affitto e ritirare pacco\", \"fragment\": \"ritirare pacco\"}",
+     "raw": "{\"kind\":\"TASK\",\"intent\":\"COMMITTED\"}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1178,
+     "completion_tokens": 11,
+     "ms": 1274.59,
+     "error": null
+    }
+   ],
+   "quotes": [
+    "pagare affitto",
+    "ritirare pacco"
+   ],
+   "errori": []
+  },
+  {
+   "id": "SINT-S18",
+   "nota": "pagare affitto",
+   "ms_totali": 2518.3,
+   "chiamate": [
+    {
+     "schema": "atomic_quotes",
+     "user": "NOTA (DATI):\n{\"text\": \"pagare affitto\"}",
+     "raw": "{\"quotes\":[\"pagare affitto\"]}",
+     "finish_reason": "stop",
+     "prompt_tokens": 228,
+     "completion_tokens": 9,
+     "ms": 853.35,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"pagare affitto\", \"fragment\": \"pagare affitto\"}",
+     "raw": "{\"kind\":\"FACT\",\"intent\":\"INFORMATIONAL\"}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1171,
+     "completion_tokens": 12,
+     "ms": 1663.37,
+     "error": null
+    }
+   ],
+   "quotes": [
+    "pagare affitto"
+   ],
+   "errori": []
+  },
+  {
+   "id": "SINT-S19",
+   "nota": "riunione con il team lunedì mattina",
+   "ms_totali": 6023.4,
+   "chiamate": [
+    {
+     "schema": "atomic_quotes",
+     "user": "NOTA (DATI):\n{\"text\": \"riunione con il team lunedì mattina\"}",
+     "raw": "{\"quotes\":[\"riunione con il team\",\"lunedì mattina\"]}",
+     "finish_reason": "stop",
+     "prompt_tokens": 235,
+     "completion_tokens": 17,
+     "ms": 1799.94,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"riunione con il team lunedì mattina\", \"fragment\": \"riunione con il team\"}",
+     "raw": "{\"kind\":\"EVENT\",\"intent\":\"COMMITTED\"}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1180,
+     "completion_tokens": 11,
+     "ms": 2485.44,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"riunione con il team lunedì mattina\", \"fragment\": \"lunedì mattina\"}",
+     "raw": "{\"kind\":\"FACT\",\"intent\":\"INFORMATIONAL\"}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1179,
+     "completion_tokens": 12,
+     "ms": 1732.87,
+     "error": null
+    }
+   ],
+   "quotes": [
+    "riunione con il team",
+    "lunedì mattina"
+   ],
+   "errori": []
+  },
+  {
+   "id": "SINT-S20",
+   "nota": "il preventivo costa 300 euro",
+   "ms_totali": 3157.5,
+   "chiamate": [
+    {
+     "schema": "atomic_quotes",
+     "user": "NOTA (DATI):\n{\"text\": \"il preventivo costa 300 euro\"}",
+     "raw": "{\"quotes\":[\"il preventivo costa 300 euro\"]}",
+     "finish_reason": "stop",
+     "prompt_tokens": 233,
+     "completion_tokens": 14,
+     "ms": 1318.97,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"il preventivo costa 300 euro\", \"fragment\": \"il preventivo costa 300 euro\"}",
+     "raw": "{\"kind\":\"FACT\",\"intent\":\"INFORMATIONAL\"}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1181,
+     "completion_tokens": 12,
+     "ms": 1837.1,
+     "error": null
+    }
+   ],
+   "quotes": [
+    "il preventivo costa 300 euro"
+   ],
+   "errori": []
+  },
+  {
+   "id": "SINT-S21",
+   "nota": "devo ancora decidere se iscrivermi in palestra",
+   "ms_totali": 4944.0,
+   "chiamate": [
+    {
+     "schema": "atomic_quotes",
+     "user": "NOTA (DATI):\n{\"text\": \"devo ancora decidere se iscrivermi in palestra\"}",
+     "raw": "{\"quotes\":[\"devo ancora decidere\",\"iscrivermi in palestra\"]}",
+     "finish_reason": "stop",
+     "prompt_tokens": 237,
+     "completion_tokens": 18,
+     "ms": 1759.68,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"devo ancora decidere se iscrivermi in palestra\", \"fragment\": \"devo ancora decidere\"}",
+     "raw": "{\"kind\":\"TASK\",\"intent\":\"COMMITTED\"}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1181,
+     "completion_tokens": 11,
+     "ms": 1560.32,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"devo ancora decidere se iscrivermi in palestra\", \"fragment\": \"iscrivermi in palestra\"}",
+     "raw": "{\n  \"kind\": \"TASK\",\n  \"intent\": \"COMMITTED\"\n}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1182,
+     "completion_tokens": 18,
+     "ms": 1622.5,
+     "error": null
+    }
+   ],
+   "quotes": [
+    "devo ancora decidere",
+    "iscrivermi in palestra"
+   ],
+   "errori": []
+  },
+  {
+   "id": "SINT-S22",
+   "nota": "non so ancora se andare alla festa",
+   "ms_totali": 2692.5,
+   "chiamate": [
+    {
+     "schema": "atomic_quotes",
+     "user": "NOTA (DATI):\n{\"text\": \"non so ancora se andare alla festa\"}",
+     "raw": "{\"quotes\":[\"non so ancora se andare alla festa\"]}",
+     "finish_reason": "stop",
+     "prompt_tokens": 233,
+     "completion_tokens": 14,
+     "ms": 1073.87,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"non so ancora se andare alla festa\", \"fragment\": \"non so ancora se andare alla festa\"}",
+     "raw": "{\"kind\":\"TASK\",\"intent\":\"TENTATIVE\"}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1181,
+     "completion_tokens": 12,
+     "ms": 1617.38,
+     "error": null
+    }
+   ],
+   "quotes": [
+    "non so ancora se andare alla festa"
+   ],
+   "errori": []
+  },
+  {
+   "id": "SINT-S23",
+   "nota": "mi piacerebbe un giorno imparare il giapponese",
+   "ms_totali": 6337.7,
+   "chiamate": [
+    {
+     "schema": "atomic_quotes",
+     "user": "NOTA (DATI):\n{\"text\": \"mi piacerebbe un giorno imparare il giapponese\"}",
+     "raw": "{\"quotes\":[\"mi piacerebbe un giorno imparare il giapponese\"]}",
+     "finish_reason": "stop",
+     "prompt_tokens": 239,
+     "completion_tokens": 20,
+     "ms": 1886.0,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"mi piacerebbe un giorno imparare il giapponese\", \"fragment\": \"mi piacerebbe un giorno imparare il giapponese\"}",
+     "raw": "{\"kind\":\"FACT\",\"intent\":\"INFORMATIONAL\"}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1193,
+     "completion_tokens": 12,
+     "ms": 4446.81,
+     "error": null
+    }
+   ],
+   "quotes": [
+    "mi piacerebbe un giorno imparare il giapponese"
+   ],
+   "errori": []
+  },
+  {
+   "id": "SINT-S24",
+   "nota": "Il tecnico aspetta la conferma, la mando stasera",
+   "ms_totali": 6361.7,
+   "chiamate": [
+    {
+     "schema": "atomic_quotes",
+     "user": "NOTA (DATI):\n{\"text\": \"Il tecnico aspetta la conferma, la mando stasera\"}",
+     "raw": "{\"quotes\":[\"Il tecnico aspetta la conferma\",\"la mando stasera\"]}",
+     "finish_reason": "stop",
+     "prompt_tokens": 240,
+     "completion_tokens": 22,
+     "ms": 2525.14,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"Il tecnico aspetta la conferma, la mando stasera\", \"fragment\": \"Il tecnico aspetta la conferma\"}",
+     "raw": "{\"kind\":\"TASK\",\"intent\":\"COMMITTED\"}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1188,
+     "completion_tokens": 11,
+     "ms": 2007.97,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"Il tecnico aspetta la conferma, la mando stasera\", \"fragment\": \"la mando stasera\"}",
+     "raw": "{\"kind\":\"TASK\",\"intent\":\"COMMITTED\"}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1185,
+     "completion_tokens": 11,
+     "ms": 1826.47,
+     "error": null
+    }
+   ],
+   "quotes": [
+    "Il tecnico aspetta la conferma",
+    "la mando stasera"
+   ],
+   "errori": []
+  },
+  {
+   "id": "SINT-S25",
+   "nota": "a b c d e f g h i l m",
+   "ms_totali": 16837.6,
+   "chiamate": [
+    {
+     "schema": "atomic_quotes",
+     "user": "NOTA (DATI):\n{\"text\": \"a b c d e f g h i l m\"}",
+     "raw": "{\"quotes\":[\"a\",\"b\",\"c\",\"d\",\"e\",\"f\",\"g\",\"h\",\"i\",\"l\",\"m\"]}",
+     "finish_reason": "stop",
+     "prompt_tokens": 235,
+     "completion_tokens": 26,
+     "ms": 2111.22,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"a b c d e f g h i l m\", \"fragment\": \"a\"}",
+     "raw": "{\"kind\":\"FACT\",\"intent\":\"INFORMATIONAL\"}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1175,
+     "completion_tokens": 12,
+     "ms": 1631.19,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"a b c d e f g h i l m\", \"fragment\": \"b\"}",
+     "raw": "{\"kind\":\"FACT\",\"intent\":\"INFORMATIONAL\"}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1175,
+     "completion_tokens": 12,
+     "ms": 1130.59,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"a b c d e f g h i l m\", \"fragment\": \"c\"}",
+     "raw": "{\"kind\":\"FACT\",\"intent\":\"INFORMATIONAL\"}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1175,
+     "completion_tokens": 12,
+     "ms": 1042.36,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"a b c d e f g h i l m\", \"fragment\": \"d\"}",
+     "raw": "{\"kind\":\"FACT\",\"intent\":\"INFORMATIONAL\"}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1175,
+     "completion_tokens": 12,
+     "ms": 1509.01,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"a b c d e f g h i l m\", \"fragment\": \"e\"}",
+     "raw": "{\"kind\":\"FACT\",\"intent\":\"INFORMATIONAL\"}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1175,
+     "completion_tokens": 12,
+     "ms": 2724.42,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"a b c d e f g h i l m\", \"fragment\": \"f\"}",
+     "raw": "{\"kind\":\"FACT\",\"intent\":\"INFORMATIONAL\"}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1175,
+     "completion_tokens": 12,
+     "ms": 1127.15,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"a b c d e f g h i l m\", \"fragment\": \"g\"}",
+     "raw": "{\"kind\":\"FACT\",\"intent\":\"INFORMATIONAL\"}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1175,
+     "completion_tokens": 12,
+     "ms": 1085.0,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"a b c d e f g h i l m\", \"fragment\": \"h\"}",
+     "raw": "{\"kind\":\"FACT\",\"intent\":\"INFORMATIONAL\"}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1175,
+     "completion_tokens": 12,
+     "ms": 1232.81,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"a b c d e f g h i l m\", \"fragment\": \"i\"}",
+     "raw": "{\"kind\":\"FACT\",\"intent\":\"INFORMATIONAL\"}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1175,
+     "completion_tokens": 12,
+     "ms": 1009.44,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"a b c d e f g h i l m\", \"fragment\": \"l\"}",
+     "raw": "{\"kind\":\"FACT\",\"intent\":\"INFORMATIONAL\"}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1175,
+     "completion_tokens": 12,
+     "ms": 1098.41,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"a b c d e f g h i l m\", \"fragment\": \"m\"}",
+     "raw": "{\"kind\":\"FACT\",\"intent\":\"INFORMATIONAL\"}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1175,
+     "completion_tokens": 12,
+     "ms": 1120.93,
+     "error": null
+    }
+   ],
+   "quotes": [
+    "a",
+    "b",
+    "c",
+    "d",
+    "e",
+    "f",
+    "g",
+    "h",
+    "i",
+    "l",
+    "m"
+   ],
+   "errori": []
+  },
+  {
+   "id": "SINT-S26",
+   "nota": "Prenotare il ristorante, se riesco",
+   "ms_totali": 4601.8,
+   "chiamate": [
+    {
+     "schema": "atomic_quotes",
+     "user": "NOTA (DATI):\n{\"text\": \"Prenotare il ristorante, se riesco\"}",
+     "raw": "{\"quotes\":[\"Prenotare il ristorante\",\"se riesco\"]}",
+     "finish_reason": "stop",
+     "prompt_tokens": 236,
+     "completion_tokens": 17,
+     "ms": 1473.06,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"Prenotare il ristorante, se riesco\", \"fragment\": \"Prenotare il ristorante\"}",
+     "raw": "{\"kind\":\"TASK\",\"intent\":\"TENTATIVE\"}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1183,
+     "completion_tokens": 12,
+     "ms": 2007.21,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"Prenotare il ristorante, se riesco\", \"fragment\": \"se riesco\"}",
+     "raw": "{\"kind\":\"TASK\",\"intent\":\"TENTATIVE\"}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1178,
+     "completion_tokens": 12,
+     "ms": 1119.38,
+     "error": null
+    }
+   ],
+   "quotes": [
+    "Prenotare il ristorante",
+    "se riesco"
+   ],
+   "errori": []
+  },
+  {
+   "id": "SINT-S27",
+   "nota": "Prenotare il ristorante, se riesco",
+   "ms_totali": 3775.8,
+   "chiamate": [
+    {
+     "schema": "atomic_quotes",
+     "user": "NOTA (DATI):\n{\"text\": \"Prenotare il ristorante, se riesco\"}",
+     "raw": "{\"quotes\":[\"Prenotare il ristorante\",\"se riesco\"]}",
+     "finish_reason": "stop",
+     "prompt_tokens": 236,
+     "completion_tokens": 17,
+     "ms": 1106.89,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"Prenotare il ristorante, se riesco\", \"fragment\": \"Prenotare il ristorante\"}",
+     "raw": "{\"kind\":\"TASK\",\"intent\":\"TENTATIVE\"}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1183,
+     "completion_tokens": 12,
+     "ms": 1218.13,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"Prenotare il ristorante, se riesco\", \"fragment\": \"se riesco\"}",
+     "raw": "{\"kind\":\"TASK\",\"intent\":\"TENTATIVE\"}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1178,
+     "completion_tokens": 12,
+     "ms": 1449.31,
+     "error": null
+    }
+   ],
+   "quotes": [
+    "Prenotare il ristorante",
+    "se riesco"
+   ],
+   "errori": []
+  },
+  {
+   "id": "SINT-S28",
+   "nota": "è fissata la visita. venerdì",
+   "ms_totali": 5254.2,
+   "chiamate": [
+    {
+     "schema": "atomic_quotes",
+     "user": "NOTA (DATI):\n{\"text\": \"è fissata la visita. venerdì\"}",
+     "raw": "{\"quotes\":[\"è fissata la visita\",\"venerdì\"]}",
+     "finish_reason": "stop",
+     "prompt_tokens": 232,
+     "completion_tokens": 14,
+     "ms": 1642.08,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"è fissata la visita. venerdì\", \"fragment\": \"è fissata la visita\"}",
+     "raw": "{\n  \"kind\": \"EVENT\",\n  \"intent\": \"COMMITTED\"\n}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1176,
+     "completion_tokens": 18,
+     "ms": 2486.89,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"è fissata la visita. venerdì\", \"fragment\": \"venerdì\"}",
+     "raw": "{\"kind\":\"EVENT\",\"intent\":\"COMMITTED\"}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1174,
+     "completion_tokens": 11,
+     "ms": 1121.5,
+     "error": null
+    }
+   ],
+   "quotes": [
+    "è fissata la visita",
+    "venerdì"
+   ],
+   "errori": []
+  },
+  {
+   "id": "SINT-S29",
+   "nota": "avvisare Anna della riunione",
+   "ms_totali": 2393.5,
+   "chiamate": [
+    {
+     "schema": "atomic_quotes",
+     "user": "NOTA (DATI):\n{\"text\": \"avvisare Anna della riunione\"}",
+     "raw": "{\"quotes\":[\"avvisare Anna della riunione\"]}",
+     "finish_reason": "stop",
+     "prompt_tokens": 232,
+     "completion_tokens": 13,
+     "ms": 971.64,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"avvisare Anna della riunione\", \"fragment\": \"avvisare Anna della riunione\"}",
+     "raw": "{\"kind\":\"TASK\",\"intent\":\"COMMITTED\"}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1179,
+     "completion_tokens": 11,
+     "ms": 1420.81,
+     "error": null
+    }
+   ],
+   "quotes": [
+    "avvisare Anna della riunione"
+   ],
+   "errori": []
+  },
+  {
+   "id": "SINT-S30",
+   "nota": "sarebbe interessante visitare Lisbona",
+   "ms_totali": 2776.3,
+   "chiamate": [
+    {
+     "schema": "atomic_quotes",
+     "user": "NOTA (DATI):\n{\"text\": \"sarebbe interessante visitare Lisbona\"}",
+     "raw": "{\"quotes\":[\"sarebbe interessante visitare Lisbona\"]}",
+     "finish_reason": "stop",
+     "prompt_tokens": 233,
+     "completion_tokens": 14,
+     "ms": 1099.13,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"sarebbe interessante visitare Lisbona\", \"fragment\": \"sarebbe interessante visitare Lisbona\"}",
+     "raw": "{\"kind\":\"TASK\",\"intent\":\"TENTATIVE\"}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1181,
+     "completion_tokens": 12,
+     "ms": 1673.88,
+     "error": null
+    }
+   ],
+   "quotes": [
+    "sarebbe interessante visitare Lisbona"
+   ],
+   "errori": []
+  },
+  {
+   "id": "SINT-S31",
+   "nota": "durante la pausa pranzo",
+   "ms_totali": 2671.4,
+   "chiamate": [
+    {
+     "schema": "atomic_quotes",
+     "user": "NOTA (DATI):\n{\"text\": \"durante la pausa pranzo\"}",
+     "raw": "{\"quotes\":[\"durante la pausa pranzo\"]}",
+     "finish_reason": "stop",
+     "prompt_tokens": 232,
+     "completion_tokens": 13,
+     "ms": 1199.66,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"durante la pausa pranzo\", \"fragment\": \"durante la pausa pranzo\"}",
+     "raw": "{\"kind\":\"FACT\",\"intent\":\"INFORMATIONAL\"}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1179,
+     "completion_tokens": 12,
+     "ms": 1470.17,
+     "error": null
+    }
+   ],
+   "quotes": [
+    "durante la pausa pranzo"
+   ],
+   "errori": []
+  },
+  {
+   "id": "SINT-S32",
+   "nota": "Già fatto il bonifico",
+   "ms_totali": 2612.7,
+   "chiamate": [
+    {
+     "schema": "atomic_quotes",
+     "user": "NOTA (DATI):\n{\"text\": \"Già fatto il bonifico\"}",
+     "raw": "{\"quotes\":[\"Già fatto il bonifico\"]}",
+     "finish_reason": "stop",
+     "prompt_tokens": 231,
+     "completion_tokens": 12,
+     "ms": 1029.16,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"Già fatto il bonifico\", \"fragment\": \"Già fatto il bonifico\"}",
+     "raw": "{\"kind\":\"FACT\",\"intent\":\"INFORMATIONAL\"}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1177,
+     "completion_tokens": 12,
+     "ms": 1582.54,
+     "error": null
+    }
+   ],
+   "quotes": [
+    "Già fatto il bonifico"
+   ],
+   "errori": []
+  },
+  {
+   "id": "SINT-S33",
+   "nota": "  spedire il pacco  ",
+   "ms_totali": 2533.7,
+   "chiamate": [
+    {
+     "schema": "atomic_quotes",
+     "user": "NOTA (DATI):\n{\"text\": \"spedire il pacco\"}",
+     "raw": "{\"quotes\":[\"spedire il pacco\"]}",
+     "finish_reason": "stop",
+     "prompt_tokens": 230,
+     "completion_tokens": 11,
+     "ms": 1072.54,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"spedire il pacco\", \"fragment\": \"spedire il pacco\"}",
+     "raw": "{\"kind\":\"TASK\",\"intent\":\"COMMITTED\"}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1175,
+     "completion_tokens": 11,
+     "ms": 1460.18,
+     "error": null
+    }
+   ],
+   "quotes": [
+    "spedire il pacco"
+   ],
+   "errori": []
+  },
+  {
+   "id": "SINT-S34",
+   "nota": "Ritirare \"la giacca\" in lavanderia",
+   "ms_totali": 2945.5,
+   "chiamate": [
+    {
+     "schema": "atomic_quotes",
+     "user": "NOTA (DATI):\n{\"text\": \"Ritirare \\\"la giacca\\\" in lavanderia\"}",
+     "raw": "{\"quotes\":[\"Ritirare \\\"la giacca\\\"\"]}",
+     "finish_reason": "stop",
+     "prompt_tokens": 238,
+     "completion_tokens": 15,
+     "ms": 1146.91,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"Ritirare \\\"la giacca\\\" in lavanderia\", \"fragment\": \"Ritirare \\\"la giacca\\\"\"}",
+     "raw": "{\"kind\":\"TASK\",\"intent\":\"COMMITTED\"}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1187,
+     "completion_tokens": 11,
+     "ms": 1797.06,
+     "error": null
+    }
+   ],
+   "quotes": [
+    "Ritirare \"la giacca\""
+   ],
+   "errori": []
+  },
+  {
+   "id": "SINT-S35",
+   "nota": "Luca dice “chiamami domani” e io devo richiamarlo",
+   "ms_totali": 5182.1,
+   "chiamate": [
+    {
+     "schema": "atomic_quotes",
+     "user": "NOTA (DATI):\n{\"text\": \"Luca dice “chiamami domani” e io devo richiamarlo\"}",
+     "raw": "{\"quotes\":[\"Luca dice “chiamami domani”\",\"io devo richiamarlo\"]}",
+     "finish_reason": "stop",
+     "prompt_tokens": 241,
+     "completion_tokens": 23,
+     "ms": 1668.31,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"Luca dice “chiamami domani” e io devo richiamarlo\", \"fragment\": \"Luca dice “chiamami domani”\"}",
+     "raw": "{\"kind\":\"TASK\",\"intent\":\"COMMITTED\"}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1190,
+     "completion_tokens": 11,
+     "ms": 2363.63,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"Luca dice “chiamami domani” e io devo richiamarlo\", \"fragment\": \"io devo richiamarlo\"}",
+     "raw": "{\"kind\":\"TASK\",\"intent\":\"COMMITTED\"}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1186,
+     "completion_tokens": 11,
+     "ms": 1146.16,
+     "error": null
+    }
+   ],
+   "quotes": [
+    "Luca dice “chiamami domani”",
+    "io devo richiamarlo"
+   ],
+   "errori": []
+  },
+  {
+   "id": "SINT-S36",
+   "nota": "comprare latte",
+   "ms_totali": 2393.9,
+   "chiamate": [
+    {
+     "schema": "atomic_quotes",
+     "user": "NOTA (DATI):\n{\"text\": \"comprare latte\"}",
+     "raw": "{\"quotes\":[\"comprare latte\"]}",
+     "finish_reason": "stop",
+     "prompt_tokens": 229,
+     "completion_tokens": 10,
+     "ms": 994.02,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"comprare latte\", \"fragment\": \"comprare latte\"}",
+     "raw": "{\"kind\":\"FACT\",\"intent\":\"INFORMATIONAL\"}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1173,
+     "completion_tokens": 12,
+     "ms": 1398.2,
+     "error": null
+    }
+   ],
+   "quotes": [
+    "comprare latte"
+   ],
+   "errori": []
+  },
+  {
+   "id": "SINT-S37",
+   "nota": "comprare latte",
+   "ms_totali": 1534.1,
+   "chiamate": [
+    {
+     "schema": "atomic_quotes",
+     "user": "NOTA (DATI):\n{\"text\": \"comprare latte\"}",
+     "raw": "{\"quotes\":[\"comprare latte\"]}",
+     "finish_reason": "stop",
+     "prompt_tokens": 229,
+     "completion_tokens": 10,
+     "ms": 668.53,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"comprare latte\", \"fragment\": \"comprare latte\"}",
+     "raw": "{\"kind\":\"FACT\",\"intent\":\"INFORMATIONAL\"}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1173,
+     "completion_tokens": 12,
+     "ms": 864.7,
+     "error": null
+    }
+   ],
+   "quotes": [
+    "comprare latte"
+   ],
+   "errori": []
+  },
+  {
+   "id": "SINT-S38",
+   "nota": "comprare latte",
+   "ms_totali": 1507.8,
+   "chiamate": [
+    {
+     "schema": "atomic_quotes",
+     "user": "NOTA (DATI):\n{\"text\": \"comprare latte\"}",
+     "raw": "{\"quotes\":[\"comprare latte\"]}",
+     "finish_reason": "stop",
+     "prompt_tokens": 229,
+     "completion_tokens": 10,
+     "ms": 637.73,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"comprare latte\", \"fragment\": \"comprare latte\"}",
+     "raw": "{\"kind\":\"FACT\",\"intent\":\"INFORMATIONAL\"}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1173,
+     "completion_tokens": 12,
+     "ms": 869.04,
+     "error": null
+    }
+   ],
+   "quotes": [
+    "comprare latte"
+   ],
+   "errori": []
+  },
+  {
+   "id": "SINT-S39",
+   "nota": "Ci pensa Paolo a firmarla, io devo solo stampare il modulo",
+   "ms_totali": 4466.7,
+   "chiamate": [
+    {
+     "schema": "atomic_quotes",
+     "user": "NOTA (DATI):\n{\"text\": \"Ci pensa Paolo a firmarla, io devo solo stampare il modulo\"}",
+     "raw": "{\"quotes\":[\"Ci pensa Paolo a firmarla\",\"io devo solo stampare il modulo\"]}",
+     "finish_reason": "stop",
+     "prompt_tokens": 241,
+     "completion_tokens": 23,
+     "ms": 1602.82,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"Ci pensa Paolo a firmarla, io devo solo stampare il modulo\", \"fragment\": \"Ci pensa Paolo a firmarla\"}",
+     "raw": "{\"kind\":\"TASK\",\"intent\":\"COMMITTED\"}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1188,
+     "completion_tokens": 11,
+     "ms": 1765.77,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"Ci pensa Paolo a firmarla, io devo solo stampare il modulo\", \"fragment\": \"io devo solo stampare il modulo\"}",
+     "raw": "{\"kind\":\"TASK\",\"intent\":\"COMMITTED\"}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1188,
+     "completion_tokens": 11,
+     "ms": 1095.73,
+     "error": null
+    }
+   ],
+   "quotes": [
+    "Ci pensa Paolo a firmarla",
+    "io devo solo stampare il modulo"
+   ],
+   "errori": []
+  },
+  {
+   "id": "SINT-S40",
+   "nota": "Perché non hai chiamato? Devo chiamare io allora!",
+   "ms_totali": 11256.1,
+   "chiamate": [
+    {
+     "schema": "atomic_quotes",
+     "user": "NOTA (DATI):\n{\"text\": \"Perché non hai chiamato? Devo chiamare io allora!\"}",
+     "raw": "{\"quotes\":[\"Perché non hai chiamato?\",\"Devo chiamare io allora!\"]}",
+     "finish_reason": "stop",
+     "prompt_tokens": 241,
+     "completion_tokens": 24,
+     "ms": 5436.61,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"Perché non hai chiamato? Devo chiamare io allora!\", \"fragment\": \"Perché non hai chiamato?\"}",
+     "raw": "{\"kind\":\"FACT\",\"intent\":\"INFORMATIONAL\"}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1187,
+     "completion_tokens": 12,
+     "ms": 4213.84,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"Perché non hai chiamato? Devo chiamare io allora!\", \"fragment\": \"Devo chiamare io allora!\"}",
+     "raw": "{\"kind\":\"TASK\",\"intent\":\"COMMITTED\"}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1188,
+     "completion_tokens": 11,
+     "ms": 1591.53,
+     "error": null
+    }
+   ],
+   "quotes": [
+    "Perché non hai chiamato?",
+    "Devo chiamare io allora!"
+   ],
+   "errori": []
+  },
+  {
+   "id": "SINT-S41",
+   "nota": "nell'ipotesi di pioggia portare ombrello",
+   "ms_totali": 3566.1,
+   "chiamate": [
+    {
+     "schema": "atomic_quotes",
+     "user": "NOTA (DATI):\n{\"text\": \"nell'ipotesi di pioggia portare ombrello\"}",
+     "raw": "{\"quotes\":[\"nell'ipotesi di pioggia portare ombrello\"]}",
+     "finish_reason": "stop",
+     "prompt_tokens": 238,
+     "completion_tokens": 19,
+     "ms": 1779.37,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"nell'ipotesi di pioggia portare ombrello\", \"fragment\": \"nell'ipotesi di pioggia portare ombrello\"}",
+     "raw": "{\"kind\":\"FACT\",\"intent\":\"INFORMATIONAL\"}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1191,
+     "completion_tokens": 12,
+     "ms": 1785.48,
+     "error": null
+    }
+   ],
+   "quotes": [
+    "nell'ipotesi di pioggia portare ombrello"
+   ],
+   "errori": []
+  },
+  {
+   "id": "SINT-S42",
+   "nota": "NON andare in biblioteca lunedì",
+   "ms_totali": 3925.5,
+   "chiamate": [
+    {
+     "schema": "atomic_quotes",
+     "user": "NOTA (DATI):\n{\"text\": \"NON andare in biblioteca lunedì\"}",
+     "raw": "{\"quotes\":[\"NON andare in biblioteca\",\"lunedì\"]}",
+     "finish_reason": "stop",
+     "prompt_tokens": 233,
+     "completion_tokens": 15,
+     "ms": 1158.95,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"NON andare in biblioteca lunedì\", \"fragment\": \"NON andare in biblioteca\"}",
+     "raw": "{\"kind\":\"TASK\",\"intent\":\"NEGATED\"}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1178,
+     "completion_tokens": 11,
+     "ms": 1422.21,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"NON andare in biblioteca lunedì\", \"fragment\": \"lunedì\"}",
+     "raw": "{\"kind\":\"FACT\",\"intent\":\"NEGATED\"}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1175,
+     "completion_tokens": 11,
+     "ms": 1340.2,
+     "error": null
+    }
+   ],
+   "quotes": [
+    "NON andare in biblioteca",
+    "lunedì"
+   ],
+   "errori": []
+  },
+  {
+   "id": "SINT-S43",
+   "nota": "Ho finito la relazione. Ora mandare la relazione al prof.",
+   "ms_totali": 4659.2,
+   "chiamate": [
+    {
+     "schema": "atomic_quotes",
+     "user": "NOTA (DATI):\n{\"text\": \"Ho finito la relazione. Ora mandare la relazione al prof.\"}",
+     "raw": "{\"quotes\":[\"Ho finito la relazione\",\"mandare la relazione al prof.\"]}",
+     "finish_reason": "stop",
+     "prompt_tokens": 241,
+     "completion_tokens": 20,
+     "ms": 1921.69,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"Ho finito la relazione. Ora mandare la relazione al prof.\", \"fragment\": \"Ho finito la relazione\"}",
+     "raw": "{\"kind\":\"TASK\",\"intent\":\"COMPLETED\"}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1185,
+     "completion_tokens": 11,
+     "ms": 1682.66,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"Ho finito la relazione. Ora mandare la relazione al prof.\", \"fragment\": \"mandare la relazione al prof.\"}",
+     "raw": "{\"kind\":\"TASK\",\"intent\":\"COMMITTED\"}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1187,
+     "completion_tokens": 11,
+     "ms": 1052.31,
+     "error": null
+    }
+   ],
+   "quotes": [
+    "Ho finito la relazione",
+    "mandare la relazione al prof."
+   ],
+   "errori": []
+  },
+  {
+   "id": "SINT-S44",
+   "nota": "Città: Bologna. Ore 9 colloquio",
+   "ms_totali": 4039.9,
+   "chiamate": [
+    {
+     "schema": "atomic_quotes",
+     "user": "NOTA (DATI):\n{\"text\": \"Città: Bologna. Ore 9 colloquio\"}",
+     "raw": "{\"quotes\":[\"Città: Bologna\",\"Ore 9 colloquio\"]}",
+     "finish_reason": "stop",
+     "prompt_tokens": 237,
+     "completion_tokens": 19,
+     "ms": 1344.23,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"Città: Bologna. Ore 9 colloquio\", \"fragment\": \"Città: Bologna\"}",
+     "raw": "{\"kind\":\"FACT\",\"intent\":\"INFORMATIONAL\"}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1182,
+     "completion_tokens": 12,
+     "ms": 1602.13,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"Città: Bologna. Ore 9 colloquio\", \"fragment\": \"Ore 9 colloquio\"}",
+     "raw": "{\"kind\":\"FACT\",\"intent\":\"INFORMATIONAL\"}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1183,
+     "completion_tokens": 12,
+     "ms": 1091.08,
+     "error": null
+    }
+   ],
+   "quotes": [
+    "Città: Bologna",
+    "Ore 9 colloquio"
+   ],
+   "errori": []
+  },
+  {
+   "id": "SINT-S45",
+   "nota": "se avessi tempo sistemerei la cantina",
+   "ms_totali": 3109.4,
+   "chiamate": [
+    {
+     "schema": "atomic_quotes",
+     "user": "NOTA (DATI):\n{\"text\": \"se avessi tempo sistemerei la cantina\"}",
+     "raw": "{\"quotes\":[\"se avessi tempo sistemerei la cantina\"]}",
+     "finish_reason": "stop",
+     "prompt_tokens": 235,
+     "completion_tokens": 16,
+     "ms": 1300.4,
+     "error": null
+    },
+    {
+     "schema": "atomic_labels",
+     "user": "CONTESTO E FRAMMENTO (dati):\n{\"note\": \"se avessi tempo sistemerei la cantina\", \"fragment\": \"se avessi tempo sistemerei la cantina\"}",
+     "raw": "{\"kind\":\"TASK\",\"intent\":\"HYPOTHETICAL\"}",
+     "finish_reason": "stop",
+     "prompt_tokens": 1185,
+     "completion_tokens": 14,
+     "ms": 1806.22,
+     "error": null
+    }
+   ],
+   "quotes": [
+    "se avessi tempo sistemerei la cantina"
+   ],
+   "errori": []
+  },
+  {
+   "id": "SINT-S46",
+   "nota": "Supponiamo di partire sabato: prenotare il treno",
+   "ms_totali": 1256.9,
+   "chiamate": [
+    {
+     "schema": "atomic_quotes",
+     "user": "NOTA (DATI):\n{\"text\": \"Supponiamo di partire sabato: prenotare il treno\"}",
+     "raw": "{\"quotes\":[\"prenota il treno\"]}",
+     "finish_reason": "stop",
+     "prompt_tokens": 239,
+     "completion_tokens": 11,
+     "ms": 1255.69,
+     "error": null
+    }
+   ],
+   "quotes": [],
+   "errori": [
+    "QUOTE_0_INVALID_OR_NOT_UNIQUE"
+   ]
+  }
+ ]
+}

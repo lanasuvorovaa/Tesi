@@ -1,15 +1,17 @@
 /**
  * Schermata principale: scrivo una nota e l'assistente propone al massimo un'azione.
  *
- * Il modello non è ancora collegato: per ora la schermata funziona con le note di
- * esempio, di cui sono registrate le risposte del modello. Lo dico in chiaro
- * nell'interfaccia, per non presentare una simulazione come un risultato reale.
+ * Se il modello è caricato (schermata «Modello») analizza qualsiasi nota sul telefono.
+ * Altrimenti funziona solo con le note di esempio, usando le risposte registrate, e
+ * lo dice in chiaro per non presentare una simulazione come un risultato reale.
  */
 import React, {useMemo, useState} from 'react';
 import {ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View} from 'react-native';
 import fixture from '../pipeline/dati/fixture_sintetiche.json';
 import {CandidateResult, Uc01Result, analyzeNote} from '../pipeline/uc01';
 import {Fixture, FixtureCase, recordedLlm} from '../pipeline/verifica';
+import {llmDaModello, MisuraChiamata} from '../modello/llm';
+import {useModello} from '../modello/StatoModello';
 import {CampoNota, Etichetta, Pulsante, Scheda} from '../ui/componenti';
 import {colori, raggio, spazio, testo} from '../ui/tema';
 
@@ -27,6 +29,9 @@ export default function SchermataNota() {
   const [inCorso, setInCorso] = useState(false);
   const [risposta, setRisposta] = useState<Risposta>(null);
   const [dettagli, setDettagli] = useState(false);
+  const [ms, setMs] = useState(0);
+  const {stato, modello} = useModello();
+  const dalVivo = stato === 'pronto' && modello !== null;
 
   const scegliEsempio = (c: FixtureCase) => {
     setNota(c.input.nota);
@@ -40,13 +45,18 @@ export default function SchermataNota() {
     setRisultato(null);
     setRisposta(null);
     setAvviso(null);
-    if (!esempio || esempio.input.nota !== nota) {
-      setAvviso('Il modello non è ancora collegato all\'app. Per ora puoi provare solo le note di esempio qui sotto, senza modificarle.');
+    const registrata = esempio !== null && esempio.input.nota === nota;
+    if (!dalVivo && !registrata) {
+      setAvviso('Il modello non è caricato. Caricalo dalla schermata «Modello», oppure prova una delle note di esempio qui sotto senza modificarla.');
       return;
     }
     setInCorso(true);
+    const t0 = Date.now();
     try {
-      setRisultato(await analyzeNote(nota, recordedLlm(esempio)));
+      const misure: MisuraChiamata[] = [];
+      const llm = dalVivo && modello ? llmDaModello(modello, misure) : recordedLlm(esempio as FixtureCase);
+      setRisultato(await analyzeNote(nota, llm));
+      setMs(Date.now() - t0);
     } catch (e) {
       setAvviso(String(e));
     } finally {
@@ -57,8 +67,10 @@ export default function SchermataNota() {
   return (
     <ScrollView contentContainerStyle={s.contenuto} keyboardShouldPersistTaps="handled">
       <View style={s.statoModello}>
-        <View style={[s.punto, {backgroundColor: colori.attenzione}]} />
-        <Text style={testo.tecnico}>modello non collegato · risposte registrate · on-device</Text>
+        <View style={[s.punto, {backgroundColor: dalVivo ? colori.successo : colori.attenzione}]} />
+        <Text style={testo.tecnico}>
+          {dalVivo ? 'modello sul telefono · on-device' : 'modello non caricato · solo esempi registrati'}
+        </Text>
       </View>
 
       <Text style={testo.titolo}>Nuova nota</Text>
@@ -114,7 +126,7 @@ export default function SchermataNota() {
               {dettagli ? 'Nascondi come ho deciso' : 'Come ho deciso'}
             </Text>
           </Pressable>
-          {dettagli && <Dettagli risultato={risultato} />}
+          {dettagli && <Dettagli risultato={risultato} ms={dalVivo ? ms : null} />}
         </>
       )}
     </ScrollView>
@@ -160,7 +172,7 @@ function Popup(props: {candidato: CandidateResult; risposta: Risposta; onRispost
   );
 }
 
-function Dettagli({risultato}: {risultato: Uc01Result}) {
+function Dettagli({risultato, ms}: {risultato: Uc01Result; ms: number | null}) {
   const selezionato = risultato.variants['S2-V'];
   return (
     <Scheda>
@@ -180,7 +192,9 @@ function Dettagli({risultato}: {risultato: Uc01Result}) {
         );
       })}
       {risultato.errors.length > 0 && <Text style={[testo.tecnico, {color: colori.errore}]}>{risultato.errors.join(' · ')}</Text>}
-      <Text style={[testo.tecnico, {marginTop: spazio.s}]}>chiamate al modello: {risultato.modelCalls}</Text>
+      <Text style={[testo.tecnico, {marginTop: spazio.s}]}>chiamate al modello: {risultato.modelCalls}
+        {ms !== null ? ` · ${(ms / 1000).toFixed(1)} s` : ' · risposte registrate'}
+      </Text>
     </Scheda>
   );
 }
