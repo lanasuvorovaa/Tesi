@@ -7,7 +7,7 @@
  * nei test.
  */
 import {parseJson, stage1Check} from './estrazione';
-import {applyZ, ClassifiedResponse, Decision} from './gateZ';
+import {applyZ, ClassifiedResponse, Decision, ExistingItem} from './gateZ';
 import {PROMPT_C2, PROMPT_X0, SCHEMA_C2, SCHEMA_X0} from './prompts.generated';
 import {pyDumps, strip} from './py';
 import {chooseS0, chooseVariant, SelectorDiagnostic, SelectorRecord, Variant, VARIANTS} from './selettore';
@@ -89,7 +89,12 @@ async function call(llm: LlmCall, req: ChatRequest): Promise<CallResult> {
 
 export class NotaNonValida extends Error {}
 
-export async function analyzeNote(input: string, llm: LlmCall): Promise<Uc01Result> {
+export interface OpzioniAnalisi {
+  /** Attività ed eventi già presenti nell'archivio, per il controllo dei duplicati di Z. */
+  esistenti?: ExistingItem[];
+}
+
+export async function analyzeNote(input: string, llm: LlmCall, opzioni: OpzioniAnalisi = {}): Promise<Uc01Result> {
   if (typeof input !== 'string' || strip(input).length === 0) {
     throw new NotaNonValida('Inserisci una nota da analizzare.');
   }
@@ -109,7 +114,7 @@ export async function analyzeNote(input: string, llm: LlmCall): Promise<Uc01Resu
   }
 
   // Z: gate e veto semantico.
-  const z = applyZ(note, quotes, classified);
+  const z = applyZ(note, quotes, classified, true, opzioni.esistenti ?? []);
   const gateById = new Map(z.gates.map(g => [g.candidate_id, g]));
   const evText = new Map(z.converted.evidence.map(e => [e.evidence_id, e.quote]));
   const records: SelectorRecord[] = [];

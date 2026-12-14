@@ -6,6 +6,7 @@ Qui sto costruendo l'app che porta sul telefono la pipeline UC-01. L'app usa Rea
 
 - **Progetto creato (2 dicembre 2026).** L'app si compila e si avvia sull'emulatore Android. `llama.rn` è già incluso, ma il modello non è ancora collegato. La prova su un telefono vero è prevista dal 6 dicembre.
 - **Prime schermate (3 dicembre 2026).** La schermata «Nota» mostra il popup e la spiegazione della decisione, per ora solo con note di esempio di cui sono registrate le risposte del modello. La schermata «Verifica» esegue le note sintetiche dentro l'app: sull'emulatore, con il motore Hermes del telefono, i risultati sono identici al Python (46 su 46). Lo stile è provvisorio, il brief per il design definitivo è in [`BRIEF_DESIGN.md`](BRIEF_DESIGN.md).
+- **Archivio locale (14 dicembre 2026).** Le note, i risultati della pipeline, le proposte con la mia risposta e le attività accettate restano sul telefono in un database SQLite ([`op-sqlite`](https://github.com/OP-Engineering/op-sqlite)). Le attività aperte passano al gate Z per il controllo dei duplicati, che negli esperimenti aveva sempre un elenco vuoto, e una proposta rifiutata non viene riproposta per la stessa nota. La logica è testata sul Mac con lo SQLite incluso in Node. La scheda «Archivio» è provvisoria, in attesa del design.
 - **Modello collegato (3 dicembre 2026).** L'app carica Qwen3-1.7B Q4 con `llama.rn` usando le stesse impostazioni degli esperimenti sul Mac (contesto 4096, solo CPU, temperatura 0, seed 42, 350 token, risposta vincolata dallo schema JSON). La schermata «Modello» ripete sul telefono le chiamate registrate sul Mac e confronta le risposte una per una. Sull'emulatore l'analisi completa funziona (popup corretto sulla nota della bolletta), ma è troppo lenta per misurare qualcosa: i tempi veri li prendo sul telefono. Con `llama.rn` 0.13.0-rc.12 la risposta arriva preceduta dal prefisso del template (`<|im_start|>assistant`) e il campo `content` resta vuoto: [`src/modello/llm.ts`](src/modello/llm.ts) toglie solo quel prefisso e registra quando lo fa.
 - **Z e selettori in TypeScript (3 dicembre 2026).** Ho riscritto in TypeScript la parte deterministica della pipeline: il controllo dei frammenti estratti da X0, il gate Z con il veto semantico e i selettori S0, S1, S2-V, S2-R e S2-VR. I prompt di X0 e C2 sono copiati identici da quelli congelati degli esperimenti.
 
@@ -36,9 +37,11 @@ Il punto più delicato del porting sono le espressioni regolari. In Python `\w` 
 | `src/modello/llm.ts` | Caricamento del modello con `llama.rn` e chiamata con i parametri degli esperimenti |
 | `src/modello/confronto.ts` | Confronto delle risposte del telefono con quelle registrate sul Mac |
 | `src/pipeline/dati/riferimento_mac.json` | Risposte del modello sul Mac per le 46 note sintetiche, con tempi e token |
+| `src/archivio/archivio.ts` | Archivio: note, analisi, proposte, attività ed eventi |
+| `src/archivio/schema.ts` | Tabelle SQLite e migrazioni |
 | `src/ui/tema.ts` | Token del design system (colori, spaziature, caratteri) |
 | `src/ui/componenti.tsx` | Componenti di base: pulsante, scheda, etichetta, campo nota |
-| `src/schermate/` | Schermate «Nota», «Modello» e «Verifica» (le ultime due servono solo durante lo sviluppo) |
+| `src/schermate/` | Schermate «Nota», «Archivio», «Modello» e «Verifica» (le ultime due servono solo durante lo sviluppo) |
 
 ## Comandi
 

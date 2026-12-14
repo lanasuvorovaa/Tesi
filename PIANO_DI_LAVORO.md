@@ -242,14 +242,14 @@ Le stime sono in giorni di lavoro effettivo. I task in corsivo sono facoltativi 
 | T1.6 | Revisione degli esiti, metriche, decisione sul classificatore (**fatto il 1/12, resta C2**) | 3 | T1.5 | Esperimento 10, M1 |
 | T1.7 | Ricontrollare la nota 019 dell'esperimento 06 (**fatto il 28/11**) | 0,5 | — | Correzione esperimento 06 |
 | T2.1 | Installare Node, React Native e Android SDK. App vuota sul telefono (**fatto sull'emulatore il 2/12, manca la prova sul telefono**) | 2 | — | Progetto `app/` |
-| T2.2 | Integrare llama.rn, caricare Qwen3-1.7B e analizzare una nota | 3 | T2.1 | Prima nota analizzata sul telefono |
+| T2.2 | Integrare llama.rn, caricare Qwen3-1.7B e analizzare una nota (**codice fatto il 3/12, nota analizzata sull'emulatore il 13/12, manca il telefono**) | 3 | T2.1 | Prima nota analizzata sul telefono |
 | T2.3 | Misurare tempi, memoria e batteria su 50 note | 2 | T2.2 | Tabella Mac contro Android |
 | *T2.4* | *Solo se i tempi non vanno bene: modello più piccolo o altra quantizzazione* | *2* | T2.3 | Scelta del modello, M2 |
 | T2.5 | Riscrivere Z e S2-V in TypeScript e confrontarli con la versione Python (**fatto il 3/12: risultati identici su 120 note reali e 46 sintetiche**) | 4 | T2.1 | Test di equivalenza |
 | T3.1 | Struttura dell'app e schermata di inserimento delle note | 3 | T2.1 | |
 | T3.2 | Pipeline UC-01 completa nell'app | 5 | T2.2, T2.5, M1 | |
 | T3.3 | Popup di proposta e chiarimento. Conferma, modifica, rifiuto | 4 | T3.2 | |
-| T3.4 | Archivio locale SQLite e controllo dei duplicati | 3 | T3.3 | |
+| T3.4 | Archivio locale SQLite e controllo dei duplicati (**fatto il 14/12, schermata provvisoria in attesa del design**) | 3 | T3.3 | |
 | T3.5 | Registro delle decisioni e commenti sulle proposte | 2 | T3.3 | |
 | T3.7 | Esecuzione delle azioni confermate: attività nell'archivio, evento nel calendario del telefono | 1 | T3.4 | |
 | T3.8 | Regole anti-invadenza e livello di proattività regolabile | 1 | T3.3 | |

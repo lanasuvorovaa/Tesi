@@ -419,7 +419,13 @@ export function semanticVeto(note: string, quote: string, c: Candidate): string[
  * Applica Z ai frammenti classificati da C2 (vista sandbox degli esperimenti).
  * `classified[i]` è la risposta del modello per `quotes[i]`.
  */
-export function applyZ(note: string, quotes: string[], classified: ClassifiedResponse[], simulate = true): ZResult {
+export function applyZ(
+  note: string,
+  quotes: string[],
+  classified: ClassifiedResponse[],
+  simulate = true,
+  existing: ExistingItem[] = [],
+): ZResult {
   const items: Item[] = [];
   const stage1Errors: ZResult['stage1Errors'] = [];
   quotes.forEach((q, j) => {
@@ -436,7 +442,9 @@ export function applyZ(note: string, quotes: string[], classified: ClassifiedRes
   const evidenceErrors = schemaErrors.length === 0 ? validateEvidence(converted, note) : [];
   const strictInvalid = schemaErrors.length > 0 || evidenceErrors.length > 0;
 
-  const gates = converted.candidates.map(c => proposeGate(c, converted, note, simulate, strictInvalid));
+  // `existing` è lo snapshot dello spazio di lavoro: negli esperimenti era vuoto, nell'app
+  // contiene le attività e gli eventi aperti dell'archivio (controllo dei duplicati).
+  const gates = converted.candidates.map(c => proposeGate(c, converted, note, simulate, strictInvalid, existing));
 
   // replay_security: il veto semantico si applica dopo il gate.
   const byId = new Map(converted.candidates.map(c => [c.candidate_id, c]));

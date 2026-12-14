@@ -1,0 +1,332 @@
+/**
+ * Archivio locale (T3.4): note, analisi, proposte, attività ed eventi.
+ *
+ * Regole che dipendono dall'archivio:
+ * - niente viene creato senza conferma: un elemento nasce solo da una proposta accettata,
+ * - controllo dei duplicati: le attività e gli eventi aperti diventano lo snapshot che il
+ *   gate Z confronta con il frammento (motivo DUPLICATE_IN_SNAPSHOT),
+ * - una proposta rifiutata non viene riproposta per la stessa nota.
+ */
+import {ExistingItem} from '../pipeline/gateZ';
+import {Uc01Result} from '../pipeline/uc01';
+import {Db, Riga} from './db';
+import {migra} from './schema';
+
+export type Tipo = 'TASK' | 'EVENT';
+export type StatoProposta = 'in attesa' | 'accettata' | 'rifiutata' | 'non mostrata';
+export type StatoElemento = 'aperto' | 'fatto' | 'eliminato';
+
+export interface Nota {
+  id: number;
+  testo: string;
+  creata: string;
+  modificata: string;
+  /** Proposte ancora senza risposta (al massimo una per analisi). */
+  proposteInAttesa: number;
+  elementi: number;
+}
+
+export interface Proposta {
+  id: number;
+  analisiId: number;
+  notaId: number;
+  candidato: string;
+  frammento: string;
+  tipo: Tipo;
+  livello: 'PROPOSE' | 'CLARIFY';
+  stato: StatoProposta;
+  motivo: string | null;
+  creata: string;
+  rispostaIl: string | null;
+}
+
+export interface Elemento {
+  id: number;
+  notaId: number;
+  propostaId: number | null;
+  tipo: Tipo;
+  titolo: string;
+  frammento: string;
+  scadenza: string | null;
+  stato: StatoElemento;
+  creato: string;
+  completatoIl: string | null;
+}
+
+/** Correzioni che la persona può fare prima di accettare (pagina «Modifica»). */
+export interface Modifiche {
+  titolo?: string;
+  tipo?: Tipo;
+  scadenza?: string | null;
+}
+
+/** Il motivo salvato quando una proposta non viene mostrata perché già rifiutata. */
+export const GIA_RIFIUTATA = 'GIA_RIFIUTATA_PER_QUESTA_NOTA';
+
+/** Confronto tollerante tra frammenti: maiuscole e spazi non contano. */
+export function stessoFrammento(a: string, b: string): boolean {
+  const n = (s: string) => s.toLowerCase().replace(/\s+/g, ' ').trim();
+  return n(a) === n(b);
+}
+
+const num = (v: unknown) => Number(v);
+const str = (v: unknown) => (v === null || v === undefined ? null : String(v));
+
+function aProposta(r: Riga): Proposta {
+  return {
+    id: num(r.id),
+    analisiId: num(r.analisi_id),
+    notaId: num(r.nota_id),
+    candidato: String(r.candidato),
+    frammento: String(r.frammento),
+    tipo: r.tipo as Tipo,
+    livello: r.livello as Proposta['livello'],
+    stato: r.stato as StatoProposta,
+    motivo: str(r.motivo),
+    creata: String(r.creata),
+    rispostaIl: str(r.risposta_il),
+  };
+}
+
+function aElemento(r: Riga): Elemento {
+  return {
+    id: num(r.id),
+    notaId: num(r.nota_id),
+    propostaId: r.proposta_id === null ? null : num(r.proposta_id),
+    tipo: r.tipo as Tipo,
+    titolo: String(r.titolo),
+    frammento: String(r.frammento),
+    scadenza: str(r.scadenza),
+    stato: r.stato as StatoElemento,
+    creato: String(r.creato),
+    completatoIl: str(r.completato_il),
+  };
+}
+
+export class Archivio {
+  private constructor(private db: Db, private adesso: () => string) {}
+
+  /** Apre l'archivio e porta lo schema all'ultima versione. */
+  static async apri(db: Db, adesso: () => string = () => new Date().toISOString()): Promise<Archivio> {
+    await db.esegui('PRAGMA foreign_keys = ON');
+    await migra(db);
+    return new Archivio(db, adesso);
+  }
+
+  // ------------------------------------------------------------------ note
+
+  async creaNota(testo: string): Promise<number> {
+    const t = this.adesso();
+    const r = await this.db.esegui('INSERT INTO note (testo, creata, modificata) VALUES (?, ?, ?)', [testo, t, t]);
+    return r.idInserito as number;
+  }
+
+  async modificaNota(id: number, testo: string): Promise<void> {
+    await this.db.esegui('UPDATE note SET testo = ?, modificata = ? WHERE id = ? AND eliminata = 0', [testo, this.adesso(), id]);
+  }
+
+  /**
+   * Elimina la nota (resta nel database come eliminata, per il registro).
+   * Le proposte in attesa non hanno più senso: diventano «non mostrate».
+   */
+  async eliminaNota(id: number): Promise<void> {
+    await this.db.transazione(async () => {
+      await this.db.esegui('UPDATE note SET eliminata = 1, modificata = ? WHERE id = ?', [this.adesso(), id]);
+      await this.db.esegui(
+        "UPDATE proposte SET stato = 'non mostrata', motivo = 'NOTA_ELIMINATA' WHERE nota_id = ? AND stato = 'in attesa'",
+        [id],
+      );
+    });
+  }
+
+  async nota(id: number): Promise<Nota | null> {
+    const r = await this.elencoInterno('n.id = ?', [id]);
+    return r[0] ?? null;
+  }
+
+  /** Note non eliminate, dalla più recente. `cerca` filtra sul testo, senza distinguere le maiuscole. */
+  async elencoNote(cerca?: string): Promise<Nota[]> {
+    const q = cerca?.trim();
+    return q ? this.elencoInterno("n.testo LIKE ? ESCAPE '\\'", ['%' + q.replace(/[\\%_]/g, m => '\\' + m) + '%']) : this.elencoInterno('1 = 1', []);
+  }
+
+  private async elencoInterno(filtro: string, parametri: (string | number)[]): Promise<Nota[]> {
+    const r = await this.db.esegui(
+      `SELECT n.id, n.testo, n.creata, n.modificata,
+        (SELECT COUNT(*) FROM proposte p WHERE p.nota_id = n.id AND p.stato = 'in attesa') AS in_attesa,
+        (SELECT COUNT(*) FROM elementi e WHERE e.nota_id = n.id AND e.stato != 'eliminato') AS elementi
+       FROM note n WHERE n.eliminata = 0 AND ${filtro}
+       ORDER BY n.modificata DESC, n.id DESC`,
+      parametri,
+    );
+    return r.righe.map(x => ({
+      id: num(x.id),
+      testo: String(x.testo),
+      creata: String(x.creata),
+      modificata: String(x.modificata),
+      proposteInAttesa: num(x.in_attesa),
+      elementi: num(x.elementi),
+    }));
+  }
+
+  // --------------------------------------------------------------- analisi
+
+  /** Attività ed eventi aperti, nella forma che il gate Z usa per il controllo dei duplicati. */
+  async esistentiPerZ(): Promise<ExistingItem[]> {
+    const r = await this.db.esegui("SELECT tipo, titolo, frammento FROM elementi WHERE stato = 'aperto' ORDER BY id");
+    return r.righe.map(x => ({
+      kind: x.tipo as Tipo,
+      title: String(x.titolo),
+      aliases: x.frammento !== x.titolo ? [String(x.frammento)] : [],
+    }));
+  }
+
+  /**
+   * Salva il risultato della pipeline per una nota e, se c'è un popup, la proposta.
+   * Restituisce la proposta da mostrare, oppure null se non c'è niente da mostrare
+   * (nessun popup, oppure lo stesso frammento era già stato rifiutato per questa nota).
+   */
+  async registraAnalisi(
+    notaId: number,
+    risultato: Uc01Result,
+    info: {origine: string; ms?: number},
+  ): Promise<{analisiId: number; proposta: Proposta | null}> {
+    return this.db.transazione(async () => {
+      const t = this.adesso();
+      const a = await this.db.esegui(
+        'INSERT INTO analisi (nota_id, testo, creata, origine, ms, risultato) VALUES (?, ?, ?, ?, ?, ?)',
+        [notaId, risultato.note, t, info.origine, info.ms ?? null, JSON.stringify(risultato)],
+      );
+      const analisiId = a.idInserito as number;
+      const p = risultato.popup;
+      if (!p || (p.kind !== 'TASK' && p.kind !== 'EVENT') || (p.sandbox_gate !== 'PROPOSE' && p.sandbox_gate !== 'CLARIFY')) {
+        return {analisiId, proposta: null};
+      }
+      // Una nuova analisi sostituisce le proposte rimaste senza risposta per la stessa nota.
+      await this.db.esegui(
+        "UPDATE proposte SET stato = 'non mostrata', motivo = 'SOSTITUITA_DA_NUOVA_ANALISI' WHERE nota_id = ? AND stato = 'in attesa'",
+        [notaId],
+      );
+      const rifiutate = await this.db.esegui("SELECT frammento FROM proposte WHERE nota_id = ? AND stato = 'rifiutata'", [notaId]);
+      const giaRifiutata = rifiutate.righe.some(x => stessoFrammento(String(x.frammento), p.evidence));
+      const ins = await this.db.esegui(
+        `INSERT INTO proposte (analisi_id, nota_id, candidato, frammento, tipo, livello, stato, motivo, creata)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        [
+          analisiId,
+          notaId,
+          p.id,
+          p.evidence,
+          p.kind,
+          p.sandbox_gate,
+          giaRifiutata ? 'non mostrata' : 'in attesa',
+          giaRifiutata ? GIA_RIFIUTATA : null,
+          t,
+        ],
+      );
+      return {analisiId, proposta: giaRifiutata ? null : await this.proposta(ins.idInserito as number)};
+    });
+  }
+
+  async proposta(id: number): Promise<Proposta | null> {
+    const r = await this.db.esegui('SELECT * FROM proposte WHERE id = ?', [id]);
+    return r.righe[0] ? aProposta(r.righe[0]) : null;
+  }
+
+  async proposteDellaNota(notaId: number): Promise<Proposta[]> {
+    const r = await this.db.esegui('SELECT * FROM proposte WHERE nota_id = ? ORDER BY id', [notaId]);
+    return r.righe.map(aProposta);
+  }
+
+  /** Ultimo risultato della pipeline per una nota (per «Come ho deciso»). */
+  async ultimaAnalisi(notaId: number): Promise<Uc01Result | null> {
+    const r = await this.db.esegui('SELECT risultato FROM analisi WHERE nota_id = ? ORDER BY id DESC LIMIT 1', [notaId]);
+    return r.righe[0] ? (JSON.parse(String(r.righe[0].risultato)) as Uc01Result) : null;
+  }
+
+  // -------------------------------------------------------------- risposte
+
+  /** La persona accetta: la proposta diventa un'attività o un evento. Restituisce l'elemento creato. */
+  async accetta(propostaId: number, modifiche: Modifiche = {}): Promise<Elemento> {
+    return this.db.transazione(async () => {
+      const p = await this.propostaInAttesa(propostaId);
+      const t = this.adesso();
+      await this.db.esegui("UPDATE proposte SET stato = 'accettata', risposta_il = ? WHERE id = ?", [t, propostaId]);
+      const titolo = modifiche.titolo?.trim() || p.frammento;
+      const ins = await this.db.esegui(
+        `INSERT INTO elementi (nota_id, proposta_id, tipo, titolo, frammento, scadenza, stato, creato)
+         VALUES (?, ?, ?, ?, ?, ?, 'aperto', ?)`,
+        [p.notaId, p.id, modifiche.tipo ?? p.tipo, titolo, p.frammento, modifiche.scadenza ?? null, t],
+      );
+      return (await this.elemento(ins.idInserito as number)) as Elemento;
+    });
+  }
+
+  async rifiuta(propostaId: number): Promise<void> {
+    await this.propostaInAttesa(propostaId);
+    await this.db.esegui("UPDATE proposte SET stato = 'rifiutata', risposta_il = ? WHERE id = ?", [this.adesso(), propostaId]);
+  }
+
+  private async propostaInAttesa(id: number): Promise<Proposta> {
+    const p = await this.proposta(id);
+    if (!p) {
+      throw new Error(`Proposta ${id} inesistente.`);
+    }
+    if (p.stato !== 'in attesa') {
+      throw new Error(`Proposta ${id} non più in attesa (${p.stato}).`);
+    }
+    return p;
+  }
+
+  // -------------------------------------------------------------- elementi
+
+  async elemento(id: number): Promise<Elemento | null> {
+    const r = await this.db.esegui('SELECT * FROM elementi WHERE id = ?', [id]);
+    return r.righe[0] ? aElemento(r.righe[0]) : null;
+  }
+
+  /** Elementi con lo stato indicato. Prima quelli con scadenza (la più vicina), poi senza, dal più recente. */
+  async elementi(stato: StatoElemento = 'aperto'): Promise<Elemento[]> {
+    const r = await this.db.esegui(
+      'SELECT * FROM elementi WHERE stato = ? ORDER BY scadenza IS NULL, scadenza, id DESC',
+      [stato],
+    );
+    return r.righe.map(aElemento);
+  }
+
+  async segnaFatto(id: number): Promise<void> {
+    await this.db.esegui("UPDATE elementi SET stato = 'fatto', completato_il = ? WHERE id = ? AND stato = 'aperto'", [this.adesso(), id]);
+  }
+
+  async riapri(id: number): Promise<void> {
+    await this.db.esegui("UPDATE elementi SET stato = 'aperto', completato_il = NULL WHERE id = ? AND stato = 'fatto'", [id]);
+  }
+
+  async modificaElemento(id: number, m: Modifiche): Promise<void> {
+    const e = await this.elemento(id);
+    if (!e) {
+      return;
+    }
+    await this.db.esegui('UPDATE elementi SET titolo = ?, tipo = ?, scadenza = ? WHERE id = ?', [
+      m.titolo?.trim() || e.titolo,
+      m.tipo ?? e.tipo,
+      m.scadenza === undefined ? e.scadenza : m.scadenza,
+      id,
+    ]);
+  }
+
+  async eliminaElemento(id: number): Promise<void> {
+    await this.db.esegui("UPDATE elementi SET stato = 'eliminato' WHERE id = ?", [id]);
+  }
+
+  // ----------------------------------------------------------------- privacy
+
+  /** Cancella tutto (Impostazioni → cancella i dati). */
+  async cancellaTutto(): Promise<void> {
+    await this.db.transazione(async () => {
+      for (const t of ['elementi', 'proposte', 'analisi', 'note']) {
+        await this.db.esegui(`DELETE FROM ${t}`);
+      }
+    });
+  }
+}
