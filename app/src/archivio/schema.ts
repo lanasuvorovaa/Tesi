@@ -74,7 +74,13 @@ const V2 = [
   'CREATE INDEX commenti_analisi ON commenti(analisi_id)',
 ];
 
-export const MIGRAZIONI: string[][] = [V1, V2];
+// T3.8: livello di proattività scelto dalla persona, salvato anche su ogni analisi.
+const V3 = [
+  'CREATE TABLE impostazioni (chiave TEXT PRIMARY KEY, valore TEXT NOT NULL)',
+  'ALTER TABLE analisi ADD COLUMN proattivita TEXT',
+];
+
+export const MIGRAZIONI: string[][] = [V1, V2, V3];
 
 export const VERSIONE_SCHEMA = MIGRAZIONI.length;
 

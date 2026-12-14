@@ -5,7 +5,11 @@
  * - niente viene creato senza conferma: un elemento nasce solo da una proposta accettata,
  * - controllo dei duplicati: le attività e gli eventi aperti diventano lo snapshot che il
  *   gate Z confronta con il frammento (motivo DUPLICATE_IN_SNAPSHOT),
- * - una proposta rifiutata non viene riproposta per la stessa nota.
+ * - una proposta rifiutata non viene riproposta per la stessa nota,
+ * - livello di proattività (T3.8): «normale» mostra proposte e richieste di chiarimento,
+ *   «esplicite» solo le proposte sicure, «spenta» non analizza le note,
+ * - prudenza: dopo RIFIUTI_PER_PRUDENZA rifiuti di fila dello stesso tipo, per quel tipo si
+ *   mostrano solo le proposte sicure, finché la persona non ne accetta una.
  *
  * Registro delle decisioni (T3.5): ogni analisi resta salvata con il risultato completo, la
  * risposta della persona (accettata, modificata, rifiutata) e gli eventuali commenti.
@@ -91,6 +95,14 @@ export interface Modifiche {
 
 /** Il motivo salvato quando una proposta non viene mostrata perché già rifiutata. */
 export const GIA_RIFIUTATA = 'GIA_RIFIUTATA_PER_QUESTA_NOTA';
+/** Richiesta di chiarimento non mostrata perché la persona vuole solo le cose esplicite. */
+export const SOLO_ESPLICITE = 'SOLO_COSE_ESPLICITE';
+/** Richiesta di chiarimento non mostrata dopo troppi rifiuti dello stesso tipo. */
+export const PRUDENZA = 'PRUDENZA_DOPO_RIFIUTI';
+
+export type Proattivita = 'normale' | 'esplicite' | 'spenta';
+export const PROATTIVITA: Proattivita[] = ['normale', 'esplicite', 'spenta'];
+export const RIFIUTI_PER_PRUDENZA = 3;
 
 /** Confronto tollerante tra frammenti: maiuscole e spazi non contano. */
 export function stessoFrammento(a: string, b: string): boolean {
@@ -156,6 +168,7 @@ export interface RegistroEsportato {
     nota: number;
     quando: string;
     origine: string;
+    proattivita: string | null;
     ms: number | null;
     chiamateModello: number;
     errori: number;
@@ -259,17 +272,21 @@ export class Archivio {
     notaId: number,
     risultato: Uc01Result,
     info: {origine: string; ms?: number},
-  ): Promise<{analisiId: number; proposta: Proposta | null}> {
+  ): Promise<{analisiId: number; proposta: Proposta | null; nonMostrata: string | null}> {
+    const proattivita = await this.proattivita();
+    if (proattivita === 'spenta') {
+      throw new Error("L'assistente è spento: la nota non va analizzata.");
+    }
     return this.db.transazione(async () => {
       const t = this.adesso();
       const a = await this.db.esegui(
-        'INSERT INTO analisi (nota_id, testo, creata, origine, ms, risultato) VALUES (?, ?, ?, ?, ?, ?)',
-        [notaId, risultato.note, t, info.origine, info.ms ?? null, JSON.stringify(risultato)],
+        'INSERT INTO analisi (nota_id, testo, creata, origine, ms, risultato, proattivita) VALUES (?, ?, ?, ?, ?, ?, ?)',
+        [notaId, risultato.note, t, info.origine, info.ms ?? null, JSON.stringify(risultato), proattivita],
       );
       const analisiId = a.idInserito as number;
       const p = risultato.popup;
       if (!p || (p.kind !== 'TASK' && p.kind !== 'EVENT') || (p.sandbox_gate !== 'PROPOSE' && p.sandbox_gate !== 'CLARIFY')) {
-        return {analisiId, proposta: null};
+        return {analisiId, proposta: null, nonMostrata: null};
       }
       // Una nuova analisi sostituisce le proposte rimaste senza risposta per la stessa nota.
       await this.db.esegui(
@@ -277,7 +294,15 @@ export class Archivio {
         [notaId],
       );
       const rifiutate = await this.db.esegui("SELECT frammento FROM proposte WHERE nota_id = ? AND stato = 'rifiutata'", [notaId]);
-      const giaRifiutata = rifiutate.righe.some(x => stessoFrammento(String(x.frammento), p.evidence));
+      // Il primo motivo che vale decide: già rifiutata, poi livello scelto, poi prudenza.
+      let motivo: string | null = null;
+      if (rifiutate.righe.some(x => stessoFrammento(String(x.frammento), p.evidence))) {
+        motivo = GIA_RIFIUTATA;
+      } else if (p.sandbox_gate === 'CLARIFY' && proattivita === 'esplicite') {
+        motivo = SOLO_ESPLICITE;
+      } else if (p.sandbox_gate === 'CLARIFY' && (await this.prudente(p.kind))) {
+        motivo = PRUDENZA;
+      }
       const ins = await this.db.esegui(
         `INSERT INTO proposte (analisi_id, nota_id, candidato, frammento, tipo, livello, stato, motivo, creata)
          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
@@ -288,13 +313,41 @@ export class Archivio {
           p.evidence,
           p.kind,
           p.sandbox_gate,
-          giaRifiutata ? 'non mostrata' : 'in attesa',
-          giaRifiutata ? GIA_RIFIUTATA : null,
+          motivo ? 'non mostrata' : 'in attesa',
+          motivo,
           t,
         ],
       );
-      return {analisiId, proposta: giaRifiutata ? null : await this.proposta(ins.idInserito as number)};
+      return {analisiId, proposta: motivo ? null : await this.proposta(ins.idInserito as number), nonMostrata: motivo};
     });
+  }
+
+  /** Vero se le ultime RIFIUTI_PER_PRUDENZA risposte a proposte di questo tipo sono tutte rifiuti. */
+  async prudente(tipo: Tipo): Promise<boolean> {
+    const r = await this.db.esegui(
+      `SELECT stato FROM proposte WHERE tipo = ? AND stato IN ('accettata','rifiutata')
+       ORDER BY risposta_il DESC, id DESC LIMIT ?`,
+      [tipo, RIFIUTI_PER_PRUDENZA],
+    );
+    return r.righe.length === RIFIUTI_PER_PRUDENZA && r.righe.every(x => x.stato === 'rifiutata');
+  }
+
+  // ------------------------------------------------------------ impostazioni
+
+  async proattivita(): Promise<Proattivita> {
+    const r = await this.db.esegui("SELECT valore FROM impostazioni WHERE chiave = 'proattivita'");
+    const v = str(r.righe[0]?.valore) as Proattivita | null;
+    return v && PROATTIVITA.includes(v) ? v : 'normale';
+  }
+
+  async impostaProattivita(v: Proattivita): Promise<void> {
+    if (!PROATTIVITA.includes(v)) {
+      throw new Error(`Livello di proattività non valido: ${v}`);
+    }
+    await this.db.esegui(
+      "INSERT INTO impostazioni (chiave, valore) VALUES ('proattivita', ?) ON CONFLICT(chiave) DO UPDATE SET valore = excluded.valore",
+      [v],
+    );
   }
 
   async proposta(id: number): Promise<Proposta | null> {
@@ -416,6 +469,7 @@ export class Archivio {
           nota: num(x.nota_id),
           quando: String(x.creata),
           origine: String(x.origine),
+          proattivita: str(x.proattivita),
           ms: x.ms === null ? null : num(x.ms),
           chiamateModello: r.modelCalls,
           errori: r.errors.length,

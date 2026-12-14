@@ -252,7 +252,7 @@ Le stime sono in giorni di lavoro effettivo. I task in corsivo sono facoltativi 
 | T3.4 | Archivio locale SQLite e controllo dei duplicati (**fatto il 14/12**) | 3 | T3.3 | |
 | T3.5 | Registro delle decisioni e commenti sulle proposte (**fatto il 14/12, esportazione senza il testo delle note**) | 2 | T3.3 | |
 | T3.7 | Esecuzione delle azioni confermate: attività nell'archivio, evento nel calendario del telefono | 1 | T3.4 | |
-| T3.8 | Regole anti-invadenza e livello di proattività regolabile | 1 | T3.3 | |
+| T3.8 | Regole anti-invadenza e livello di proattività regolabile (**codice e test fatti il 14/12, interfaccia da provare sull'emulatore**) | 1 | T3.3 | |
 | T3.6 | Test completo offline e preparazione dell'APK | 2 | T3.4, T3.5, T3.7, T3.8 | APK, M3 |
 | T4.1 | UC-02: prompt per le relazioni, 20 note con gold | 3 | M1 | |
 | T4.2 | UC-02: valutazione e visualizzazione delle relazioni nell'app | 2 | T4.1, T3.4 | Esperimento 12 |

@@ -5,7 +5,7 @@
 import fixture from '../../pipeline/dati/fixture_sintetiche.json';
 import {analyzeNote} from '../../pipeline/uc01';
 import {Fixture, FixtureCase, recordedLlm} from '../../pipeline/verifica';
-import {Archivio, GIA_RIFIUTATA} from '../archivio';
+import {Archivio, GIA_RIFIUTATA, PRUDENZA, RIFIUTI_PER_PRUDENZA, SOLO_ESPLICITE} from '../archivio';
 import {Db} from '../db';
 import {apriDbNode} from '../perTest/dbNode';
 import {MIGRAZIONI, VERSIONE_SCHEMA} from '../schema';
@@ -39,7 +39,7 @@ describe('schema', () => {
     expect(v.righe[0].user_version).toBe(VERSIONE_SCHEMA);
     await Archivio.apri(db);
     const t = await db.esegui("SELECT name FROM sqlite_master WHERE type = 'table' ORDER BY name");
-    expect(t.righe.map(x => x.name)).toEqual(['analisi', 'commenti', 'elementi', 'note', 'proposte']);
+    expect(t.righe.map(x => x.name)).toEqual(['analisi', 'commenti', 'elementi', 'impostazioni', 'note', 'proposte']);
   });
 });
 
@@ -315,5 +315,64 @@ describe('registro delle decisioni e commenti', () => {
     await arc.commenta(ra.analisiId, {giudizio: 'utile'});
     await arc.cancellaTutto();
     expect((await arc.statistiche()).commenti.utile).toBe(0);
+  });
+});
+
+describe('proattività e prudenza (T3.8)', () => {
+  test('il livello parte da «normale», si salva e resta dopo la riapertura', async () => {
+    expect(await arc.proattivita()).toBe('normale');
+    await arc.impostaProattivita('esplicite');
+    expect(await (await Archivio.apri(db)).proattivita()).toBe('esplicite');
+    await expect(arc.impostaProattivita('sempre' as never)).rejects.toThrow('non valido');
+  });
+
+  test('«solo cose esplicite»: la richiesta di chiarimento non si mostra, la proposta sicura sì', async () => {
+    await arc.impostaProattivita('esplicite');
+    const a = await arc.creaNota(RISTORANTE.input.nota);
+    const ra = await analizza(RISTORANTE, a);
+    expect(ra.proposta).toBeNull();
+    expect(ra.nonMostrata).toBe(SOLO_ESPLICITE);
+    const b = await arc.creaNota(BOLLETTA.input.nota);
+    const rb = await analizza(BOLLETTA, b);
+    expect(rb.proposta?.livello).toBe('PROPOSE');
+    expect((await arc.registro()).analisi.map(x => x.proattivita)).toEqual(['esplicite', 'esplicite']);
+  });
+
+  test('«spenta»: la nota non si analizza', async () => {
+    await arc.impostaProattivita('spenta');
+    const a = await arc.creaNota(BOLLETTA.input.nota);
+    await expect(analizza(BOLLETTA, a)).rejects.toThrow('spento');
+    expect((await arc.statistiche()).analisi).toBe(0);
+  });
+
+  test('dopo tre rifiuti di fila dello stesso tipo diventa prudente, finché non ne accetto una', async () => {
+    const rifiutaUna = async () => {
+      const n = await arc.creaNota(BOLLETTA.input.nota);
+      const r = await analizza(BOLLETTA, n);
+      await arc.rifiuta(r.proposta!.id);
+    };
+    for (let i = 0; i < RIFIUTI_PER_PRUDENZA - 1; i++) {
+      await rifiutaUna();
+    }
+    expect(await arc.prudente('TASK')).toBe(false);
+    await rifiutaUna();
+    expect(await arc.prudente('TASK')).toBe(true);
+    expect(await arc.prudente('EVENT')).toBe(false); // vale solo per il tipo rifiutato
+
+    // La richiesta di chiarimento sullo stesso tipo resta nascosta, la proposta sicura no.
+    const c = await arc.creaNota(RISTORANTE.input.nota);
+    const rc = await analizza(RISTORANTE, c);
+    expect(rc.proposta).toBeNull();
+    expect(rc.nonMostrata).toBe(PRUDENZA);
+    const d = await arc.creaNota(BOLLETTA.input.nota);
+    const rd = await analizza(BOLLETTA, d);
+    expect(rd.proposta?.livello).toBe('PROPOSE');
+
+    // Accettarne una toglie la prudenza.
+    await arc.accetta(rd.proposta!.id);
+    expect(await arc.prudente('TASK')).toBe(false);
+    const e = await arc.creaNota(RISTORANTE.input.nota);
+    expect((await analizza(RISTORANTE, e)).proposta?.livello).toBe('CLARIFY');
+    expect((await arc.statistiche()).nonMostrate).toEqual({[PRUDENZA]: 1});
   });
 });

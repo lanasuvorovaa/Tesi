@@ -28,7 +28,7 @@ import {Fixture, FixtureCase, recordedLlm} from '../pipeline/verifica';
 import {llmDaModello, MisuraChiamata} from '../modello/llm';
 import {useModello} from '../modello/StatoModello';
 import {useArchivio} from '../archivio/StatoArchivio';
-import {Commento, Giudizio, Tipo} from '../archivio/archivio';
+import {Commento, GIA_RIFIUTATA, Giudizio, Proattivita, PRUDENZA, SOLO_ESPLICITE, Tipo} from '../archivio/archivio';
 import {Blocco, CampoNota, Pill, Pulsante, PulsanteTondo} from '../ui/componenti';
 import {carattere, colori, raggio, spazio, testo} from '../ui/tema';
 
@@ -50,7 +50,16 @@ export default function SchermataScrittura(props: {notaId: number | null; onChiu
   const casi = useMemo(() => (fixture as unknown as Fixture).casi, []);
   const esempi = useMemo(() => ESEMPI.map(id => casi.find(c => c.input.id === id) as FixtureCase), [casi]);
   const {stato, modello} = useModello();
-  const {archivio, errore: erroreArchivio, aggiornato} = useArchivio();
+  const {archivio, errore: erroreArchivio, aggiornato, versione} = useArchivio();
+  const [proattivita, setProattivita] = useState<Proattivita>('normale');
+  const spenta = proattivita === 'spenta';
+
+  useEffect(() => {
+    archivio
+      ?.proattivita()
+      .then(setProattivita)
+      .catch(() => {});
+  }, [archivio, versione]);
   const dalVivo = stato === 'pronto' && modello !== null;
 
   const [notaId, setNotaId] = useState<number | null>(props.notaId);
@@ -117,7 +126,30 @@ export default function SchermataScrittura(props: {notaId: number | null; onChiu
     setEsempio(c);
   };
 
+  /** Con l'assistente spento la nota si salva e basta. */
+  const salvaSenzaAnalisi = async () => {
+    pulisci();
+    if (!archivio) {
+      return;
+    }
+    try {
+      if (notaId === null) {
+        setNotaId(await archivio.creaNota(nota));
+      } else {
+        await archivio.modificaNota(notaId, nota);
+      }
+      aggiornato();
+      setScrivendo(false);
+      setSilenzio("Nota salvata. L'assistente è spento, lo riaccendi da Impostazioni › Assistente.");
+    } catch (e) {
+      setAvviso(String(e instanceof Error ? e.message : e));
+    }
+  };
+
   const analizza = async () => {
+    if (spenta) {
+      return salvaSenzaAnalisi();
+    }
     pulisci();
     const registrata = esempio !== null && esempio.input.nota === nota;
     if (!dalVivo && !registrata) {
@@ -148,8 +180,8 @@ export default function SchermataScrittura(props: {notaId: number | null; onChiu
         if (reg.proposta) {
           const p = reg.proposta;
           nuova = {id: p.id, frammento: p.frammento, tipo: p.tipo, incerta: p.livello === 'CLARIFY'};
-        } else if (r.popup) {
-          motivo = 'Avevo già proposto questo per la stessa nota e hai detto di no, quindi non te lo ripropongo.';
+        } else if (reg.nonMostrata) {
+          motivo = spiegaNonMostrata(reg.nonMostrata, r.popup?.kind);
         }
         aggiornato();
       } else if (r.popup && (r.popup.kind === 'TASK' || r.popup.kind === 'EVENT')) {
@@ -196,8 +228,10 @@ export default function SchermataScrittura(props: {notaId: number | null; onChiu
       <View style={s.testata}>
         <PulsanteTondo icona={ArrowLeft} etichetta="Indietro" onPress={props.onChiudi} />
         <View style={s.statoModello}>
-          <View style={[s.punto, {backgroundColor: dalVivo ? colori.success : colori.lineStrong}]} />
-          <Text style={testo.caption}>{dalVivo ? 'modello sul telefono' : 'solo note di esempio'}</Text>
+          <View style={[s.punto, {backgroundColor: dalVivo && !spenta ? colori.success : colori.lineStrong}]} />
+          <Text style={testo.caption}>
+            {spenta ? 'assistente spento' : dalVivo ? 'modello sul telefono' : 'solo note di esempio'}
+          </Text>
         </View>
       </View>
 
@@ -220,7 +254,7 @@ export default function SchermataScrittura(props: {notaId: number | null; onChiu
           </Pressable>
         )}
 
-        {scrivendo && !dalVivo && (
+        {scrivendo && !dalVivo && !spenta && (
           <View style={s.esempi}>
             <Text style={testo.caption}>Prova con un esempio</Text>
             <View style={s.righeEsempi}>
@@ -294,7 +328,7 @@ export default function SchermataScrittura(props: {notaId: number | null; onChiu
       {(scrivendo || !risultato) && !inCorso && (
         <View style={s.piede}>
           <Pulsante
-            titolo={risultato ? 'Rileggi la nota' : 'Fatto'}
+            titolo={spenta ? 'Salva' : risultato ? 'Rileggi la nota' : 'Fatto'}
             onPress={analizza}
             disabilitato={!nota.trim()}
           />
@@ -302,6 +336,21 @@ export default function SchermataScrittura(props: {notaId: number | null; onChiu
       )}
     </View>
   );
+}
+
+/** Perché una proposta trovata non è stata mostrata (regole anti-invadenza). */
+function spiegaNonMostrata(motivo: string, tipo: string | undefined): string {
+  if (motivo === GIA_RIFIUTATA) {
+    return 'Avevo già proposto questo per la stessa nota e hai detto di no, quindi non te lo ripropongo.';
+  }
+  if (motivo === SOLO_ESPLICITE) {
+    return 'Forse c\'era qualcosa da fare, ma non era chiaro se fosse deciso. Hai scelto di vedere solo le cose esplicite, quindi non te lo propongo.';
+  }
+  if (motivo === PRUDENZA) {
+    const cosa = tipo === 'EVENT' ? 'eventi' : 'attività';
+    return `Ultimamente hai detto di no alle mie proposte di ${cosa}, quindi per ora te ne propongo solo quando la nota è chiara. Qui non lo era.`;
+  }
+  return 'Non ho trovato nulla da proporre. La nota resta salvata così.';
 }
 
 /** Perché non c'è proposta, detto in modo comprensibile. */

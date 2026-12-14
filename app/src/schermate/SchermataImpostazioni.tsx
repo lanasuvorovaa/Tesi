@@ -3,19 +3,26 @@
  * e la cancellazione dei dati. Si apre dalla rotella in Note.
  */
 import React, {useCallback, useEffect, useState} from 'react';
-import {Alert, ScrollView, Share, StyleSheet, Text, View} from 'react-native';
-import {Statistiche} from '../archivio/archivio';
-import {ArrowLeft} from 'lucide-react-native';
+import {Alert, Pressable, ScrollView, Share, StyleSheet, Text, View} from 'react-native';
+import {Proattivita, RIFIUTI_PER_PRUDENZA, Statistiche} from '../archivio/archivio';
+import {ArrowLeft, Check} from 'lucide-react-native';
 import {useArchivio} from '../archivio/StatoArchivio';
 import {Blocco, Pulsante, PulsanteTondo, Segmenti} from '../ui/componenti';
 import {colori, spazio, testo} from '../ui/tema';
 import SchermataModello from './SchermataModello';
 import SchermataVerifica from './SchermataVerifica';
 
-type Sezione = 'modello' | 'dati' | 'verifica';
+type Sezione = 'assistente' | 'modello' | 'dati' | 'verifica';
+
+const LIVELLI: Array<{valore: Proattivita; titolo: string; spiega: string}> = [
+  {valore: 'normale', titolo: 'Normale', spiega: 'Ti propongo le cose decise e ti chiedo conferma quando dalla nota non è chiaro.'},
+  {valore: 'esplicite', titolo: 'Solo cose esplicite', spiega: 'Ti propongo solo quello che dalla nota è chiaramente deciso.'},
+  {valore: 'spenta', titolo: 'Spenta', spiega: 'Non leggo le note. Le salvi e basta.'},
+];
 
 export default function SchermataImpostazioni(props: {onChiudi: () => void}) {
-  const [sezione, setSezione] = useState<Sezione>('modello');
+  const [sezione, setSezione] = useState<Sezione>('assistente');
+  const [livello, setLivello] = useState<Proattivita>('normale');
   const {archivio, aggiornato, versione} = useArchivio();
   const [stat, setStat] = useState<Statistiche | null>(null);
   const [avviso, setAvviso] = useState<string | null>(null);
@@ -23,8 +30,17 @@ export default function SchermataImpostazioni(props: {onChiudi: () => void}) {
   const caricaStat = useCallback(async () => {
     if (archivio) {
       setStat(await archivio.statistiche());
+      setLivello(await archivio.proattivita());
     }
   }, [archivio]);
+
+  // Il cambio vale subito, senza Salva.
+  const scegliLivello = (v: Proattivita) => {
+    setLivello(v);
+    Promise.resolve(archivio?.impostaProattivita(v))
+      .then(aggiornato)
+      .catch(e => setAvviso(String(e instanceof Error ? e.message : e)));
+  };
 
   useEffect(() => {
     caricaStat().catch(() => {});
@@ -66,6 +82,7 @@ export default function SchermataImpostazioni(props: {onChiudi: () => void}) {
       <View style={s.segmenti}>
         <Segmenti
           opzioni={[
+            {valore: 'assistente', titolo: 'Assistente'},
             {valore: 'modello', titolo: 'Modello'},
             {valore: 'dati', titolo: 'Dati'},
             {valore: 'verifica', titolo: 'Verifica (sviluppo)'},
@@ -74,6 +91,34 @@ export default function SchermataImpostazioni(props: {onChiudi: () => void}) {
           onChange={setSezione}
         />
       </View>
+      {sezione === 'assistente' && (
+        <ScrollView contentContainerStyle={s.dati}>
+          <Text style={testo.blockTitle}>Quanto essere proattiva</Text>
+          {LIVELLI.map(l => {
+            const on = l.valore === livello;
+            return (
+              <Pressable
+                key={l.valore}
+                accessibilityRole="radio"
+                accessibilityState={{selected: on}}
+                onPress={() => scegliLivello(l.valore)}
+                style={({pressed}) => [s.livello, pressed && s.premuto]}>
+                <View style={[s.cerchio, on && s.cerchioOn]}>{on && <Check size={14} color={colori.onInk} strokeWidth={2.5} />}</View>
+                <View style={s.livelloTesto}>
+                  <Text style={testo.label}>{l.titolo}</Text>
+                  <Text style={testo.caption}>{l.spiega}</Text>
+                </View>
+              </Pressable>
+            );
+          })}
+          <Text style={testo.caption}>
+            In ogni caso ti propongo al massimo una cosa per nota e non ti ripropongo quello a cui hai detto di no. Se rifiuti{' '}
+            {RIFIUTI_PER_PRUDENZA} volte di fila proposte dello stesso tipo, per quel tipo divento più prudente finché non ne accetti
+            una.
+          </Text>
+          {avviso && <Text style={[testo.caption, {color: colori.danger}]}>{avviso}</Text>}
+        </ScrollView>
+      )}
       {sezione === 'modello' && <SchermataModello />}
       {sezione === 'verifica' && <SchermataVerifica />}
       {sezione === 'dati' && (
@@ -125,4 +170,24 @@ const s = StyleSheet.create({
   segmenti: {paddingHorizontal: spazio.s16, paddingTop: spazio.s16},
   dati: {padding: spazio.s16, gap: spazio.s12, paddingBottom: 40},
   inizio: {alignSelf: 'flex-start'},
+  livello: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spazio.s12,
+    padding: spazio.s16,
+    borderRadius: 22,
+    backgroundColor: colori.surface,
+  },
+  premuto: {opacity: 0.85, transform: [{scale: 0.98}]},
+  livelloTesto: {flex: 1, gap: 2},
+  cerchio: {
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    borderWidth: 1.5,
+    borderColor: colori.ink,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  cerchioOn: {backgroundColor: colori.ink},
 });
