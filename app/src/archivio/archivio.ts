@@ -6,6 +6,10 @@
  * - controllo dei duplicati: le attività e gli eventi aperti diventano lo snapshot che il
  *   gate Z confronta con il frammento (motivo DUPLICATE_IN_SNAPSHOT),
  * - una proposta rifiutata non viene riproposta per la stessa nota.
+ *
+ * Registro delle decisioni (T3.5): ogni analisi resta salvata con il risultato completo, la
+ * risposta della persona (accettata, modificata, rifiutata) e gli eventuali commenti.
+ * registro() ne fa una copia senza il testo delle note, da esportare per il test con utenti.
  */
 import {ExistingItem} from '../pipeline/gateZ';
 import {Uc01Result} from '../pipeline/uc01';
@@ -38,6 +42,31 @@ export interface Proposta {
   motivo: string | null;
   creata: string;
   rispostaIl: string | null;
+  /** Accettata dopo aver cambiato titolo, tipo o data. */
+  modificata: boolean;
+}
+
+export type Giudizio = 'utile' | 'sbagliata' | 'mancava qualcosa';
+
+export interface Commento {
+  id: number;
+  analisiId: number;
+  propostaId: number | null;
+  giudizio: Giudizio | null;
+  testo: string | null;
+  creato: string;
+}
+
+/** Conteggi per il test con gli utenti. */
+export interface Statistiche {
+  analisi: number;
+  proposteMostrate: number;
+  accettate: number;
+  modificate: number;
+  rifiutate: number;
+  inAttesa: number;
+  nonMostrate: Record<string, number>;
+  commenti: Record<Giudizio | 'solo testo', number>;
 }
 
 export interface Elemento {
@@ -85,8 +114,22 @@ function aProposta(r: Riga): Proposta {
     motivo: str(r.motivo),
     creata: String(r.creata),
     rispostaIl: str(r.risposta_il),
+    modificata: num(r.modificata ?? 0) === 1,
   };
 }
+
+function aCommento(r: Riga): Commento {
+  return {
+    id: num(r.id),
+    analisiId: num(r.analisi_id),
+    propostaId: r.proposta_id === null ? null : num(r.proposta_id),
+    giudizio: str(r.giudizio) as Giudizio | null,
+    testo: str(r.testo),
+    creato: String(r.creato),
+  };
+}
+
+const GIUDIZI: Giudizio[] = ['utile', 'sbagliata', 'mancava qualcosa'];
 
 function aElemento(r: Riga): Elemento {
   return {
@@ -101,6 +144,32 @@ function aElemento(r: Riga): Elemento {
     creato: String(r.creato),
     completatoIl: str(r.completato_il),
   };
+}
+
+export interface RegistroEsportato {
+  formato: 'offhand-registro';
+  versione: 1;
+  esportato: string;
+  statistiche: Statistiche;
+  analisi: Array<{
+    id: number;
+    nota: number;
+    quando: string;
+    origine: string;
+    ms: number | null;
+    chiamateModello: number;
+    errori: number;
+    candidati: Array<{tipo: string; intenzione: string; gate: string; motivi: string[]; scelto: boolean}>;
+    proposta: {
+      tipo: Tipo;
+      livello: Proposta['livello'];
+      stato: StatoProposta;
+      motivo: string | null;
+      modificata: boolean;
+      secondiAllaRisposta: number | null;
+    } | null;
+    commenti: Array<{giudizio: Giudizio | null; testo: string | null; sullaProposta: boolean; quando: string}>;
+  }>;
 }
 
 export class Archivio {
@@ -244,6 +313,135 @@ export class Archivio {
     return r.righe[0] ? (JSON.parse(String(r.righe[0].risultato)) as Uc01Result) : null;
   }
 
+  /** Ultima analisi di una nota con il suo id e i commenti già lasciati. */
+  async analisiRecente(notaId: number): Promise<{id: number; risultato: Uc01Result; commenti: Commento[]} | null> {
+    const r = await this.db.esegui('SELECT id, risultato FROM analisi WHERE nota_id = ? ORDER BY id DESC LIMIT 1', [notaId]);
+    if (!r.righe[0]) {
+      return null;
+    }
+    const id = num(r.righe[0].id);
+    return {id, risultato: JSON.parse(String(r.righe[0].risultato)) as Uc01Result, commenti: await this.commentiDellAnalisi(id)};
+  }
+
+  // -------------------------------------------------------------- commenti
+
+  /**
+   * Commento su un'analisi: sulla proposta mostrata (propostaId) oppure, se non c'era,
+   * sul fatto che l'assistente sia rimasto in silenzio. Serve almeno il giudizio o il testo.
+   */
+  async commenta(analisiId: number, c: {giudizio?: Giudizio | null; testo?: string | null; propostaId?: number | null}): Promise<Commento> {
+    const testo = c.testo?.trim() || null;
+    const giudizio = c.giudizio ?? null;
+    if (!giudizio && !testo) {
+      throw new Error('Il commento è vuoto.');
+    }
+    if (giudizio && !GIUDIZI.includes(giudizio)) {
+      throw new Error(`Giudizio non valido: ${giudizio}`);
+    }
+    const a = await this.db.esegui('SELECT id FROM analisi WHERE id = ?', [analisiId]);
+    if (!a.righe[0]) {
+      throw new Error(`Analisi ${analisiId} inesistente.`);
+    }
+    const propostaId = c.propostaId ?? null;
+    if (propostaId !== null) {
+      const p = await this.proposta(propostaId);
+      if (!p || p.analisiId !== analisiId) {
+        throw new Error(`La proposta ${propostaId} non appartiene all'analisi ${analisiId}.`);
+      }
+    }
+    const ins = await this.db.esegui(
+      'INSERT INTO commenti (analisi_id, proposta_id, giudizio, testo, creato) VALUES (?, ?, ?, ?, ?)',
+      [analisiId, propostaId, giudizio, testo, this.adesso()],
+    );
+    const r = await this.db.esegui('SELECT * FROM commenti WHERE id = ?', [ins.idInserito as number]);
+    return aCommento(r.righe[0]);
+  }
+
+  async commentiDellAnalisi(analisiId: number): Promise<Commento[]> {
+    const r = await this.db.esegui('SELECT * FROM commenti WHERE analisi_id = ? ORDER BY id', [analisiId]);
+    return r.righe.map(aCommento);
+  }
+
+  // -------------------------------------------------------------- registro
+
+  async statistiche(): Promise<Statistiche> {
+    const conta = async (sql: string) => num((await this.db.esegui(sql)).righe[0].n);
+    const nonMostrate: Record<string, number> = {};
+    const nm = await this.db.esegui(
+      "SELECT COALESCE(motivo, 'senza motivo') AS motivo, COUNT(*) AS n FROM proposte WHERE stato = 'non mostrata' GROUP BY motivo ORDER BY motivo",
+    );
+    for (const x of nm.righe) {
+      nonMostrate[String(x.motivo)] = num(x.n);
+    }
+    const commenti: Statistiche['commenti'] = {utile: 0, sbagliata: 0, 'mancava qualcosa': 0, 'solo testo': 0};
+    const cm = await this.db.esegui("SELECT COALESCE(giudizio, 'solo testo') AS g, COUNT(*) AS n FROM commenti GROUP BY g");
+    for (const x of cm.righe) {
+      commenti[String(x.g) as keyof Statistiche['commenti']] = num(x.n);
+    }
+    return {
+      analisi: await conta('SELECT COUNT(*) AS n FROM analisi'),
+      proposteMostrate: await conta("SELECT COUNT(*) AS n FROM proposte WHERE stato != 'non mostrata'"),
+      accettate: await conta("SELECT COUNT(*) AS n FROM proposte WHERE stato = 'accettata'"),
+      modificate: await conta("SELECT COUNT(*) AS n FROM proposte WHERE stato = 'accettata' AND modificata = 1"),
+      rifiutate: await conta("SELECT COUNT(*) AS n FROM proposte WHERE stato = 'rifiutata'"),
+      inAttesa: await conta("SELECT COUNT(*) AS n FROM proposte WHERE stato = 'in attesa'"),
+      nonMostrate,
+      commenti,
+    };
+  }
+
+  /**
+   * Il registro delle decisioni da esportare. Contiene per ogni analisi le scelte della
+   * pipeline (tipo, intenzione, esito di Z con i motivi, selezione), la risposta e i commenti.
+   * Non contiene il testo delle note, i frammenti estratti, i titoli né i messaggi di errore,
+   * che possono riportare parti della nota.
+   */
+  async registro(): Promise<RegistroEsportato> {
+    const analisi = await this.db.esegui('SELECT * FROM analisi ORDER BY id');
+    const proposte = (await this.db.esegui('SELECT * FROM proposte ORDER BY id')).righe.map(aProposta);
+    const commenti = (await this.db.esegui('SELECT * FROM commenti ORDER BY id')).righe.map(aCommento);
+    const secondi = (da: string, a: string | null) => (a ? Math.round((Date.parse(a) - Date.parse(da)) / 1000) : null);
+    return {
+      formato: 'offhand-registro',
+      versione: 1,
+      esportato: this.adesso(),
+      statistiche: await this.statistiche(),
+      analisi: analisi.righe.map(x => {
+        const id = num(x.id);
+        const r = JSON.parse(String(x.risultato)) as Uc01Result;
+        const scelta = r.variants?.['S2-V'];
+        const p = proposte.find(y => y.analisiId === id) ?? null;
+        return {
+          id,
+          nota: num(x.nota_id),
+          quando: String(x.creata),
+          origine: String(x.origine),
+          ms: x.ms === null ? null : num(x.ms),
+          chiamateModello: r.modelCalls,
+          errori: r.errors.length,
+          candidati: r.candidates.map((c, i) => ({
+            tipo: c.kind,
+            intenzione: c.intent,
+            gate: c.sandbox_gate,
+            motivi: Array.from(new Set([...c.sandbox_reasons, ...(scelta?.diagnostics[i]?.reject_reasons ?? [])])),
+            scelto: scelta?.diagnostics[i]?.selected ?? false,
+          })),
+          proposta: p && {
+            tipo: p.tipo,
+            livello: p.livello,
+            stato: p.stato,
+            motivo: p.motivo,
+            modificata: p.modificata,
+            secondiAllaRisposta: secondi(p.creata, p.rispostaIl),
+          },
+          commenti: commenti
+            .filter(c => c.analisiId === id)
+            .map(c => ({giudizio: c.giudizio, testo: c.testo, sullaProposta: c.propostaId !== null, quando: c.creato})),
+        };
+      }),
+    };
+  }
+
   // -------------------------------------------------------------- risposte
 
   /** La persona accetta: la proposta diventa un'attività o un evento. Restituisce l'elemento creato. */
@@ -251,8 +449,17 @@ export class Archivio {
     return this.db.transazione(async () => {
       const p = await this.propostaInAttesa(propostaId);
       const t = this.adesso();
-      await this.db.esegui("UPDATE proposte SET stato = 'accettata', risposta_il = ? WHERE id = ?", [t, propostaId]);
       const titolo = modifiche.titolo?.trim() || p.frammento;
+      // Una maiuscola o uno spazio in più non contano come modifica.
+      const modificata =
+        !stessoFrammento(titolo, p.frammento) ||
+        (modifiche.tipo !== undefined && modifiche.tipo !== p.tipo) ||
+        (modifiche.scadenza !== undefined && modifiche.scadenza !== null);
+      await this.db.esegui("UPDATE proposte SET stato = 'accettata', risposta_il = ?, modificata = ? WHERE id = ?", [
+        t,
+        modificata ? 1 : 0,
+        propostaId,
+      ]);
       const ins = await this.db.esegui(
         `INSERT INTO elementi (nota_id, proposta_id, tipo, titolo, frammento, scadenza, stato, creato)
          VALUES (?, ?, ?, ?, ?, ?, 'aperto', ?)`,
@@ -324,7 +531,7 @@ export class Archivio {
   /** Cancella tutto (Impostazioni → cancella i dati). */
   async cancellaTutto(): Promise<void> {
     await this.db.transazione(async () => {
-      for (const t of ['elementi', 'proposte', 'analisi', 'note']) {
+      for (const t of ['commenti', 'elementi', 'proposte', 'analisi', 'note']) {
         await this.db.esegui(`DELETE FROM ${t}`);
       }
     });

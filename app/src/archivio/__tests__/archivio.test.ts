@@ -8,7 +8,7 @@ import {Fixture, FixtureCase, recordedLlm} from '../../pipeline/verifica';
 import {Archivio, GIA_RIFIUTATA} from '../archivio';
 import {Db} from '../db';
 import {apriDbNode} from '../perTest/dbNode';
-import {VERSIONE_SCHEMA} from '../schema';
+import {MIGRAZIONI, VERSIONE_SCHEMA} from '../schema';
 
 const CASI = (fixture as unknown as Fixture).casi;
 const caso = (id: string) => CASI.find(c => c.input.id === id) as FixtureCase;
@@ -39,7 +39,22 @@ describe('schema', () => {
     expect(v.righe[0].user_version).toBe(VERSIONE_SCHEMA);
     await Archivio.apri(db);
     const t = await db.esegui("SELECT name FROM sqlite_master WHERE type = 'table' ORDER BY name");
-    expect(t.righe.map(x => x.name)).toEqual(['analisi', 'elementi', 'note', 'proposte']);
+    expect(t.righe.map(x => x.name)).toEqual(['analisi', 'commenti', 'elementi', 'note', 'proposte']);
+  });
+});
+
+describe('migrazioni', () => {
+  test('un archivio creato con lo schema 1 passa al 2 senza perdere dati', async () => {
+    const vecchio = apriDbNode();
+    for (const sql of MIGRAZIONI[0]) {
+      await vecchio.esegui(sql);
+    }
+    await vecchio.esegui('PRAGMA user_version = 1');
+    await vecchio.esegui("INSERT INTO note (testo, creata, modificata) VALUES ('nota di prima', 'x', 'x')");
+    const a = await Archivio.apri(vecchio);
+    expect((await vecchio.esegui('PRAGMA user_version')).righe[0].user_version).toBe(VERSIONE_SCHEMA);
+    expect((await a.elencoNote()).map(n => n.testo)).toEqual(['nota di prima']);
+    expect(await a.statistiche()).toMatchObject({analisi: 0, commenti: {utile: 0}});
   });
 });
 
@@ -197,5 +212,108 @@ describe('elementi', () => {
       }),
     ).rejects.toThrow('interrotta');
     expect((await arc.nota(id))?.testo).toBe('x');
+  });
+});
+
+describe('registro delle decisioni e commenti', () => {
+  test('accettata senza cambiare nulla non conta come modificata (maiuscola e spazi non contano)', async () => {
+    const n = await arc.creaNota(BOLLETTA.input.nota);
+    const {proposta} = await analizza(BOLLETTA, n);
+    await arc.accetta(proposta!.id, {titolo: 'Domani devo  chiamare il tecnico', tipo: 'TASK'});
+    expect((await arc.proposta(proposta!.id))!.modificata).toBe(false);
+  });
+
+  test('titolo o tipo cambiati contano come modifica', async () => {
+    const a = await arc.creaNota(BOLLETTA.input.nota);
+    const pa = (await analizza(BOLLETTA, a)).proposta!;
+    await arc.accetta(pa.id, {titolo: 'Chiamare il tecnico della caldaia'});
+    const b = await arc.creaNota(DENTISTA.input.nota);
+    const pb = (await analizza(DENTISTA, b)).proposta!;
+    await arc.accetta(pb.id, {tipo: 'TASK'});
+    expect((await arc.proposta(pa.id))!.modificata).toBe(true);
+    expect((await arc.proposta(pb.id))!.modificata).toBe(true);
+    expect(await arc.statistiche()).toMatchObject({accettate: 2, modificate: 2});
+  });
+
+  test('commento sulla proposta e commento sul silenzio', async () => {
+    const a = await arc.creaNota(BOLLETTA.input.nota);
+    const ra = await analizza(BOLLETTA, a);
+    const c1 = await arc.commenta(ra.analisiId, {giudizio: 'utile', propostaId: ra.proposta!.id});
+    const b = await arc.creaNota(GIAPPONESE.input.nota);
+    const rb = await analizza(GIAPPONESE, b);
+    expect(rb.proposta).toBeNull();
+    const c2 = await arc.commenta(rb.analisiId, {giudizio: 'mancava qualcosa', testo: '  volevo un promemoria  '});
+    expect(c1).toMatchObject({giudizio: 'utile', propostaId: ra.proposta!.id, testo: null});
+    expect(c2).toMatchObject({giudizio: 'mancava qualcosa', propostaId: null, testo: 'volevo un promemoria'});
+    const recente = await arc.analisiRecente(b);
+    expect(recente!.id).toBe(rb.analisiId);
+    expect(recente!.commenti.map(c => c.id)).toEqual([c2.id]);
+  });
+
+  test('commenti non validi', async () => {
+    const a = await arc.creaNota(BOLLETTA.input.nota);
+    const ra = await analizza(BOLLETTA, a);
+    const b = await arc.creaNota(DENTISTA.input.nota);
+    const rb = await analizza(DENTISTA, b);
+    await expect(arc.commenta(ra.analisiId, {testo: '   '})).rejects.toThrow('vuoto');
+    await expect(arc.commenta(ra.analisiId, {giudizio: 'bello' as never})).rejects.toThrow('non valido');
+    await expect(arc.commenta(999, {giudizio: 'utile'})).rejects.toThrow('inesistente');
+    await expect(arc.commenta(ra.analisiId, {giudizio: 'utile', propostaId: rb.proposta!.id})).rejects.toThrow('non appartiene');
+  });
+
+  test('statistiche', async () => {
+    const a = await arc.creaNota(BOLLETTA.input.nota);
+    const ra = await analizza(BOLLETTA, a);
+    await arc.rifiuta(ra.proposta!.id);
+    await analizza(BOLLETTA, a); // già rifiutata: non mostrata
+    const b = await arc.creaNota(DENTISTA.input.nota);
+    const rb = await analizza(DENTISTA, b);
+    await arc.accetta(rb.proposta!.id);
+    const c = await arc.creaNota(RISTORANTE.input.nota);
+    await analizza(RISTORANTE, c); // resta in attesa
+    await arc.commenta(ra.analisiId, {giudizio: 'sbagliata', propostaId: ra.proposta!.id});
+    await arc.commenta(rb.analisiId, {testo: 'ok'});
+    expect(await arc.statistiche()).toEqual({
+      analisi: 4,
+      proposteMostrate: 3,
+      accettate: 1,
+      modificate: 0,
+      rifiutate: 1,
+      inAttesa: 1,
+      nonMostrate: {[GIA_RIFIUTATA]: 1},
+      commenti: {utile: 0, sbagliata: 1, 'mancava qualcosa': 0, 'solo testo': 1},
+    });
+  });
+
+  test('il registro esportato non contiene il testo delle note né i frammenti', async () => {
+    const casi = [BOLLETTA, DENTISTA, RISTORANTE, GIAPPONESE];
+    for (const c of casi) {
+      const n = await arc.creaNota(c.input.nota);
+      const r = await analizza(c, n);
+      if (r.proposta) {
+        await arc.accetta(r.proposta.id, {titolo: 'Titolo scelto da me'});
+      }
+    }
+    const reg = await arc.registro();
+    expect(reg.analisi).toHaveLength(4);
+    expect(reg.analisi[0].proposta).toMatchObject({tipo: 'TASK', livello: 'PROPOSE', stato: 'accettata', modificata: true});
+    expect(reg.analisi[3].proposta).toBeNull();
+    expect(reg.analisi[0].candidati.some(c => c.scelto)).toBe(true);
+    const testo = JSON.stringify(reg).toLowerCase();
+    for (const c of casi) {
+      expect(testo).not.toContain(c.input.nota.toLowerCase());
+      for (const q of c.input.nota.split(/[,.]/).map(s => s.trim().toLowerCase()).filter(s => s.length > 12)) {
+        expect(testo).not.toContain(q);
+      }
+    }
+    expect(testo).not.toContain('titolo scelto da me');
+  });
+
+  test('cancella tutto cancella anche i commenti', async () => {
+    const a = await arc.creaNota(BOLLETTA.input.nota);
+    const ra = await analizza(BOLLETTA, a);
+    await arc.commenta(ra.analisiId, {giudizio: 'utile'});
+    await arc.cancellaTutto();
+    expect((await arc.statistiche()).commenti.utile).toBe(0);
   });
 });

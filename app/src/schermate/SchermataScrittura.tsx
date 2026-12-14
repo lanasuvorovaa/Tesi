@@ -28,7 +28,7 @@ import {Fixture, FixtureCase, recordedLlm} from '../pipeline/verifica';
 import {llmDaModello, MisuraChiamata} from '../modello/llm';
 import {useModello} from '../modello/StatoModello';
 import {useArchivio} from '../archivio/StatoArchivio';
-import {Tipo} from '../archivio/archivio';
+import {Commento, Giudizio, Tipo} from '../archivio/archivio';
 import {Blocco, CampoNota, Pill, Pulsante, PulsanteTondo} from '../ui/componenti';
 import {carattere, colori, raggio, spazio, testo} from '../ui/tema';
 
@@ -58,6 +58,10 @@ export default function SchermataScrittura(props: {notaId: number | null; onChiu
   const [scrivendo, setScrivendo] = useState(props.notaId === null);
   const [esempio, setEsempio] = useState<FixtureCase | null>(null);
   const [risultato, setRisultato] = useState<Uc01Result | null>(null);
+  // Registro delle decisioni: l'analisi mostrata, la sua proposta e i commenti già lasciati.
+  const [analisiId, setAnalisiId] = useState<number | null>(null);
+  const [propostaMostrata, setPropostaMostrata] = useState<number | null>(null);
+  const [commenti, setCommenti] = useState<Commento[]>([]);
   const [vista, setVista] = useState<Vista | null>(null);
   const [esito, setEsito] = useState<Esito>(null);
   const [silenzio, setSilenzio] = useState<string | null>(null);
@@ -75,12 +79,16 @@ export default function SchermataScrittura(props: {notaId: number | null; onChiu
     (async () => {
       const n = await archivio.nota(props.notaId as number);
       const proposte = await archivio.proposteDellaNota(props.notaId as number);
-      const r = await archivio.ultimaAnalisi(props.notaId as number);
+      const recente = await archivio.analisiRecente(props.notaId as number);
       if (!vivo || !n) {
         return;
       }
       setNota(n.testo);
-      setRisultato(r);
+      setRisultato(recente?.risultato ?? null);
+      setAnalisiId(recente?.id ?? null);
+      setCommenti(recente?.commenti ?? []);
+      const mostrata = proposte.find(x => x.analisiId === recente?.id && x.stato !== 'non mostrata');
+      setPropostaMostrata(mostrata?.id ?? null);
       const p = proposte.find(x => x.stato === 'in attesa');
       if (p) {
         setVista({id: p.id, frammento: p.frammento, tipo: p.tipo, incerta: p.livello === 'CLARIFY'});
@@ -93,6 +101,9 @@ export default function SchermataScrittura(props: {notaId: number | null; onChiu
 
   const pulisci = () => {
     setRisultato(null);
+    setAnalisiId(null);
+    setPropostaMostrata(null);
+    setCommenti([]);
     setVista(null);
     setEsito(null);
     setSilenzio(null);
@@ -132,6 +143,8 @@ export default function SchermataScrittura(props: {notaId: number | null; onChiu
           await archivio.modificaNota(id, nota);
         }
         const reg = await archivio.registraAnalisi(id, r, {origine: dalVivo ? 'modello' : 'registrata', ms: durata});
+        setAnalisiId(reg.analisiId);
+        setPropostaMostrata(reg.proposta?.id ?? null);
         if (reg.proposta) {
           const p = reg.proposta;
           nuova = {id: p.id, frammento: p.frammento, tipo: p.tipo, incerta: p.livello === 'CLARIFY'};
@@ -264,6 +277,18 @@ export default function SchermataScrittura(props: {notaId: number | null; onChiu
           />
         )}
         {dettagli && risultato && <ComeHoDeciso risultato={risultato} ms={ms} />}
+
+        {risultato && !inCorso && analisiId !== null && archivio && (
+          <Commenta
+            key={analisiId}
+            conProposta={propostaMostrata !== null}
+            giaInviati={commenti.length}
+            onInvia={async (giudizio, testoLibero) => {
+              const c = await archivio.commenta(analisiId, {giudizio, testo: testoLibero, propostaId: propostaMostrata});
+              setCommenti(x => [...x, c]);
+            }}
+          />
+        )}
       </ScrollView>
 
       {(scrivendo || !risultato) && !inCorso && (
@@ -427,6 +452,88 @@ function BloccoProposta(props: {
   );
 }
 
+/**
+ * Commento per il test con gli utenti. Con una proposta: utile, sbagliata, mancava qualcosa.
+ * Senza proposta: giusto così (utile) oppure mi serviva una proposta (mancava qualcosa).
+ */
+function Commenta(props: {conProposta: boolean; giaInviati: number; onInvia: (g: Giudizio | null, testo: string) => Promise<void>}) {
+  const [giudizio, setGiudizio] = useState<Giudizio | null>(null);
+  const [testoLibero, setTestoLibero] = useState('');
+  const [inviato, setInviato] = useState(props.giaInviati > 0);
+  const [errore, setErrore] = useState<string | null>(null);
+  const scelte: Array<{g: Giudizio; etichetta: string}> = props.conProposta
+    ? [
+        {g: 'utile', etichetta: 'Utile'},
+        {g: 'sbagliata', etichetta: 'Sbagliata'},
+        {g: 'mancava qualcosa', etichetta: 'Mancava qualcosa'},
+      ]
+    : [
+        {g: 'utile', etichetta: 'Giusto così'},
+        {g: 'mancava qualcosa', etichetta: 'Mi serviva una proposta'},
+      ];
+
+  if (inviato) {
+    return (
+      <View style={s.commento}>
+        <Text style={testo.caption}>Grazie, ho salvato il tuo commento.</Text>
+        <Pulsante titolo="Aggiungi un altro commento" variante="testo" piccolo style={s.inizio} onPress={() => setInviato(false)} />
+      </View>
+    );
+  }
+
+  const invia = () => {
+    setErrore(null);
+    props
+      .onInvia(giudizio, testoLibero)
+      .then(() => {
+        setInviato(true);
+        setGiudizio(null);
+        setTestoLibero('');
+      })
+      .catch(e => setErrore(String(e instanceof Error ? e.message : e)));
+  };
+
+  return (
+    <View style={s.commento}>
+      <Text style={testo.caption}>{props.conProposta ? 'Com\'era questa proposta?' : 'Andava bene non proporre niente?'}</Text>
+      <View style={s.righeEsempi}>
+        {scelte.map(({g, etichetta}) => {
+          const on = giudizio === g;
+          return (
+            <Pressable
+              key={g}
+              accessibilityRole="radio"
+              accessibilityState={{selected: on}}
+              onPress={() => setGiudizio(on ? null : g)}
+              style={[s.scelta, on && s.sceltaOn]}>
+              <Text style={[testo.micro, carattere(600), on && {color: colori.onInk}]}>{etichetta}</Text>
+            </Pressable>
+          );
+        })}
+      </View>
+      <TextInput
+        value={testoLibero}
+        onChangeText={setTestoLibero}
+        placeholder="Vuoi aggiungere qualcosa? (facoltativo)"
+        placeholderTextColor={colori.inkMuted}
+        cursorColor={colori.ink}
+        selectionColor={colori.assistantSoft}
+        multiline
+        style={[testo.body, s.campoCommento]}
+      />
+      <Pulsante
+        titolo="Invia il commento"
+        variante="secondary"
+        piccolo
+        style={s.inizio}
+        disabilitato={!giudizio && !testoLibero.trim()}
+        onPress={invia}
+      />
+      {errore && <Text style={[testo.caption, {color: colori.danger}]}>{errore}</Text>}
+    </View>
+  );
+}
+
 /** «Da confermare»: pillola con bordo tratteggiato line-strong. */
 function PillIncerta() {
   return (
@@ -521,5 +628,17 @@ const s = StyleSheet.create({
   inizio: {alignSelf: 'flex-start'},
   come: {gap: spazio.s12},
   frammento: {gap: 2},
+  commento: {gap: spazio.s8, paddingTop: spazio.s8},
+  scelta: {
+    height: spazio.s44,
+    justifyContent: 'center',
+    paddingHorizontal: 16,
+    borderRadius: raggio.full,
+    borderWidth: 1,
+    borderColor: colori.line,
+    backgroundColor: colori.surface,
+  },
+  sceltaOn: {backgroundColor: colori.ink, borderColor: colori.ink},
+  campoCommento: {minHeight: 56, paddingHorizontal: spazio.s16, paddingVertical: 12, borderRadius: 22, backgroundColor: colori.surface},
   piede: {paddingHorizontal: spazio.s16, paddingVertical: spazio.s12},
 });

@@ -100,7 +100,7 @@ export default function SchermataModello() {
         <View style={[s.riga, s.spazioSopraGrande]}>
           <View style={s.colonna}>
             <Pulsante
-              titolo={stato === 'pronto' ? 'Ricarica' : 'Carica il modello'}
+              titolo={stato === 'pronto' ? 'Ricarica' : 'Carica'}
               onPress={() => carica()}
               disabilitato={stato === 'in caricamento' || inCorso}
             />

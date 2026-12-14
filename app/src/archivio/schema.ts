@@ -57,7 +57,24 @@ const V1 = [
   'CREATE INDEX elementi_stato ON elementi(stato)',
 ];
 
-export const MIGRAZIONI: string[][] = [V1];
+// T3.5: registro delle decisioni e commenti per il test con gli utenti.
+const V2 = [
+  // La persona ha accettato dopo aver cambiato titolo, tipo o data.
+  'ALTER TABLE proposte ADD COLUMN modificata INTEGER NOT NULL DEFAULT 0',
+  // Commenti su un'analisi: sulla proposta mostrata oppure sul fatto che non ci fosse.
+  `CREATE TABLE commenti (
+    id INTEGER PRIMARY KEY,
+    analisi_id INTEGER NOT NULL REFERENCES analisi(id),
+    proposta_id INTEGER REFERENCES proposte(id),
+    giudizio TEXT CHECK (giudizio IN ('utile','sbagliata','mancava qualcosa')),
+    testo TEXT,
+    creato TEXT NOT NULL,
+    CHECK (giudizio IS NOT NULL OR testo IS NOT NULL)
+  )`,
+  'CREATE INDEX commenti_analisi ON commenti(analisi_id)',
+];
+
+export const MIGRAZIONI: string[][] = [V1, V2];
 
 export const VERSIONE_SCHEMA = MIGRAZIONI.length;
 
