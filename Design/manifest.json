@@ -1,0 +1,92 @@
+{
+  "manifestVersion": 3,
+  "name": "Offhand",
+  "namespace": "Offhand",
+  "files": [
+    "components/AppIcon/README.md",
+    "components/AskBar/README.md",
+    "components/Button/README.md",
+    "components/DayStrip/README.md",
+    "components/EventRow/README.md",
+    "components/Logo/README.md",
+    "components/NavBar/README.md",
+    "components/NoteBlock/README.md",
+    "components/Pill/README.md",
+    "components/ProposalCard/README.md",
+    "components/Switch/README.md",
+    "components/TaskRow/README.md",
+    "components/bundle.css",
+    "fonts/LICENSE-Outfit.txt",
+    "fonts/LICENSE-PlusJakartaSans.txt",
+    "fonts/Outfit-800.woff2",
+    "fonts/PlusJakartaSans-400.woff2",
+    "fonts/PlusJakartaSans-500.woff2",
+    "fonts/PlusJakartaSans-600.woff2",
+    "fonts/PlusJakartaSans-700.woff2",
+    "tokens.css"
+  ],
+  "libraries": [],
+  "components": [
+    {
+      "name": "AppIcon",
+      "group": "Marchio",
+      "summary": "Icona dell'app: l'interruttore spento del logo su fondo assistant."
+    },
+    {
+      "name": "AskBar",
+      "group": "Inserimento",
+      "summary": "Campo per fare una domanda, scritta o a voce, e fumetto della domanda fatta."
+    },
+    {
+      "name": "Button",
+      "group": "Azioni",
+      "summary": "Pulsanti a pillola e pulsanti tondi con icona."
+    },
+    {
+      "name": "DayStrip",
+      "group": "Navigazione",
+      "summary": "Striscia dei sette giorni della settimana."
+    },
+    {
+      "name": "EventRow",
+      "group": "Liste",
+      "summary": "Riga di un evento nel calendario unificato."
+    },
+    {
+      "name": "Logo",
+      "group": "Marchio",
+      "summary": "Il logotipo «offhand»: «off» dentro una pillola con il pallino a sinistra, come un interruttore spento, seguito da «hand»."
+    },
+    {
+      "name": "NavBar",
+      "group": "Navigazione",
+      "summary": "Barra in basso: Note, Calendario, Attività, Chiedi e il pulsante per una nuova nota."
+    },
+    {
+      "name": "NoteBlock",
+      "group": "Note",
+      "summary": "Blocco colorato che rappresenta una nota o un gruppo di note."
+    },
+    {
+      "name": "Pill",
+      "group": "Informazione",
+      "summary": "Etichetta a pillola per tipo, conteggio e stato."
+    },
+    {
+      "name": "ProposalCard",
+      "group": "Proposta",
+      "summary": "Il blocco con l'unica proposta nata da una nota."
+    },
+    {
+      "name": "Switch",
+      "group": "Inserimento",
+      "summary": "Interruttore per mostrare o nascondere un calendario e per le impostazioni."
+    },
+    {
+      "name": "TaskRow",
+      "group": "Liste",
+      "summary": "Riga di un'attività."
+    }
+  ],
+  "assetGroups": []
+}

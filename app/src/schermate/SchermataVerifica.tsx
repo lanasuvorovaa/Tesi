@@ -6,7 +6,7 @@ import React, {useState} from 'react';
 import {ScrollView, StyleSheet, Text, View} from 'react-native';
 import fixture from '../pipeline/dati/fixture_sintetiche.json';
 import {EsitoVerifica, Fixture, verificaFixture} from '../pipeline/verifica';
-import {Etichetta, Pulsante, Scheda} from '../ui/componenti';
+import {Pill, Pulsante, Blocco} from '../ui/componenti';
 import {colori, spazio, testo} from '../ui/tema';
 
 export default function SchermataVerifica() {
@@ -31,27 +31,27 @@ export default function SchermataVerifica() {
 
   return (
     <ScrollView contentContainerStyle={s.contenuto}>
-      <Text style={testo.titolo}>Verifica della pipeline</Text>
-      <Text style={testo.piccolo}>
+      <Text style={testo.title}>Verifica della pipeline</Text>
+      <Text style={testo.caption}>
         Esegue {(fixture as unknown as Fixture).casi.length} note sintetiche con le risposte del modello registrate e
         confronta ogni decisione con quella del codice Python degli esperimenti. Motore: {motore}.
       </Text>
       <Pulsante titolo={inCorso ? 'Verifica in corso…' : 'Avvia la verifica'} onPress={avvia} disabilitato={inCorso} />
 
       {esiti && (
-        <Scheda evidenziata>
-          <Etichetta testo={ok === esiti.length ? 'Tutto identico' : 'Differenze trovate'} tono={ok === esiti.length ? 'successo' : 'errore'} />
-          <Text style={[testo.titolo, {marginTop: spazio.s}]}>
+        <Blocco>
+          <Pill testo={ok === esiti.length ? 'Tutto identico' : 'Differenze trovate'} />
+          <Text style={[testo.title, {marginTop: spazio.s8}]}>
             {ok} / {esiti.length}
           </Text>
           <Text style={testo.tecnico}>{ms} ms</Text>
-        </Scheda>
+        </Blocco>
       )}
       {esiti
         ?.filter(e => !e.ok)
         .map(e => (
           <View key={e.id} style={s.errore}>
-            <Text style={[testo.corpo, {color: colori.errore}]}>{e.id}</Text>
+            <Text style={[testo.body, {color: colori.danger}]}>{e.id}</Text>
             <Text style={testo.tecnico}>{e.differenza}</Text>
           </View>
         ))}
@@ -60,6 +60,6 @@ export default function SchermataVerifica() {
 }
 
 const s = StyleSheet.create({
-  contenuto: {padding: spazio.l, gap: spazio.l},
+  contenuto: {padding: spazio.s16, gap: spazio.s16},
   errore: {gap: 2},
 });

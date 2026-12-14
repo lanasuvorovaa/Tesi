@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Icona di Offhand: fondo assistant, pillola ink, pallino on-ink (Design/components/AppIcon). -->
+    <color name="icona_fondo">#B9A7F5</color>
+</resources>

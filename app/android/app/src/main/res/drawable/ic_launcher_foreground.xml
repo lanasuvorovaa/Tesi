@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- L'interruttore spento del logo, centrato nella zona sicura dell'icona adattiva (108dp). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#17171C"
+        android:pathData="M44.7,41 L63.3,41 A13,13 0 0 1 63.3,67 L44.7,67 A13,13 0 0 1 44.7,41 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M44.9,44.4 A9.6,9.6 0 1 1 44.9,63.6 A9.6,9.6 0 1 1 44.9,44.4 Z" />
+</vector>

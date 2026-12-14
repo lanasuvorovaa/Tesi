@@ -1,43 +1,122 @@
 /**
- * Design system: token di base dell'app.
+ * Tema dell'app Offhand: legge colori, spazi, raggi e stili di testo da tokens.json.
  *
- * Stile provvisorio "moderno e tecnologico" con tema scuro. Tutti i colori, le
- * dimensioni e i caratteri delle schermate passano da qui: quando il design
- * definitivo sarà pronto basterà aggiornare questo file e i componenti in
- * src/ui/componenti, senza toccare la logica della pipeline.
+ * tokens.json è la copia di Design/tokens.json (il test tema.test.ts controlla che siano
+ * uguali). I caratteri sono file inclusi nell'app (assets/fonts, copiati in
+ * android/app/src/main/assets/fonts): nessuna richiesta parte verso l'esterno.
+ *
+ * Su Android un carattere personalizzato si sceglie con il nome del file, quindi ogni peso
+ * ha la sua famiglia e fontWeight non si imposta mai (altrimenti Android torna al carattere
+ * di sistema).
  */
-import {Platform} from 'react-native';
+import {Platform, TextStyle} from 'react-native';
+import tokens from './tokens.json';
+
+type Token = {name: string; value: string};
+
+function mappa(lista: Token[]): Record<string, string> {
+  return Object.fromEntries(lista.map(t => [t.name, t.value]));
+}
+
+const c = mappa(tokens.color.tokens);
+const px = (v: string) => parseFloat(v);
+const sp = mappa(tokens.spacing.tokens);
+const ra = mappa(tokens.radius.tokens);
 
 export const colori = {
-  sfondo: '#0D1117',
-  superficie: '#161B22',
-  superficieRialzata: '#1F2630',
-  bordo: '#2B3440',
-  testo: '#E6EDF3',
-  testoSecondario: '#8B98A9',
-  testoSuAccento: '#FFFFFF',
-  accento: '#4C8DFF',
-  accentoTenue: 'rgba(76, 141, 255, 0.14)',
-  successo: '#3FB950',
-  successoTenue: 'rgba(63, 185, 80, 0.14)',
-  attenzione: '#D29922',
-  attenzioneTenue: 'rgba(210, 153, 34, 0.14)',
-  errore: '#F85149',
-  erroreTenue: 'rgba(248, 81, 73, 0.14)',
-} as const;
+  bg: c.bg,
+  surface: c.surface,
+  surfaceMuted: c['surface-muted'],
+  ink: c.ink,
+  inkMuted: c['ink-muted'],
+  onInk: c['on-ink'],
+  line: c.line,
+  lineStrong: c['line-strong'],
+  assistant: c.assistant,
+  assistantSoft: c['assistant-soft'],
+  event: c.event,
+  eventSoft: c['event-soft'],
+  task: c.task,
+  taskSoft: c['task-soft'],
+  note: c.note,
+  noteSoft: c['note-soft'],
+  success: c.success,
+  danger: c.danger,
+};
 
-/** Spaziature su una griglia di 4 punti. */
-export const spazio = {xs: 4, s: 8, m: 12, l: 16, xl: 24, xxl: 32} as const;
+/** I quattro ruoli: ogni pastello ha un solo significato. */
+export type Ruolo = 'assistant' | 'event' | 'task' | 'note';
+export const ruolo: Record<Ruolo, {fondo: string; soft: string}> = {
+  assistant: {fondo: colori.assistant, soft: colori.assistantSoft},
+  event: {fondo: colori.event, soft: colori.eventSoft},
+  task: {fondo: colori.task, soft: colori.taskSoft},
+  note: {fondo: colori.note, soft: colori.noteSoft},
+};
 
-export const raggio = {s: 6, m: 10, l: 16, pillola: 999} as const;
+export const spazio = {
+  s4: px(sp['space-4']),
+  s8: px(sp['space-8']),
+  s12: px(sp['space-12']),
+  s16: px(sp['space-16']),
+  s20: px(sp['space-20']),
+  s44: px(sp['space-44']),
+};
 
-const mono = Platform.select({android: 'monospace', ios: 'Menlo', default: 'monospace'});
+export const raggio = {
+  md: px(ra['radius-md']),
+  lg: px(ra['radius-lg']),
+  xl: px(ra['radius-xl']),
+  full: 999,
+};
+
+const famiglia: Record<string, string> = {
+  '400': 'PlusJakartaSans-Regular',
+  '500': 'PlusJakartaSans-Medium',
+  '600': 'PlusJakartaSans-SemiBold',
+  '700': 'PlusJakartaSans-Bold',
+};
+
+/** Famiglia di Plus Jakarta Sans per il peso dato. */
+export function carattere(peso: 400 | 500 | 600 | 700): TextStyle {
+  return {fontFamily: famiglia[String(peso)]};
+}
+
+export const FONT_LOGO = 'Outfit-ExtraBold';
+
+type StileToken = {name: string; fontSize: string; lineHeight: string; fontWeight: number; letterSpacing?: string};
+const stili: StileToken[] = tokens.type.groups.flatMap(g => g.styles as StileToken[]);
+
+function stile(nome: string): TextStyle {
+  const t = stili.find(x => x.name === nome);
+  if (!t) {
+    throw new Error(`stile di testo mancante in tokens.json: ${nome}`);
+  }
+  const size = px(t.fontSize);
+  const ls = t.letterSpacing ?? '0';
+  const em = ls.endsWith('em') ? parseFloat(ls) * size : px(ls) || 0;
+  return {
+    fontFamily: famiglia[String(t.fontWeight)] ?? famiglia['400'],
+    fontSize: size,
+    lineHeight: px(t.lineHeight),
+    letterSpacing: em,
+    color: colori.ink,
+  };
+}
 
 export const testo = {
-  titolo: {fontSize: 24, fontWeight: '700' as const, color: colori.testo, letterSpacing: -0.3},
-  sottotitolo: {fontSize: 17, fontWeight: '600' as const, color: colori.testo},
-  corpo: {fontSize: 16, lineHeight: 23, color: colori.testo},
-  piccolo: {fontSize: 13, lineHeight: 18, color: colori.testoSecondario},
-  etichetta: {fontSize: 11, fontWeight: '700' as const, letterSpacing: 0.8, color: colori.testoSecondario},
-  tecnico: {fontFamily: mono, fontSize: 12, color: colori.testoSecondario},
-} as const;
+  display: stile('display'),
+  title: stile('title'),
+  blockTitle: stile('block-title'),
+  note: stile('note'),
+  body: stile('body'),
+  label: stile('label'),
+  caption: {...stile('caption'), color: colori.inkMuted},
+  micro: stile('micro'),
+  /** Solo per le schermate di sviluppo (Modello, Verifica). */
+  tecnico: {
+    fontFamily: Platform.select({android: 'monospace', ios: 'Menlo', default: 'monospace'}),
+    fontSize: 12,
+    lineHeight: 17,
+    color: colori.inkMuted,
+  } as TextStyle,
+};

@@ -12,7 +12,7 @@ import {confrontaCaso, EsitoCaso, RiferimentoMac, riepiloga} from '../modello/co
 import {CARTELLA_MODELLI, diagnosticaPrompt, IMPOSTAZIONI_PREDEFINITE, llmDaModello} from '../modello/llm';
 import {extractionRequest} from '../pipeline/uc01';
 import {useModello} from '../modello/StatoModello';
-import {Etichetta, Pulsante, Scheda} from '../ui/componenti';
+import {Pill, Pulsante, Blocco} from '../ui/componenti';
 import {colori, spazio, testo} from '../ui/tema';
 
 const RIF = riferimento as unknown as RiferimentoMac;
@@ -67,16 +67,16 @@ export default function SchermataModello() {
 
   const r = esiti.length ? riepiloga(esiti, RIF) : null;
   const colorePunto =
-    stato === 'pronto' ? colori.successo : stato === 'errore' ? colori.errore : stato === 'in caricamento' ? colori.accento : colori.attenzione;
+    stato === 'pronto' ? colori.success : stato === 'errore' ? colori.danger : stato === 'in caricamento' ? colori.assistant : colori.danger;
 
   return (
     <ScrollView contentContainerStyle={s.contenuto}>
-      <Text style={testo.titolo}>Modello sul telefono</Text>
+      <Text style={testo.title}>Modello sul telefono</Text>
 
-      <Scheda>
+      <Blocco>
         <View style={s.riga}>
           <View style={[s.punto, {backgroundColor: colorePunto}]} />
-          <Text style={testo.corpo}>
+          <Text style={testo.body}>
             {stato === 'in caricamento' ? `In caricamento… ${Math.round(progresso)}%` : stato}
           </Text>
         </View>
@@ -84,7 +84,7 @@ export default function SchermataModello() {
         <Text style={testo.tecnico}>
           n_ctx {impostazioni.n_ctx} · thread {impostazioni.n_threads} · gpu layers {impostazioni.n_gpu_layers}
         </Text>
-        {errore && <Text style={[testo.tecnico, {color: colori.errore}]}>{errore}</Text>}
+        {errore && <Text style={[testo.tecnico, {color: colori.danger}]}>{errore}</Text>}
         {modello && (
           <>
             <Text style={[testo.tecnico, s.spazioSopra]}>
@@ -106,13 +106,13 @@ export default function SchermataModello() {
             />
           </View>
           <View style={s.colonna}>
-            <Pulsante titolo="Libera memoria" variante="secondario" onPress={rilascia} disabilitato={!modello || inCorso} />
+            <Pulsante titolo="Libera memoria" variante="secondary" onPress={rilascia} disabilitato={!modello || inCorso} />
           </View>
         </View>
-      </Scheda>
+      </Blocco>
 
-      <Text style={testo.sottotitolo}>Confronto con il Mac</Text>
-      <Text style={testo.piccolo}>
+      <Text style={testo.blockTitle}>Confronto con il Mac</Text>
+      <Text style={testo.caption}>
         Ripete sulle {RIF.casi.length} note sintetiche le stesse chiamate registrate sul Mac e confronta le risposte una per una.
       </Text>
       <View style={s.riga}>
@@ -120,23 +120,22 @@ export default function SchermataModello() {
           <Pulsante titolo="Prime 5 note" onPress={() => avviaConfronto(5)} disabilitato={!modello || inCorso} />
         </View>
         <View style={s.colonna}>
-          <Pulsante titolo="Tutte" variante="secondario" onPress={() => avviaConfronto(RIF.casi.length)} disabilitato={!modello || inCorso} />
+          <Pulsante titolo="Tutte" variante="secondary" onPress={() => avviaConfronto(RIF.casi.length)} disabilitato={!modello || inCorso} />
         </View>
       </View>
-      <Pulsante titolo="Carica 0.6B (solo diagnostica)" variante="fantasma" onPress={caricaPiccolo} disabilitato={stato === 'in caricamento' || inCorso} />
-      <Pulsante titolo="Diagnostica del prompt (nel log)" variante="fantasma" onPress={diagnostica} disabilitato={!modello || inCorso} />
-      {inCorso && <Pulsante titolo="Ferma dopo questa nota" variante="fantasma" onPress={() => (fermare.current = true)} />}
+      <Pulsante titolo="Carica 0.6B (solo diagnostica)" variante="testo" onPress={caricaPiccolo} disabilitato={stato === 'in caricamento' || inCorso} />
+      <Pulsante titolo="Diagnostica del prompt (nel log)" variante="testo" onPress={diagnostica} disabilitato={!modello || inCorso} />
+      {inCorso && <Pulsante titolo="Ferma dopo questa nota" variante="testo" onPress={() => (fermare.current = true)} />}
 
       {r && (
-        <Scheda evidenziata>
-          <Etichetta
+        <Blocco>
+          <Pill
             testo={inCorso ? `In corso ${esiti.length}` : r.noteIdentiche === r.note ? 'Tutto identico' : 'Differenze'}
-            tono={inCorso ? 'accento' : r.noteIdentiche === r.note ? 'successo' : 'attenzione'}
           />
-          <Text style={[testo.corpo, s.spazioSopra]}>
+          <Text style={[testo.body, s.spazioSopra]}>
             Note identiche {r.noteIdentiche} / {r.note} · stessi frammenti {r.noteConStessiFrammenti} / {r.note}
           </Text>
-          <Text style={testo.corpo}>
+          <Text style={testo.body}>
             Risposte uguali {r.chiamateUguali} / {r.chiamate}
           </Text>
           <Text style={[testo.tecnico, s.spazioSopra]}>
@@ -145,14 +144,14 @@ export default function SchermataModello() {
           <Text style={testo.tecnico}>
             token/s: lettura {r.tokenPromptAlSecondo.toFixed(1)} · generazione {r.tokenGeneratiAlSecondo.toFixed(1)}
           </Text>
-        </Scheda>
+        </Blocco>
       )}
 
       {esiti
         .filter(e => !e.identico)
         .map(e => (
           <View key={e.id} style={s.differenza}>
-            <Text style={[testo.corpo, {color: colori.attenzione}]}>
+            <Text style={[testo.body, {color: colori.danger}]}>
               {e.id} · {e.stessiFrammenti ? 'stessi frammenti' : 'frammenti diversi'}
             </Text>
             <Text style={testo.tecnico}>{e.primaDifferenza}</Text>
@@ -163,11 +162,11 @@ export default function SchermataModello() {
 }
 
 const s = StyleSheet.create({
-  contenuto: {padding: spazio.l, gap: spazio.l},
-  riga: {flexDirection: 'row', alignItems: 'center', gap: spazio.s},
+  contenuto: {padding: spazio.s16, gap: spazio.s16},
+  riga: {flexDirection: 'row', alignItems: 'center', gap: spazio.s8},
   colonna: {flex: 1},
   punto: {width: 8, height: 8, borderRadius: 4},
-  spazioSopra: {marginTop: spazio.s},
-  spazioSopraGrande: {marginTop: spazio.l},
+  spazioSopra: {marginTop: spazio.s8},
+  spazioSopraGrande: {marginTop: spazio.s16},
   differenza: {gap: 2},
 });

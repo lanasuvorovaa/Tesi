@@ -1,0 +1,145 @@
+/* Offhand — generated from tokens.json */
+:root, [data-theme="light"] {
+  --bg: #f6f5f2; /* Sfondo di ogni schermata. */
+  --surface: #ffffff; /* Schede bianche, campi, cerchi dei pulsanti icona. */
+  --surface-muted: #ecebe7; /* Etichette neutre e fondi secondari su surface. */
+  --ink: #17171c; /* Tutto il testo e le icone, su bg, surface e su ogni pastello. Anche fondo di pulsante primario e barra in basso. */
+  --ink-muted: #5a5a63; /* Date, metadati, testi di aiuto: solo su bg, surface e surface-muted, mai sui pastello. */
+  --on-ink: #ffffff; /* Testo e icone sopra ink (pulsante primario, barra in basso, fumetto della domanda). */
+  --line: #c9c9cf; /* Contorni decorativi: pillole dei giorni non selezionati, etichette con bordo. */
+  --line-strong: #85858e; /* Contorni che portano significato: casella dell'attività, bordo tratteggiato, almeno 3:1 su bg e surface. */
+  --assistant: #b9a7f5; /* Lilla: solo dove parla l'assistente. Proposta, dettatura, microfono, spiegazioni. Testo sopra: ink. */
+  --assistant-soft: #dcd2fb; /* Etichette dentro un blocco assistant e frase evidenziata nella nota. */
+  --event: #f5b95f; /* Arancio: eventi. Blocco di una nota che ha creato un evento, evento creato dall'app nel calendario. Testo sopra: ink. */
+  --event-soft: #fbd9a0; /* Etichette dentro un blocco event. */
+  --task: #a9c8f5; /* Azzurro: attività. Blocco di una nota con attività, riepilogo in Attività. Testo sopra: ink. */
+  --task-soft: #cfe0fa; /* Etichette e binario della barra di avanzamento dentro un blocco task. */
+  --note: #efa6e3; /* Rosa: note libere, senza azioni. Testo sopra: ink. */
+  --note-soft: #f6c9ee; /* Cerchio della freccia dentro un blocco note. */
+  --success: #1e8e4e; /* Solo come puntino o icona di stato (Collegato), mai come testo piccolo. */
+  --danger: #a3261b; /* Testo di scadenza superata e azioni distruttive, su bg e surface, sempre con la parola. */
+  --source-google: #5b3fd6; /* Puntino e cerchio del calendario Google. */
+  --source-microsoft: #17171c; /* Puntino e cerchio del calendario Microsoft. */
+  --source-apple: #c2328f; /* Puntino e cerchio del calendario Apple. */
+}
+:root {
+  --space-4: 4px; /* Tra icona e testo in un'etichetta. */
+  --space-8: 8px; /* Distanza tra blocchi, schede e pulsanti affiancati. */
+  --space-12: 12px; /* Tra gli elementi dentro una scheda. */
+  --space-16: 16px; /* Margine laterale della schermata e spazio interno delle schede. */
+  --space-20: 20px; /* Spazio interno dei blocchi grandi. */
+  --space-44: 44px; /* Altezza minima di ogni area toccabile. */
+  --radius-md: 20px; /* Schedine dentro un blocco (Quando, Ora). */
+  --radius-lg: 24px; /* Schede e blocchi colorati. */
+  --radius-xl: 28px; /* Blocchi grandi: proposta, dettatura, riepilogo. */
+  --radius-full: 999px; /* Pulsanti, etichette, pillole dei giorni, barra in basso, interruttore. */
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-logo: Outfit, sans-serif;
+  --text-display: 700 32px/34px var(--font-sans); /* Titolo dei blocchi grandi (proposta in attesa, riepilogo attività). */
+  --text-title: 600 22px/28px var(--font-sans); /* Titoli di sezione. */
+  --text-block-title: 600 20px/26px var(--font-sans); /* Titolo dentro un blocco colorato o una scheda. */
+  --text-note: 400 19px/30px var(--font-sans); /* Il testo della nota, in lettura e in scrittura (22/34 durante la dettatura). */
+  --text-body: 400 16px/24px var(--font-sans); /* Domande e testi correnti; peso 500 per la domanda della proposta. */
+  --text-label: 600 16px/24px var(--font-sans); /* Pulsanti e titoli delle righe (15/20 nelle righe compatte). */
+  --text-caption: 400 13px/18px var(--font-sans); /* Date, sottotitoli, righe di aiuto. */
+  --text-micro: 500 12px/16px var(--font-sans); /* Etichette a pillola e metadati delle righe. */
+  --text-logo: 800 64px/64px var(--font-logo); /* Solo per il logotipo. Mai nell'interfaccia. */
+}
+.display {
+  font-family: var(--font-sans);
+  font-size: 32px;
+  line-height: 34px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.title {
+  font-family: var(--font-sans);
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.block-title {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.note {
+  font-family: var(--font-sans);
+  font-size: 19px;
+  line-height: 30px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.label {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.caption {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.micro {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.logo {
+  font-family: var(--font-logo);
+  font-size: 64px;
+  line-height: 64px;
+  font-weight: 800;
+  letter-spacing: -0.06em;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("fonts/PlusJakartaSans-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("fonts/PlusJakartaSans-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("fonts/PlusJakartaSans-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("fonts/PlusJakartaSans-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Outfit";
+  src: url("fonts/Outfit-800.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}

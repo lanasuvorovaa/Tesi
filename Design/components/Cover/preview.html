@@ -1,0 +1,41 @@
+<!-- @dsCard height=300 -->
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html,body{margin:0}
+  .cv{position:relative;width:960px;height:300px;overflow:hidden;background:var(--bg);font-family:var(--font-sans)}
+  .cv svg{position:absolute;inset:0}
+  .a{fill:var(--assistant)}.e{fill:var(--event)}.t{fill:var(--task)}.n{fill:var(--note)}.k{fill:var(--ink)}.s{fill:var(--assistant-soft)}.w{fill:var(--surface)}
+  .xl{rx:var(--radius-xl)}.lg{rx:var(--radius-lg)}.pill8{rx:8px}.pill22{rx:22px}.pill16{rx:16px}
+  .cv-text{position:absolute;left:32px;bottom:28px;width:440px}
+  .cv-name{margin:0;font-weight:700;font-size:100px;line-height:.92;letter-spacing:-.04em;color:var(--ink)}
+  .cv-tag{margin:16px 0 0;font-size:14px;line-height:20px;color:var(--ink-muted)}
+</style>
+</head>
+<body>
+<div class="cv">
+  <svg width="960" height="300" viewBox="0 0 960 300" aria-hidden="true">
+    <!--
+      Blocchi: assistant 208×252, event 224×112, task 104×124, note 104×124.
+      Disposizione: la griglia di blocchi di misure diverse della pagina Note, uno alto a sinistra e tre a destra, a filo con passo space-16.
+      Motivo: pillole e dischi (riga «morbido, raggi grandi») — sono l'interruttore del logo e la striscia dei giorni.
+      Scale: distanze space-16, raggi radius-xl e radius-lg, pillole a metà del lato corto.
+    -->
+    <rect class="a xl" x="496" y="24" width="208" height="252"/>
+    <rect class="e lg" x="720" y="24" width="224" height="112"/>
+    <rect class="t lg" x="720" y="152" width="104" height="124"/>
+    <rect class="n lg" x="840" y="152" width="104" height="124"/>
+    <rect class="s pill8" x="520" y="52" width="16" height="40"/><rect class="k pill8" x="544" y="52" width="16" height="40"/><rect class="s pill8" x="568" y="52" width="16" height="40"/><rect class="s pill8" x="592" y="52" width="16" height="40"/><rect class="s pill8" x="616" y="52" width="16" height="40"/><rect class="s pill8" x="640" y="52" width="16" height="40"/><rect class="s pill8" x="664" y="52" width="16" height="40"/>
+    <rect class="k pill22" x="520" y="208" width="112" height="44"/><circle class="w" cx="542" cy="230" r="15"/>
+    <rect class="k pill16" x="744" y="80" width="80" height="32"/><circle class="w" cx="760" cy="96" r="11"/>
+    <circle class="k" cx="772" cy="244" r="12"/><circle class="k" cx="892" cy="244" r="12"/>
+  </svg>
+  <div class="cv-text">
+    <p class="cv-name">Offhand</p>
+    <p class="cv-tag">Scrivi al volo. Al resto pensa il telefono.</p>
+  </div>
+</div>
+</body>
+</html>
